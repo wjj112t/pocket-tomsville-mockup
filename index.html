@@ -410,6 +410,22 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .ripples{left:0;right:0;width:auto;margin-left:0;border-radius:0}
 .screen{touch-action:pan-y}
 .ctabs,.shelf,.map,#tlf{touch-action:pan-x pan-y}
+
+/* ===== lesson chibi buddy (Tom, 17 Dec): corner chibi on every lesson screen, reacts to answers ===== */
+.lp-buddy{position:absolute;right:var(--s3);bottom:calc(var(--s4) + env(safe-area-inset-bottom) + 52px + var(--s3) + 4px);width:96px;height:104px;object-fit:contain;object-position:50% 100%;z-index:3;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transform-origin:50% 100%;transition:width .3s var(--spring),height .3s var(--spring),opacity .2s;cursor:pointer}
+#lp[data-st=slide] .lp-buddy{width:144px;height:156px}
+#lp[data-st=end] .lp-buddy{opacity:0;pointer-events:none}
+#lp .lp-card{padding-bottom:124px}
+#lp[data-st=slide] .lp-card{padding-bottom:176px}
+#lp[data-st=end] .lp-card{padding-bottom:var(--s4)}
+#lp.full .lp-coach img{display:none}
+#lp.full .lp-say{border-radius:18px 18px 6px 18px}
+.lp-card.ask h2{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:20px 20px 6px 20px;padding:var(--s3) var(--s4);font-size:20px;line-height:1.3}
+.lp-endsay{display:inline-block;margin:var(--s1) auto var(--s2);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:var(--s2) var(--s3);font:700 15px/1.35 ui-rounded,system-ui;color:#eef2ff;max-width:85%}
+@keyframes lpwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}}
+.lp-buddy.wob{animation:lpwob .42s ease-in-out}
+@media (prefers-reduced-motion:reduce){.lp-buddy{transition:opacity .12s}.lp-buddy.wob{animation:none}}
 </style>
 </head>
 <body>
@@ -555,7 +571,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=8;
+const KEY='pt-app-v1';const PT_V=9;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -1238,6 +1254,26 @@ $$('.screen').forEach(sc=>sc.addEventListener('scroll',()=>{if(sc.scrollLeft)sc.
     sc.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;lock=null;free=sideRow(e.target)||!!e.target.closest('.srow,.inb,.cat,[draggable],input,textarea,.draft')},{passive:true});
     sc.addEventListener('touchmove',e=>{if(free||e.touches.length>1)return;const t=e.touches[0],dx=Math.abs(t.clientX-x0),dy=Math.abs(t.clientY-y0);
       if(lock==null&&(dx>6||dy>6))lock=dx>dy?'x':'y';if(lock==='x'&&e.cancelable)e.preventDefault()},{passive:false})})}
+
+/* ---- lesson chibi buddy: coach's own chibi if she has a full pose set, else Chika as study buddy ---- */
+var BUD={chika:{teach:['03','08','09','02','04'],ask:['03','02','08'],terms:['09','02','03'],right:['12','08','03','09'],wrong:['07','11'],yay:['12','09','10']},
+  aurelia:{teach:['01','03','06','04','05'],ask:['04','01','05'],terms:['03','06','01'],right:['09','01','11'],wrong:['12','04'],yay:['09','11','01']},
+  gioia:{teach:['01','07','11','10'],ask:['07','11','01'],terms:['07','10','01'],right:['09','01','05'],wrong:['12','08'],yay:['09','06','01']}};
+function budHost(){const h=tInfo(L.c.teacher)[3];return BUD[h]?h:'chika'}
+function budPick(kind,cur){const h=budHost(),l=BUD[h][kind]||BUD[h].teach,o=l.filter(x=>`img/${h}-${x}.png`!==cur),pool=o.length?o:l;return `img/${h}-${pool[Math.floor(Math.random()*pool.length)]}.png`}
+function budSet(kind){if(!L)return;let b=$('#lpBuddy');if(!b){b=document.createElement('img');b.id='lpBuddy';b.className='lp-buddy';b.alt='';b.setAttribute('aria-hidden','true');$('#lp').appendChild(b);
+    b.onclick=()=>budSet(L&&L.steps[L.i].t==='terms'?'terms':'teach')}
+  b.src=budPick(kind,b.getAttribute('src'));if(!reduce){b.classList.remove('hop','wob');void b.offsetWidth;b.classList.add(kind==='wrong'?'wob':'hop')}}
+{const _show=show;show=function(dir){_show(dir);if(!L)return;const st=L.steps[L.i],lp=$('#lp'),el=$('#lpStage .lp-card:not(.gone)');
+  lp.dataset.st=st.t;lp.classList.toggle('full',!!BUD[tInfo(L.c.teacher)[3]]);
+  if(st.t==='warm'||st.t==='terms')el&&el.classList.add('ask');
+  if(st.t==='end'){const big=el&&el.querySelector('.lp-big');if(big){big.src=budPick('yay');
+      const n=L.review?0:L.stars,line=L.review?'Here is your recap.':n>=3?'Perfect! Every answer on the first try.':n===2?'Nice work, nearly flawless!':'Done! The retries count too.';
+      big.insertAdjacentHTML('afterend',`<div><span class="lp-endsay"></span></div>`);big.nextElementSibling.firstChild.textContent=line}return}
+  budSet(st.t==='slide'?'teach':st.t==='terms'?'terms':'ask')}}
+{const _ans=answer;answer=function(st,b,el){const was=st.t==='warm'?L.picked.w:L.solved[st.i];_ans(st,b,el);if(!L)return;
+  if(st.t==='warm'){if(was==null)budSet(L.picked.w===L.les.preview.answer?'right':'wrong')}
+  else if(!was)budSet(L.solved[st.i]?'right':'wrong')}}
 </script>
 </body>
 </html>
