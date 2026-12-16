@@ -382,6 +382,21 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .lp-rc .lp-ul li{background:none;padding:var(--s1) 0}
 @media (prefers-reduced-motion:reduce){.lp,.lp-card{transition:opacity .12s}.lp-card.in-r,.lp-card.in-l,.lp-card.out-l,.lp-card.out-r{transform:none}}
 
+
+/* ===== Lessons coach tabs + smoother motion (Tom, 17 Dec) ===== */
+.screen{transition:transform .34s var(--enter),opacity .26s var(--enter)}
+.screen.out-l{transform:translateX(-12%);opacity:0}.screen.out-r{transform:translateX(12%);opacity:0}
+.ctabs{position:relative;display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin:var(--s4) calc(-1*var(--s4)) var(--s3);padding:var(--s1) var(--s4) var(--s2);scroll-snap-type:x proximity}
+.ctabs::-webkit-scrollbar{display:none}
+.ctab{flex:none;width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:var(--ink-2);scroll-snap-align:center;font:600 11.5px/1.1 system-ui}
+.cface{width:56px;height:56px;border-radius:50%;padding:3px;background:conic-gradient(var(--cc) calc(var(--p,0)*1turn),rgba(255,255,255,.13) 0);transform:scale(.88);opacity:.72;transition:transform .35s var(--spring),opacity .25s}
+.cface img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#1b2350;border:2px solid #12133a;display:block}
+.cname{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .2s}
+.ctab[aria-selected=true] .cface{transform:none;opacity:1}
+.ctab[aria-selected=true] .cname{color:var(--ink);font-weight:800}
+.cind{position:absolute;left:0;bottom:0;height:3px;width:28px;border-radius:3px;background:var(--cc,var(--lessons));transition:transform .32s var(--enter),background .25s}
+#shelves{touch-action:pan-y}
+@media (prefers-reduced-motion:reduce){.cface,.cind,.screen{transition:opacity .12s}}
 </style>
 </head>
 <body>
@@ -482,6 +497,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <div class="card" id="ctn"><div class="lbl"><span id="ctnK">Next bite · 5 min</span><span id="ctnN" style="color:var(--lessons)"></span></div>
       <div class="row"><img class="host" id="ctnImg" alt=""><div class="grow"><b class="r" id="ctnC">Loading lessons…</b><div class="mini" id="ctnT"></div></div><div class="ring" id="lessonRing" style="--p:0" data-t=""></div></div>
       <button class="chunk acc press" id="ctnGo" style="width:100%;margin-top:var(--s3)"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Start</button></div>
+    <div class="ctabs" id="ctabs" role="tablist" aria-label="Coaches"><i class="cind" id="cind"></i></div>
     <div id="shelves"></div>
   </section>
 
@@ -526,7 +542,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=4;
+const KEY='pt-app-v1';const PT_V=5;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -1054,9 +1070,9 @@ function lkey(c,n){return c.id+':'+n}
 function cProg(c){const n=c.units.length,d=c.units.filter((_,k)=>S.lp[lkey(c,k+1)]).length,nx=c.units.findIndex((_,k)=>!S.lp[lkey(c,k+1)]);return{n,d,nx}}
 function coachLv(t){return 1+Math.floor(Object.keys(S.lp).filter(k=>{const c=LES&&LES.find(x=>x.id===k.split(':')[0]);return c&&c.teacher===t}).length/3)}
 function lastStudied(t){const x=S.studied[t];if(!x)return'new';const d=Math.floor((Date.now()-x)/864e5);return d<1?'studied today':d<2?'studied yesterday':`studied ${d} days ago`}
-function renderShelves(){if(!LES)return;const box=$('#shelves');box.innerHTML='';
+function renderShelves(){if(!LES)return;const box=$('#shelves');box.innerHTML='';renderCTabs();const cur=curCoach();
   const rank=c=>{const p=cProg(c);return S.lpos&&S.lpos.c===c.id?-1:p.d>0&&p.d<p.n?0:p.d===p.n?2:1};
-  LES.slice().sort((a,b)=>rank(a)-rank(b)).forEach(c=>{const [name,,col]=tInfo(c.teacher),{n,d,nx}=cProg(c);if(SEL[c.id]==null||SEL[c.id]>=n)SEL[c.id]=nx<0?n-1:nx;const sel=SEL[c.id];
+  LES.filter(c=>c.teacher===cur).sort((a,b)=>rank(a)-rank(b)).forEach(c=>{const [name,,col]=tInfo(c.teacher),{n,d,nx}=cProg(c);if(SEL[c.id]==null||SEL[c.id]>=n)SEL[c.id]=nx<0?n-1:nx;const sel=SEL[c.id];
     const el=document.createElement('div');el.className='card coach';el.dataset.id=c.id;el.dataset.name=c.id;el.dataset.p=d/n;el.style.setProperty('--cc',col);
     const X=k=>20+k*44,Y=k=>k%2?50:22,W=X(n-1)+24;let p=`M${X(0)} ${Y(0)}`;for(let k=1;k<n;k++){const mx=(X(k-1)+X(k))/2;p+=` C${mx} ${Y(k-1)} ${mx} ${Y(k)} ${X(k)} ${Y(k)}`}
     let dd=`M${X(0)} ${Y(0)}`;for(let k=1;k<=Math.max(0,(nx<0?n:nx)-1)&&k<n;k++){const mx=(X(k-1)+X(k))/2;dd+=` C${mx} ${Y(k-1)} ${mx} ${Y(k)} ${X(k)} ${Y(k)}`}
@@ -1081,10 +1097,10 @@ function renderCtn(){const nb=nextBite();if(!nb){$('#ctnC').textContent='Every w
   coachImg($('#ctnImg'),c.teacher);const r=$('#lessonRing');r.style.setProperty('--p',p.d/p.n);r.dataset.t=`${p.d}/${p.n}`;
   $('#ctnGo').innerHTML=`${I('play')} ${mid?'Resume':'Start'}`;$('#ctnGo').onclick=()=>openLesson(c,n,mid?S.lpos.s:0);
   $('#nlT').textContent=c.units[n-1];$('#nlC').textContent=name+' · 5 min'}
-fetch('lessons.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{LES=j.courses;renderShelves();renderCtn()}).catch(()=>{$('#ctnC').textContent='Lessons live in the phone app';$('#ctnT').textContent='';$('#ctnGo').hidden=true;$('#nlT').textContent='Open the app';});
+fetch('lessons.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{LES=j.courses;{const nb=nextBite();S.lcoach=(nb?nb[0]:LES[0]).teacher}renderShelves();renderCtn()}).catch(()=>{$('#ctnC').textContent='Lessons live in the phone app';$('#ctnT').textContent='';$('#ctnGo').hidden=true;$('#nlT').textContent='Open the app';});
 
 /* ---- story-card player ---- */
-function openLesson(c,n,at=0,review=false){const les=c.les[n];if(!les){toast('Not written yet. Claude writes it next time you are online.',null);return}
+function openLesson(c,n,at=0,review=false){S.lcoach=c.teacher;const les=c.les[n];if(!les){toast('Not written yet. Claude writes it next time you are online.',null);return}
   const steps=[];if(les.preview&&les.preview.options)steps.push({t:'warm'});les.slides.forEach(s=>steps.push({t:'slide',s}));if(les.terms&&les.terms.length)steps.push({t:'terms'});(les.quiz||[]).forEach((q,i)=>steps.push({t:'quiz',i}));steps.push({t:'end'});
   L={c,n,les,steps,i:review?steps.length-1:Math.max(0,Math.min(at,steps.length-2)),first:{},solved:{},picked:{},review};
   melt();const lp=$('#lp'),[,,col]=tInfo(c.teacher);lp.style.setProperty('--cc',col);$('#lpBars').innerHTML=steps.slice(0,-1).map(()=>'<i></i>').join('');
@@ -1170,6 +1186,35 @@ async function checkUpd(manual){const app=location.protocol==='capacitor:';if(!a
 $('#updT').onclick=()=>checkUpd(true);$('#verTxt').textContent='version '+PT_V;
 setTimeout(()=>{localStorage.removeItem('pt.boot');checkUpd(false)},4000);addEventListener('online',()=>checkUpd(false));
 
+
+/* ---- Lessons: coach tabs, direction-aware switching, swipe between coaches (Tom, 17 Dec) ---- */
+function coaches(){const seen=[];(LES||[]).forEach(c=>{if(!seen.includes(c.teacher))seen.push(c.teacher)});return seen}
+function curCoach(){const all=coaches();return all.includes(S.lcoach)?S.lcoach:all[0]}
+function coachProg(t){let d=0,n=0;LES.filter(c=>c.teacher===t).forEach(c=>{n+=Object.keys(c.les).length;d+=c.units.filter((_,k)=>S.lp[lkey(c,k+1)]).length});return n?d/n:0}
+function renderCTabs(){const box=$('#ctabs'),all=coaches(),cur=curCoach();
+  if(box.querySelectorAll('.ctab').length!==all.length){box.querySelectorAll('.ctab').forEach(b=>b.remove());
+    all.forEach(t=>{const [name,,col]=tInfo(t),b=document.createElement('button');b.className='ctab press';b.setAttribute('role','tab');b.dataset.t=t;b.style.setProperty('--cc',col);
+      b.innerHTML=`<span class="cface"><img alt=""></span><span class="cname"></span>`;b.querySelector('img').src=avatar(t);b.querySelector('.cname').textContent=name;
+      b.onclick=()=>switchCoach(t);box.appendChild(b)})}
+  box.querySelectorAll('.ctab').forEach(b=>{const on=b.dataset.t===cur,p=coachProg(b.dataset.t);b.setAttribute('aria-selected',on);b.style.setProperty('--p',p);
+    b.setAttribute('aria-label',`${b.querySelector('.cname').textContent}, ${Math.round(p*100)}% done`)});
+  requestAnimationFrame(placeCInd)}
+function placeCInd(smooth=true){const box=$('#ctabs'),b=box.querySelector('.ctab[aria-selected=true]'),ind=$('#cind');if(!b||!b.offsetWidth)return;
+  ind.style.setProperty('--cc',getComputedStyle(b).getPropertyValue('--cc'));ind.style.transform=`translateX(${b.offsetLeft+(b.offsetWidth-28)/2}px)`;
+  const x=b.offsetLeft-(box.clientWidth-b.offsetWidth)/2;box.scrollTo({left:x,behavior:smooth&&!reduce?'smooth':'auto'})}
+function switchCoach(t){const all=coaches(),from=curCoach();if(t===from||!all.includes(t))return;const dir=all.indexOf(t)>all.indexOf(from)?1:-1,box=$('#shelves');
+  S.lcoach=t;autosave();box.getAnimations().forEach(a=>a.cancel());const tok=box._tok=(box._tok||0)+1;renderCTabs();
+  if(reduce||!box.animate){renderShelves();box.animate&&box.animate([{opacity:0},{opacity:1}],{duration:120});return}
+  let done=false;const swap=()=>{if(done||box._tok!==tok)return;done=true;renderShelves();box.scrollTop=0;
+    [...box.children].forEach((c,i)=>c.animate([{opacity:0,transform:`translateX(${dir*34}px)`},{opacity:1,transform:'none'}],{duration:340,delay:i*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))};
+  const out=box.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-dir*22}px)`}],{duration:130,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+  out.onfinish=()=>{swap();out.cancel()};setTimeout(()=>{if(!done){swap();out.cancel()}},220)}
+{let sx=null,sy=0;const sh=$('#shelves');
+  sh.addEventListener('touchstart',e=>{sx=e.target.closest('.map')?null:e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  sh.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;const all=coaches(),i=all.indexOf(curCoach()),j=i+(dx<0?1:-1);if(j>=0&&j<all.length)switchCoach(all[j]);else sh.animate&&sh.animate([{transform:'none'},{transform:`translateX(${dx<0?-10:10}px)`},{transform:'none'}],{duration:260,easing:'ease-out'})},{passive:true})}
+addEventListener('resize',()=>placeCInd(false));
+{const _g=go;go=function(t,a){_g(t,a);if(t==='lessons')setTimeout(()=>placeCInd(false),40)}}
 </script>
 </body>
 </html>
