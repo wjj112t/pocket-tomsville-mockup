@@ -161,7 +161,8 @@ input[type=checkbox]:checked::after{scale:1}
 .moods{display:flex;justify-content:space-between;margin-top:var(--s2)}
 .moods button{width:48px;height:48px;border-radius:50%;color:var(--ink-2);display:grid;place-items:center;transition:transform .25s var(--spring),background .2s}
 .moods button[aria-pressed=true]{color:var(--acc);transform:scale(1.15)}.moods .i{width:30px;height:30px;stroke-width:1.6}
-.host{width:64px;flex:none;margin:0 0 calc(var(--pad) * -1)}
+.host{width:112px;height:120px;object-fit:contain;object-position:50% 50%;flex:none;margin:0;align-self:center}
+#sheet .row:has(#capHost){align-items:center;margin-bottom:var(--s3)}
 .q button{display:block;width:100%;text-align:left;margin-top:var(--s2)}
 .q button.right{background:var(--acc);color:#06201c;box-shadow:0 4px 0 #1f7a6e}
 .q button.wrong{animation:shake .35s}
@@ -409,7 +410,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <h1>Lessons</h1>
     <div class="sync" id="sync">Synced with the town app · just now</div>
     <div class="card"><div class="lbl"><span>Next bite · 5 min</span><span style="color:var(--lessons)">Chika</span></div>
-      <div class="row"><img class="host" style="width:72px" src="img/chika-03.png" alt="Chika"><div class="grow"><b class="r">ADHD starter · 3 of 10</b><div class="mini">Time blindness: why “5 minutes” lies</div></div><div class="ring" id="lessonRing" style="--p:.2" data-t="2/10"></div></div>
+      <div class="row"><img class="host" src="img/chika-03.png" alt="Chika"><div class="grow"><b class="r">ADHD starter · 3 of 10</b><div class="mini">Time blindness: why “5 minutes” lies</div></div><div class="ring" id="lessonRing" style="--p:.2" data-t="2/10"></div></div>
       <div class="q" id="quiz" style="margin-top:var(--s4)"><div class="mini" style="color:var(--ink)">Quick check: what helps most with time blindness?</div>
         <button class="chunk press" data-r="0">Trying harder to remember</button><button class="chunk press" data-r="1">Making time visible: a timer you can see</button><button class="chunk press" data-r="0">Doing everything at night</button></div></div>
     <div id="shelves"></div>
