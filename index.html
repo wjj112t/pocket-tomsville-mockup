@@ -329,6 +329,59 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .note{max-width:390px;margin:var(--s4) auto 0;color:#8f98bd;font-size:12.5px;padding:0 var(--s4)}
 @media (max-width:500px){body{padding:0}.phone{width:100vw;height:100dvh;border:0;border-radius:0}.notch,.note{display:none}.screen{padding-top:calc(var(--s4) + env(safe-area-inset-top))}.net{top:calc(var(--s2) + env(safe-area-inset-top))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:120ms!important;animation:none!important}.press:active{transform:none}}
+/* ===== REAL APP (Tom, 17 Dec): lesson player, night dim, trip, settings ===== */
+.toasts{z-index:12}.fx{z-index:11}.holo{z-index:11}
+.phone.dim::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:20;background:rgba(28,10,0,.36)}
+.stone.off{opacity:.35;border-style:dashed}
+.chead b{font-size:15px;line-height:1.2}
+.lp{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;background:linear-gradient(180deg,#0e1030,#1e1a46);padding:calc(var(--s3) + env(safe-area-inset-top)) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));opacity:0;transform:translateY(24px);transition:opacity .25s,transform .35s var(--spring,cubic-bezier(.2,.8,.2,1))}
+.lp.on{opacity:1;transform:none}
+.lp-bars{display:flex;gap:4px}.lp-bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+.lp-bars i::after{content:'';position:absolute;inset:0;background:var(--cc,var(--lessons));transform:scaleX(var(--f,0));transform-origin:left;transition:transform .3s}
+.lp-top{display:flex;align-items:center;gap:var(--s2);margin:var(--s3) 0 var(--s2)}
+.lp-k{flex:1;font:700 13px ui-rounded,system-ui;color:#a3aed8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#eef2ff;font-size:24px;line-height:1}
+.lp-stage{flex:1;position:relative;overflow:hidden}
+.lp-card{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:var(--s4);transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.lp-card.in-r{transform:translateX(38%);opacity:0}.lp-card.in-l{transform:translateX(-38%);opacity:0}
+.lp-card.out-l{transform:translateX(-30%);opacity:0}.lp-card.out-r{transform:translateX(30%);opacity:0}
+.lp-card h2{font:800 24px/1.18 ui-rounded,system-ui;color:#fff;margin:var(--s2) 0 var(--s4)}
+.lp-lbl{font:800 12px ui-rounded,system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--cc,var(--lessons))}
+.lp-coach{display:flex;gap:var(--s3);align-items:flex-end;margin-bottom:var(--s4)}
+.lp-coach img{width:112px;height:124px;margin-left:-8px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.lp-say{position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:18px 18px 18px 6px;padding:var(--s3);font-size:15.5px;line-height:1.45;color:#eef2ff}
+.lp-say::first-letter{text-transform:uppercase}
+.lp-ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2)}
+.lp-ul li{display:flex;gap:var(--s3);align-items:flex-start;background:rgba(255,255,255,.06);border-radius:14px;padding:var(--s3);font-size:15.5px;line-height:1.4}
+.lp-ul li::before{content:'';flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--cc,var(--lessons))}
+.lp-flow{display:grid;gap:0;counter-reset:f}
+.lp-flow div{counter-increment:f;display:flex;gap:var(--s3);align-items:center;position:relative;padding:var(--s2) 0;font-size:15.5px}
+.lp-flow div::before{content:counter(f);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px ui-rounded,system-ui;background:var(--cc,var(--lessons));color:#12133a}
+.lp-flow div:not(:last-child)::after{content:'';position:absolute;left:14px;top:38px;bottom:-8px;width:2px;background:rgba(255,255,255,.2)}
+.lp-ex{margin:0;border-left:3px solid var(--cc,var(--lessons));background:rgba(255,255,255,.06);border-radius:0 14px 14px 0;padding:var(--s3) var(--s4);font-size:15.5px;line-height:1.45;font-style:italic}
+.lp-chart{display:grid;gap:var(--s2)}.lp-chart .r1{display:grid;grid-template-columns:96px 1fr auto;gap:var(--s2);align-items:center;font-size:13.5px}
+.lp-chart .tr{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}.lp-chart .tr i{display:block;height:100%;border-radius:7px;background:var(--cc,var(--lessons));transform-origin:left;animation:lpg .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lpg{from{transform:scaleX(0)}}
+.lp-cmp{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}.lp-cmp th{text-align:left;font:800 12px ui-rounded,system-ui;color:var(--cc,var(--lessons));padding:0 var(--s2)}
+.lp-cmp td{background:rgba(255,255,255,.06);padding:var(--s2);vertical-align:top;line-height:1.35}.lp-cmp td:first-child{border-radius:10px 0 0 10px}.lp-cmp td:last-child{border-radius:0 10px 10px 0}
+.lp-opts{display:grid;gap:var(--s2);margin-top:var(--s3)}
+.lp-opt{text-align:left;width:100%;min-height:52px;border-radius:16px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#eef2ff;padding:var(--s3);font:600 15px/1.35 system-ui}
+.lp-opt.right{border-color:#4fd6c4;background:rgba(79,214,196,.18)}.lp-opt.wrong{border-color:#ff8a7a;background:rgba(255,138,122,.12);animation:lps .35s}
+.lp-opt:disabled{opacity:1}.lp-opt small{display:block;color:#a3aed8;font-weight:500;margin-top:4px}
+@keyframes lps{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lp-why{margin-top:var(--s3);border-radius:14px;padding:var(--s3);font-size:14.5px;line-height:1.4;background:rgba(255,255,255,.07)}
+.lp-why b{color:var(--cc,var(--lessons))}
+.lp-terms{display:grid;gap:var(--s2)}.lp-terms div{background:rgba(255,255,255,.06);border-radius:14px;padding:var(--s3)}.lp-terms b{display:block;font:800 15px ui-rounded,system-ui;color:#fff;margin-bottom:2px}.lp-terms span{font-size:14px;color:#c9d0ee;line-height:1.4}
+.lp-nav [hidden]{display:none}.lp-nav{display:flex;gap:var(--s2);padding-top:var(--s3)}.lp-nav .ghost{min-width:88px;min-height:52px}.lp-nav .chunk{flex:1;min-height:52px;font-size:16px}
+.lp-nav .chunk:disabled{opacity:.45}
+.lp-end{text-align:center;padding-top:var(--s2)}.lp-end .lp-big{width:150px;height:160px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.lp-stars{font-size:34px;letter-spacing:6px;color:#ffd36b;margin:var(--s1) 0}.lp-stars .o{color:rgba(255,255,255,.2)}
+.lp-stars span{display:inline-block;animation:lpst .5s cubic-bezier(.3,1.6,.5,1) both}.lp-stars span:nth-child(2){animation-delay:.15s}.lp-stars span:nth-child(3){animation-delay:.3s}
+@keyframes lpst{from{transform:scale(0) rotate(-40deg);opacity:0}}
+.lp-end h2{margin:var(--s1) 0}.lp-rc{text-align:left;margin-top:var(--s4);background:rgba(255,255,255,.06);border-radius:18px;padding:var(--s4)}
+.lp-rc .lp-ul li{background:none;padding:var(--s1) 0}
+@media (prefers-reduced-motion:reduce){.lp,.lp-card{transition:opacity .12s}.lp-card.in-r,.lp-card.in-l,.lp-card.out-l,.lp-card.out-r{transform:none}}
+
 </style>
 </head>
 <body>
@@ -341,24 +394,28 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
   <!-- HOME -->
   <section class="screen" id="s-home" aria-label="Home"><div class="tbg" aria-hidden="true"></div>
-    <div class="hero"><div class="hero-txt"><div class="hero-k"><span id="heroDay"></span> · <b class="r">Gioia</b></div><h1 class="hero-h" id="heroH">Hi, Tom</h1><script>(function(){const d=new Date(),h=d.getHours();document.getElementById('heroH').textContent=(h>=23||h<5?'Late night':h<12?'Morning':h<17?'Afternoon':'Evening')+', Tom';document.getElementById('heroDay').textContent=d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'})})()</script><p class="hero-line" id="greetTxt">Morning Tom! 3 things in your Inbox.</p><div class="hero-bond"><div class="bond"><i id="bond"></i></div><span class="lvb"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Lv <span id="lv">4</span></span></div></div><img id="greeter" data-host="gioia" src="img/gioia-11.png" alt="Gioia"></div>
+    <div class="hero"><div class="hero-txt"><div class="hero-k"><span id="heroDay"></span> · <b class="r">Gioia</b></div><h1 class="hero-h" id="heroH">Hi, Tom</h1><script>(function(){const d=new Date(),h=d.getHours();document.getElementById('heroH').textContent=(h>=23||h<5?'Late night':h<12?'Morning':h<17?'Afternoon':'Evening')+', Tom';document.getElementById('heroDay').textContent=d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'})})()</script><p class="hero-line" id="greetTxt">Morning Tom! 3 things in your Inbox.</p><div class="hero-bond"><div class="bond"><i id="bond"></i></div><span class="lvb"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Lv <span id="lv">1</span></span></div></div><img id="greeter" data-host="gioia" src="img/gioia-11.png" alt="Gioia"></div>
     <div class="card next">
       <div class="lbl"><span>Next up</span><span class="mini num" id="by"></span></div>
-      <h2 class="r" id="taskTitle">Reply to landlord about the lease</h2>
+      <h2 class="r" id="taskTitle"></h2>
       <div class="timer"><div class="tring" id="tring"><b class="num" id="tTime">25:00</b></div>
         <div class="tbtns"><button class="ghost press" id="tMinus">−5</button><button class="ghost press" id="tPlus">+5</button>
           <button class="chunk acc press wide" id="tGo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Start focus</span></button></div></div>
       <div class="then row"><button class="ghost press" id="taskDone" style="padding:0 var(--s3)"><svg class="i" aria-hidden="true"><use href="#i-task"/></svg> Done</button><div class="grow mini" id="thenTxt"></div></div></div>
     <div class="tiles">
-      <button class="tile press" data-go="spend"><div class="lbl">Left today</div><div class="v num">$<span id="left" data-hero="62">62</span></div><div><div class="mini num">of $80</div><div class="bar1"><i id="leftBar"></i></div></div></button>
+      <button class="tile press" data-go="spend"><div class="lbl">Left today</div><div class="v num">$<span id="left" data-hero="62">62</span></div><div><div class="mini num" id="leftOf">of $60</div><div class="bar1"><i id="leftBar"></i></div></div></button>
       <button class="tile press" data-go="stocks"><div class="lbl">Portfolio</div><div class="v num" id="pfTile" data-hero="0" data-pre="$">$0</div><div class="mini num" id="pfTileDay"></div></button>
-      <button class="tile press" data-go="lessons"><div class="lbl">Next lesson</div><div style="font:800 15px/1.2 ui-rounded,system-ui">Time blindness</div><div class="mini">Chika · 5 min</div></button>
-      <button class="tile press" data-go="habits"><div class="lbl">Habits</div><div class="v num" id="habTile">0/3</div><div class="mini">4-day streak</div></button>
+      <button class="tile press" data-go="lessons"><div class="lbl">Next lesson</div><div id="nlT" style="font:800 15px/1.2 ui-rounded,system-ui;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Loading…</div><div class="mini" id="nlC"></div></button>
+      <button class="tile press" data-go="habits"><div class="lbl">Habits</div><div class="v num" id="habTile">0/3</div><div class="mini" id="habStreak">today</div></button>
     </div>
     <div class="card"><div class="lbl">Quick spend</div><div class="chips" style="margin-top:0"><button class="chunk press" data-s="6" data-k="Coffee"><svg class="i" aria-hidden="true"><use href="#i-coffee"/></svg> $6</button><button class="chunk press" data-s="14" data-k="Food"><svg class="i" aria-hidden="true"><use href="#i-bowl"/></svg> $14</button><button class="chunk press" data-s="25" data-k="Shop"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg> $25</button></div></div>
     <div class="card"><div class="lbl"><span>Inbox</span><span class="mini" id="inCount">3 to sort</span></div><div id="inbox"></div></div>
     <div class="card" id="habCard"><div class="lbl">Habits</div><div id="habits"></div></div>
     <div class="card"><div class="lbl">This week</div><div class="week" id="week"></div></div>
+    <div class="card" id="setCard"><div class="lbl"><span>Settings</span><span class="mini" id="verTxt"></span></div>
+      <label class="item press"><input type="checkbox" id="dimT"><span class="grow">Night dim<div class="mini">Darker, warmer screen for a dark cabin</div></span><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg></div></label>
+      <form id="dForm" class="field" novalidate><input id="dAmt" inputmode="decimal" placeholder="Daily spending budget $" autocomplete="off"><button class="chunk acc press">Set</button></form><div class="hint" id="dHint" aria-live="polite"></div>
+      <button class="chunk press" id="updT" style="width:100%;margin-top:var(--s2)"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg> Check for update</button></div>
   </section>
 
   <!-- MONEY -->
@@ -366,9 +423,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <h1>Money</h1><img class="tchibi" id="tMoney" data-host="aurelia" src="img/aurelia-03.png" alt="Aurelia">
     <div class="seg" role="group" aria-label="Money view"><button class="press" data-m="spend" aria-pressed="true">Spending</button><button class="press" data-m="stocks" aria-pressed="false">Stocks</button></div>
     <div id="m-spend">
-    <div class="card"><div class="lbl"><span>Net worth</span><span class="mini num" id="nwDelta">+$1,240 this month</span></div>
-      <div class="big r num" id="nw" data-hero="48320" data-pre="$">$48,320</div>
-      <svg viewBox="0 0 300 60" width="100%" height="60" aria-hidden="true"><path class="draw" pathLength="1" d="M0 48 L40 44 L80 46 L120 36 L160 38 L200 28 L240 24 L296 14" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><circle class="fadein" cx="296" cy="14" r="4" fill="var(--acc)"/><circle class="pulse" cx="296" cy="14" r="4" fill="var(--acc)"/></svg></div>
+    <div class="card" id="tripCard"><div class="lbl"><span>Trip envelope</span><span class="mini" id="tripMeta"></span></div><div id="tripBody"></div></div>
     <div class="card"><div class="lbl"><span>Log a spend</span><span style="color:var(--money)">Aurelia</span></div>
       <form id="spendForm" class="field" novalidate style="margin-top:0"><input id="amt" placeholder="coffee 6.50  or  12 lunch with Ana" aria-describedby="amtHint" autocomplete="off" enterkeyhint="done">
         <button class="chunk acc press" id="saveSpend"><span class="swap"><span>Add</span><span class="dn">Adding…</span><span class="dn">Added <svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></span></button></form>
@@ -377,16 +432,13 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
       <div class="cats" id="cats2" role="group" aria-label="Category (tap or drop the card here)"></div></div>
     <div class="card droplist" id="spendList"><div class="lbl"><span>Today</span><span class="mini num" id="todayTotal"></span></div><div id="items"></div></div>
     <div class="card"><div class="lbl">This week by category</div><div id="cats"></div></div>
-    <div class="card"><div class="lbl"><span>Savings goals</span><span class="mini">tap to add $50</span></div><div id="goals"></div></div>
-    <div class="card"><div class="lbl">Subscriptions</div>
-      <div class="item"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg></div><div class="grow">Spotify<div class="mini">next 22 Dec</div></div><div class="num">$13.99</div></div>
-      <div class="item"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg></div><div class="grow">Claude<div class="mini">next 3 Jan</div></div><div class="num">$30.00</div></div></div>
+    <div class="card"><div class="lbl"><span>Savings goals</span><span class="mini">tap to add $50</span></div><div id="goals"></div><form id="gForm" class="field" novalidate><input id="gName" placeholder="Goal, e.g. New laptop" autocomplete="off" style="flex:1.3"><input id="gAmt" inputmode="decimal" placeholder="Target $" style="flex:.7"><button class="chunk acc press">Add</button></form><div class="hint" id="gHint" aria-live="polite"></div></div>
     </div>
     <div id="m-stocks" hidden>
       <div class="card"><div class="lbl"><span>My portfolio · ASX</span><span style="color:var(--money)">Aurelia</span></div>
         <div class="big r num" id="pfTotal" data-hero="0" data-pre="$">$0</div><div class="mini num" id="pfDay"></div>
-        <div id="holdings" style="margin-top:var(--s2)"></div></div>
-      <div class="card" id="detail"><div class="lbl"><span id="dTitle">VAS</span><span class="mini num" id="dPrice"></span></div>
+        <div id="holdings" style="margin-top:var(--s2)"></div><form id="hForm" class="field" novalidate><input id="hTick" placeholder="Ticker" autocomplete="off" autocapitalize="characters" style="flex:1"><input id="hQ" inputmode="decimal" placeholder="Units" style="flex:.8"><input id="hP" inputmode="decimal" placeholder="Price $" style="flex:.9"><button class="chunk acc press">Add</button></form><div class="hint" id="hHint" aria-live="polite"></div></div>
+      <div class="card" id="detail" hidden><div class="lbl"><span id="dTitle">VAS</span><span class="mini num" id="dPrice"></span></div>
         <div class="per" role="group" aria-label="Period"><button class="press" data-p="7" aria-pressed="false">1W</button><button class="press" data-p="30" aria-pressed="true">1M</button><button class="press" data-p="250" aria-pressed="false">1Y</button></div>
         <svg class="chart" id="chart" viewBox="0 0 320 150" preserveAspectRatio="none" aria-label="Price chart"></svg>
         <div class="legend"><span><i style="background:var(--ink)"></i>Price</span><span><i style="background:rgba(79,214,196,.35)"></i>Usual 1-month range</span><span><i style="background:none;border-top:2px dashed var(--ink-2);height:0"></i>Analyst avg target</span></div>
@@ -397,7 +449,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
         <form id="wForm" class="field" novalidate><input id="wTick" placeholder="Ticker, e.g. BHP" autocomplete="off" autocapitalize="characters" style="flex:1.1"><input id="wAt" inputmode="decimal" placeholder="Alert at $" style="flex:.9"><button class="chunk acc press">Add</button></form>
         <div class="hint" id="wHint" aria-live="polite"></div>
         <div class="mini">Tip: in quick capture, start a line with $ (like “$WES looks cheap”) and it lands here.</div></div>
-      <div class="mini">Example numbers in this mockup. The real app uses delayed prices. Ranges show how a stock moved in the past, not where it will go. Not advice.</div>
+      <div class="mini">Prices are the ones you type in. Live prices come in a later update. Not advice.</div>
     </div>
   </section>
 
@@ -411,7 +463,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
       <div class="row"><div class="grow mini" style="font-size:14px;color:var(--ink)">“What surprised you today, even a little?”</div></div>
       <div class="moods" role="group" aria-label="Mood (optional)"><button aria-pressed="false" aria-label="Rough"><svg class="i" aria-hidden="true"><use href="#i-f1"/></svg></button><button aria-pressed="false" aria-label="Meh"><svg class="i" aria-hidden="true"><use href="#i-f2"/></svg></button><button aria-pressed="false" aria-label="Okay"><svg class="i" aria-hidden="true"><use href="#i-f3"/></svg></button><button aria-pressed="false" aria-label="Good"><svg class="i" aria-hidden="true"><use href="#i-f4"/></svg></button><button aria-pressed="false" aria-label="Great"><svg class="i" aria-hidden="true"><use href="#i-f5"/></svg></button></div>
       <div class="field"><textarea id="refl" rows="3" placeholder="A line or two… (autosaves)"></textarea></div>
-      <div class="hint ok" id="reflHint" aria-live="polite"></div></div>
+      <div class="hint ok" id="reflHint" aria-live="polite"></div><button class="chunk acc press" id="reflSave" style="width:100%;margin-top:var(--s2)">Save reflection</button></div>
     <div class="card"><div class="lbl"><span>Fumio’s record</span><span style="color:var(--journal)">Fumio</span></div>
       <div class="row"><input class="search grow" id="find" type="search" placeholder="Search all your logs" aria-label="Search everything"></div>
       <div class="tl" id="results"></div></div>
@@ -420,20 +472,25 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <div class="card"><div class="lbl"><span>Year in pixels</span><span class="mini">tap a day</span></div><div class="pixels" id="pixels"></div></div>
     <div class="card"><div class="lbl">Timeline</div>
       <div class="tags" id="tlf"></div><div class="tl" id="timeline" style="margin-top:var(--s2)"></div>
-      <button class="chunk press" id="export" style="width:100%;margin-top:var(--s4)"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg> Export backup file (for syncing abroad)</button></div>
+      <button class="chunk press" id="export" style="width:100%;margin-top:var(--s4)"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg> Save backup file</button><button class="chunk press" id="restore" style="width:100%;margin-top:var(--s2)">Restore from a backup</button><input type="file" id="restoreF" accept="application/json,.json" hidden></div>
   </section>
 
   <!-- LESSONS -->
   <section class="screen" id="s-lessons" aria-label="Lessons" hidden><div class="tbg" aria-hidden="true"></div>
     <h1>Lessons</h1>
-    <div class="sync" id="sync">Synced with the town app · just now</div>
-    <div class="card"><div class="lbl"><span>Next bite · 5 min</span><span style="color:var(--lessons)">Chika</span></div>
-      <div class="row"><img class="host" src="img/chika-03.png" alt="Chika"><div class="grow"><b class="r">ADHD starter · 3 of 10</b><div class="mini">Time blindness: why “5 minutes” lies</div></div><div class="ring" id="lessonRing" style="--p:.2" data-t="2/10"></div></div>
-      <div class="q" id="quiz" style="margin-top:var(--s4)"><div class="mini" style="color:var(--ink)">Quick check: what helps most with time blindness?</div>
-        <button class="chunk press" data-r="0">Trying harder to remember</button><button class="chunk press" data-r="1">Making time visible: a timer you can see</button><button class="chunk press" data-r="0">Doing everything at night</button></div></div>
+    <div class="sync" id="sync">Saved on this phone · works offline</div>
+    <div class="card" id="ctn"><div class="lbl"><span id="ctnK">Next bite · 5 min</span><span id="ctnN" style="color:var(--lessons)"></span></div>
+      <div class="row"><img class="host" id="ctnImg" alt=""><div class="grow"><b class="r" id="ctnC">Loading lessons…</b><div class="mini" id="ctnT"></div></div><div class="ring" id="lessonRing" style="--p:0" data-t=""></div></div>
+      <button class="chunk acc press" id="ctnGo" style="width:100%;margin-top:var(--s3)"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Start</button></div>
     <div id="shelves"></div>
   </section>
 
+  <div class="lp" id="lp" hidden role="dialog" aria-modal="true" aria-label="Lesson">
+    <div class="lp-bars" id="lpBars"></div>
+    <div class="lp-top"><span class="lp-k" id="lpK"></span><button class="lp-x press" id="lpX" aria-label="Close lesson">×</button></div>
+    <div class="lp-stage" id="lpStage"></div>
+    <div class="lp-nav" id="lpNav"><button class="ghost press" id="lpBack">Back</button><button class="chunk acc press" id="lpNext">Next</button></div>
+  </div>
   <div class="scrim" id="scrim"></div>
   <div class="goo" aria-hidden="true"><i class="blob" style="--i:0;--x:-124px;--y:-96px"></i><i class="blob" style="--i:1;--x:-68px;--y:-168px"></i><i class="blob" style="--i:2;--x:0px;--y:-196px"></i><i class="blob" style="--i:3;--x:68px;--y:-168px"></i><i class="blob" style="--i:4;--x:124px;--y:-96px"></i></div>
   <div class="acts" id="acts">
@@ -459,7 +516,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <button class="tab press" data-t="lessons" data-c="var(--lessons)"><span class="e"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span>Lessons</button>
   </nav>
 </div>
-<p class="note">Mockup of Pocket Tomsville in style D. Try: tabs, + menu, log a spend (type letters to see validation), tick habits, × an Inbox item then Undo, answer the lesson quiz, write a reflection and reload (it comes back). Numbers are examples.</p>
+<p class="note">Pocket Tomsville. Try: tabs, + menu, log a spend (type letters to see validation), tick habits, × an Inbox item then Undo, answer the lesson quiz, write a reflection and reload (it comes back). Numbers are examples.</p>
 </div>
 
 <script>
@@ -469,12 +526,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-mock-v4';
+const KEY='pt-app-v1';const PT_V=1;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
-const DEF={v:1,tab:'home',left:62,inbox:['Sell old keyboard $40','Call dentist about the cleaning','Bond meter on the Lessons tab','$WES looks cheap after results'],tasks:['Reply to landlord about the lease','Book Macau airport transfer','Sort December receipts'],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:62,
-  ideas:['Pocket Tomsville widgets','Aurelia money lessons','Gioia guitar scene'],watch:[{t:'BHP',at:42,note:'Waiting for a dip',from:0,bell:1},{t:'CSL',at:240,note:'Healthcare, long term',from:0,bell:0}],held:'VAS',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:2,spends:{Coffee:18,Food:42,Shop:96,Transport:22,Other:0},items:[{cat:'Food',note:'Ramen',amt:14,at:Date.now()-2*36e5},{cat:'Coffee',note:'Flat white',amt:5.5,at:Date.now()-5*36e5}],last:Date.now(),scroll:{}};
+const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
 let S=Object.assign({},DEF,store.get());
+function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toDateString()}
+function newDay(){const d=new Date().toDateString();let ch=false;if(S.day!==d){ch=!!S.day;S.day=d;S.habits=[0,0,0];const sp=S.items.filter(i=>new Date(i.at).toDateString()===d).reduce((a,i)=>a+i.amt,0);S.left=Math.max(0,S.daily-sp)}
+  const wk=weekKey();if(S.wk!==wk){S.wk=wk;Object.keys(S.spends).forEach(k=>S.spends[k]=0)}return ch}newDay();
 let dirty=false;const save=()=>{S.last=Date.now();store.set(S);dirty=false};
 let t;const autosave=()=>{dirty=true;clearTimeout(t);t=setTimeout(save,300)};
 addEventListener('visibilitychange',()=>{if(document.hidden)save();else resume()});
@@ -568,8 +627,9 @@ let capBusy=false;$('#capGo').onclick=()=>{if(capBusy)return;capBusy=true;const 
   S.inbox=lines.filter(l=>!st.includes(l)).concat(S.inbox);renderWatch();if(st.length)toast(`${st.length} stock${st.length>1?'s':''} added to watchlist`,'img/aurelia-01.png');S.cap='';save();renderInbox();sheet(false);go('home');cheer($('#greeter'));toast(`${lines.length-st.length} added to Inbox`,'img/chika-12.png');capBusy=false};
 
 /* ---- HOME ---- */
-(function week(){const d=['M','T','W','T','F','S','S'],n=[14,15,16,17,18,19,20],dots=[['dm','dj'],['dm','dl','dj'],['dm','dh'],[],[],[],[]];
-  $('#week').innerHTML=d.map((x,i)=>`<div class="day${i==2?' today':''}">${x}<b class="num">${n[i]}</b><div class="dots">${dots[i].map(c=>`<i class="${c}"></i>`).join('')}</div></div>`).join('')})();
+function renderWeek(){const m=new Date(weekKey()),td=new Date().toDateString(),cl={money:'dm',idea:'dj',refl:'dj',lesson:'dl'};
+  $('#week').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const ds=d.toDateString(),dots=[...new Set(S.log.filter(e=>new Date(e.at).toDateString()===ds).map(e=>cl[e.type]).filter(Boolean))];
+  return `<div class="day${ds===td?' today':''}">${'MTWTFSS'[i]}<b class="num">${d.getDate()}</b><div class="dots">${dots.map(c=>`<i class="${c}"></i>`).join('')}</div></div>`}).join('')}renderWeek();
 /* ---- INBOX: sort each item, Chika guesses ---- */
 const DEST={idea:['bulb','Idea'],task:['task','Task'],money:['coin','Money'],stock:['stock','Stock']};
 function guess(t){if(/^\$[A-Za-z]{2,5}\b/.test(t))return'stock';if(/\$\s?\d|\b\d+\s?(dollars|aud)\b|\b(sell|sold|paid|spent|refund)\b/i.test(t))return'money';
@@ -624,7 +684,7 @@ $$('#habits input').forEach((c,i)=>c.onchange=()=>{S.habits[i]=c.checked?1:0;c.n
   if(c.checked){cheer($('#greeter'));S.bond=Math.min(100,S.bond+6);$('#bond').style.width=S.bond+'%';if(S.habits.every(Boolean)){const r=c.getBoundingClientRect(),p=ph.getBoundingClientRect();confetti(r.left-p.left,r.top-p.top);toast('All habits done today! Bond +1','img/gioia-09.png');$('#lv').textContent=5}}autosave()});
 const left=$('#left');left.dataset.v=S.left;left.textContent=money(S.left);$('#bond').style.width=S.bond+'%';
 function tMoneyFace(){const t=$('#tMoney');if(t)face(t)}
-function renderLeft(){left.dataset.hero=S.left;tMoneyFace();count(left,S.left);$('#leftBar').style.transform=`scaleX(${Math.min(1,S.left/80)})`}
+function renderLeft(){left.dataset.hero=S.left;tMoneyFace();count(left,S.left);$('#leftBar').style.transform=`scaleX(${Math.min(1,S.left/(S.daily||60))})`}
 $$('#s-home .chips .chunk').forEach(b=>b.onclick=()=>{const old=S.left,k=b.dataset.k,v=+b.dataset.s;S.left=Math.max(0,S.left-v);S.spends[k]+=v;S.items.unshift({cat:k,note:k,amt:v,at:Date.now()});renderItems();renderLeft();renderCats();logIt('money',`${k} $${v}`);autosave();
   toast(`Logged ${k.toLowerCase()} $${v}`+(S.left<20?' · getting low':''),S.left<20?'img/aurelia-08.png':'img/aurelia-01.png',()=>{S.left=old;S.spends[k]-=v;S.items.shift();renderItems();renderLeft();renderCats();autosave()})});
 $$('.tile').forEach(t=>t.onclick=()=>{const g=t.dataset.go;if(g==='habits'){$('#habCard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
@@ -687,14 +747,9 @@ function renderIdeas(){$('#ideas').innerHTML='';S.ideas.slice(0,5).forEach(t=>{c
 const refl=$('#refl');refl.value=S.refl;if(S.refl)$('#reflHint').textContent='Restored your draft';
 refl.oninput=()=>{S.refl=refl.value;autosave();$('#reflHint').textContent='Saved on this phone'};
 $$('.moods button').forEach((b,i)=>{b.setAttribute('aria-pressed',S.mood===i);b.onclick=()=>{S.mood=S.mood===i?-1:i;$$('.moods button').forEach((x,j)=>x.setAttribute('aria-pressed',S.mood===j));autosave()}});
-$('#pixels').onclick=e=>{const i=[...e.currentTarget.children].indexOf(e.target);if(i<0)return;toast(i<48?`Day ${i+1}: 2 spends, 1 idea, mood good`:'Not yet. Fumio will fill this in.','img/ledger-pleased.png')};
-$('#pixels').innerHTML=[...Array(56)].map((_,i)=>{const o=i<48?.25+((i*7)%5)/6:0;return `<i style="${o?'background:var(--acc);opacity:'+o.toFixed(2):''}"></i>`}).join('');
+renderPixels();
 
 /* ---- LESSONS: quiz → success + confetti + goal ring ---- */
-$$('#quiz button').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){b.classList.add('right');const r=b.getBoundingClientRect(),p=ph.getBoundingClientRect();confetti(r.left-p.left+r.width/2,r.top-p.top);
-  S.lesson=Math.max(S.lesson,3);const ring=$('#lessonRing');ring.style.setProperty('--p',S.lesson/10);ring.dataset.t=S.lesson+'/10';S.done['Time blindness and visible timers']=true;logIt('lesson','Passed: Time blindness');renderShelves();toast('Bite passed! Synced to the town','img/chika-12.png');autosave()}
-  else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');toast('Not quite. Try again, no penalty','img/chika-07.png')}});
-if(S.lesson>2){const ring=$('#lessonRing');ring.style.setProperty('--p',S.lesson/10);ring.dataset.t=S.lesson+'/10'}
 
 /* ---- shared log for Fumio ---- */
 function logIt(type,text){S.log.unshift({type,text,at:Date.now()});S.log=S.log.slice(0,200);autosave();if(typeof renderTimeline==='function')renderTimeline()}
@@ -724,7 +779,7 @@ function drawChart(){const h=HOLD.find(x=>x.t===S.held)||HOLD[0],n=S.per||30,d=s
   $('#dRange').textContent=`In most past months ${h.t} stayed between $${money(+lo.toFixed(2))} and $${money(+hi.toFixed(2))}. Analysts’ average target: $${money(h.tgt)} (their opinion, often wrong).`;
   $('#events').innerHTML=h.ev.map(e=>`<div class="item"><div class="ic">${I('cal')}</div><span class="grow">${e[0]}</span><span class="mini">${e[1]}</span></div>`).join('');
   $$('.per button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===n));void $('#chart').getBoundingClientRect();$('#chart').classList.add('drawing')}
-setInterval(()=>{if(reduce||document.hidden||S.tab!=='money'||$('#m-stocks').hidden)return;const k=Math.floor(Math.random()*HOLD.length),h=HOLD[k],old=h.p;
+setInterval(()=>{if(true||reduce||document.hidden||S.tab!=='money'||$('#m-stocks').hidden)return;const k=Math.floor(Math.random()*HOLD.length),h=HOLD[k],old=h.p;
   h.p=Math.round(h.p*(1+(Math.random()-.5)*.006)*100)/100;renderHold();const n=$$('#holdings .item')[k]?.querySelector('.num');if(n)n.classList.add(h.p>=old?'flash-up':'flash-dn');
   if(S.held===h.t)$('#dPrice').textContent='$'+money(h.p)},4000); // example prices only, never real
 $$('.per button').forEach(b=>b.onclick=()=>{S.per=+b.dataset.p;autosave();drawChart()});
@@ -743,17 +798,14 @@ $('#wForm').onsubmit=e=>{e.preventDefault();const t=$('#wTick').value.trim().toU
 
 /* ---- FUMIO: search, recap, pixels, timeline, export ---- */
 const TYPES={all:['','All'],money:['coin','Money'],idea:['bulb','Ideas'],refl:['pen','Reflect'],lesson:['cap','Lessons']};let tlf='all';
-function everything(){const seed=[['money','Logged food $14',1],['idea','Pocket Tomsville widgets',1],['refl','Felt good after the walk',2],['lesson','Passed: Cognitive biases',3],['money','Spotify renews 22 Dec',4],['idea','Aurelia money lessons',5]].map(([type,text,d])=>({type,text,at:Date.now()-d*864e5}));
-  return S.log.concat(S.ideas.map(t=>({type:'idea',text:t,at:0})),S.refl?[{type:'refl',text:S.refl,at:Date.now()}]:[],seed)}
+function everything(){return S.log}
 const ago=t=>{if(!t)return'';const d=Math.floor((Date.now()-t)/864e5);return d<1?'today':d<2?'yesterday':d+' days ago'};
 const row=e=>{const el=document.createElement('div');el.className='item';el.innerHTML=`<div class="ic">${I(TYPES[e.type][0])}</div><span class="grow"></span><span class="mini">${ago(e.at)}</span>`;el.querySelector('span').textContent=e.text;return el};
 $('#find').oninput=e=>{const q=e.target.value.trim().toLowerCase(),box=$('#results');box.innerHTML='';if(!q)return;const hits=everything().filter(x=>x.text.toLowerCase().includes(q)).slice(0,6);
   if(!hits.length){box.innerHTML='<div class="mini" style="padding:var(--s2) 0">Nothing yet. Fumio keeps looking as you log.</div>';return}hits.forEach(h=>box.appendChild(row(h)))};
 function renderTimeline(){$('#tlf').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="tag press${k===tlf?' on':''}" data-k="${k}">${v[0]?I(v[0]):''}<span>${v[1]}</span></button>`).join('');
   $$('#tlf .tag').forEach(b=>b.onclick=()=>{tlf=b.dataset.k;renderTimeline()});const box=$('#timeline');box.innerHTML='';everything().filter(e=>tlf==='all'||e.type===tlf).slice(0,8).forEach(e=>box.appendChild(row(e)))}
-$('#recap').innerHTML=[['$'+money(Object.values(S.spends).reduce((a,b)=>a+b,0)),'spent'],[S.ideas.length+3,'ideas'],['Good','avg mood'],[Object.values(S.done).filter(Boolean).length+2,'lessons']].map(([b,l])=>`<div><b>${b}</b><span>${l}</span></div>`).join('');
-$('#export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Pocket Tomsville',exported:new Date().toISOString(),data:S},null,2)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='pocket-tomsville-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup saved · import it on the desktop','img/ledger-pleased.png')};
+renderRecap();
 
 /* ---- LESSONS: one shelf per coach, topics from the town's LEARNING-BANK.md ---- */
 const TOPICS={"sati": [["Conscious vs subconscious mind", false], ["Cognitive biases", false], ["Cognitive dissonance", false], ["Decision-making", false]], "wil": [["Neuroplasticity", false], ["Learned helplessness", false], ["Intrinsic vs extrinsic motivation", false]], "vera": [["Conformity", false], ["Social proof", false], ["Bystander effect", false], ["Attribution theory", false], ["Personality theories", false], ["Social psychology", false]], "ren": [["Peer pressure", false], ["Tall poppy syndrome", false]], "juno": [["Attachment theory", false]], "ritu": [["Social conditioning", false], ["Behavioural psychology", false], ["Psychology of habits", false]], "ledger": [["Political geography", false], ["Soft power vs hard power", false], ["Maritime geopolitics", false], ["Thucydides trap", false], ["Strategic chokepoints", false], ["Nuclear deterrence", false], ["Regional hegemony", false], ["Global South", false], ["Multilateralism", false], ["International law", false], ["Refugee politics", false], ["Security dilemma", false]], "rumi": [["Political ideologies", false], ["Democracy vs authoritarianism", false], ["Legislative, executive and judicial branches", false], ["Human rights", false], ["Populism", false], ["Nationalism", false], ["Lobbying", false], ["Bureaucracy", false], ["Decentralisation", false]], "penny": [["Budgeting and where money goes", false], ["Emergency fund", false], ["How shares and ETFs work", false], ["Dividends, index funds, fees and compounding", false], ["Reading a stock page (P/E, market cap, 52-week range)", false], ["Capital gains tax and franking credits (AU)", false], ["Super basics (AU)", false], ["Money and ADHD: impulse spending guard rails", false]], "ada": [["Time blindness and visible timers", false], ["Starting tasks: tiny first steps and body doubling", false], ["Focus and hyperfocus", false], ["Money and ADHD: impulse spending guard rails", false]]};
@@ -909,16 +961,214 @@ $$('.screen').forEach(sc=>{let y0=null,d=0;
     else{ptr.style.opacity=0}})});
 /* milestones: confetti when a ring crosses 25/50/75/100% */
 const quarter=f=>Math.floor(f*4+1e-9);
-S.goals=S.goals||[{n:'Macau trip',s:1360,t:2000},{n:'New laptop',s:900,t:3000}];
+S.goals=S.goals||[];
 function renderGoals(){const box=$('#goals');box.innerHTML='';S.goals.forEach((g,i)=>{const f=Math.min(1,g.s/g.t),b=document.createElement('button');b.className='row goal press';
   b.innerHTML=`<div class="ring" style="--p:${f}" data-t="${Math.round(f*100)}%"></div><div class="grow"><b></b><div class="mini num">$${money(g.s)} of $${money(g.t)}</div></div><span class="mini" style="color:var(--acc)">+$50</span>`;b.querySelector('b').textContent=g.n;
   b.onclick=()=>{const old=g.s;g.s=Math.min(g.t,g.s+50);const crossed=quarter(g.s/g.t)>quarter(old/g.t);renderGoals();autosave();const ring=$$('#goals .ring')[i];
     if(crossed){const [x,y]=at(ring);confetti(x,y);const t=$('#tMoney');t&&pose(t,'img/aurelia-09.png',tMoneyFace,2200)}
-    toast(crossed?`${g.n}: ${Math.round(quarter(g.s/g.t)*25)}% reached!`:`+$50 to ${g.n}`,crossed?'img/aurelia-09.png':'img/aurelia-01.png',()=>{g.s=old;renderGoals();autosave()})};box.appendChild(b)})}
-renderGoals();
+    toast(crossed?`${g.n}: ${Math.round(quarter(g.s/g.t)*25)}% reached!`:`+$50 to ${g.n}`,crossed?'img/aurelia-09.png':'img/aurelia-01.png',()=>{g.s=old;renderGoals();autosave()})};box.appendChild(b)});if(!S.goals.length)box.innerHTML='<div class="mini" style="padding:var(--s2) 0">No goals yet. Add one below, then tap it to put $50 in.</div>'}
+window.renderGoals=renderGoals;renderGoals();
 let prevRing={};const _rs=renderShelves;renderShelves=function(){_rs();$$('#shelves .coach').forEach(c=>{const name=c.dataset.name,r=c.querySelector('.stone.done:last-of-type')||c.querySelector('.map'),f=+c.dataset.p;
   if(name in prevRing&&quarter(f)>quarter(prevRing[name])){const [x,y]=at(r);confetti(x,y);hop(c.querySelector('img'))}prevRing[name]=f})};renderShelves();
 })();
+
+/* ===== REAL APP (Tom, 17 Dec): real lessons, real data, trip envelope, night dim, backup, updates over Wi-Fi =====
+   Functions here are declarations on purpose: they replace the mockup versions everywhere (hoisted). Shared state uses var (no TDZ). */
+var LES=null,L=null;
+var hap=(st='LIGHT')=>{try{window.Capacitor.Plugins.Haptics.impact({style:st})}catch(e){}};
+ph.addEventListener('pointerdown',e=>{if(e.target.closest('.press,.lp-opt'))hap()},{passive:true});
+
+/* ---- stocks: holdings you type in (no fake prices) ---- */
+function renderHold(){const box=$('#holdings');box.innerHTML='';let tot=0;(S.hold||[]).forEach((h,i)=>{tot+=h.q*h.p;const el=document.createElement('div');el.className='item';
+  el.innerHTML=`<div class="grow"><span class="tick"></span><div class="mini num">${money(h.q)} units at $${money(h.p)}</div></div><div class="num" style="text-align:right;min-width:76px">$${money(Math.round(h.q*h.p*100)/100)}</div><button class="x press" aria-label="Remove">×</button>`;
+  el.querySelector('.tick').textContent=h.t;el.querySelector('.x').onclick=()=>{const old=S.hold.slice();S.hold.splice(i,1);autosave();renderHold();toast('Removed '+h.t,null,()=>{S.hold=old;autosave();renderHold()})};box.appendChild(el)});
+  if(!S.hold.length)box.innerHTML='<div class="mini" style="padding:var(--s2) 0">No holdings yet. Add a ticker, how many units, and the price.</div>';
+  const v=Math.round(tot);$('#pfTotal').dataset.hero=$('#pfTile').dataset.hero=v;$('#pfTotal').textContent=$('#pfTile').textContent='$'+money(v);$('#pfDay').textContent=$('#pfTileDay').textContent=S.hold.length?`${S.hold.length} holding${S.hold.length>1?'s':''} · your prices`:'add holdings in Money'}
+function drawChart(){}
+function renderWatch(){$('#watch').innerHTML='';S.watch.forEach((w,i)=>{const el=document.createElement('div');el.className='item';
+  el.innerHTML=`<div class="grow"><span class="tick"></span>${w.from?'<span class="from">from Journal</span>':''}<div class="mini"></div></div><div class="num mini" style="text-align:right">${w.at?'alert $'+money(w.at):'no alert'}</div><button class="x press" aria-label="Remove">×</button>`;
+  el.querySelector('.tick').textContent=w.t;el.querySelector('.mini').textContent=w.note||'';
+  el.querySelector('.x').onclick=()=>{const old=S.watch.slice();S.watch.splice(i,1);autosave();renderWatch();toast(`Removed ${w.t}`,null,()=>{S.watch=old;autosave();renderWatch()})};$('#watch').appendChild(el)});$('#wCount').textContent=S.watch.length+' watching'}
+$('#hForm').onsubmit=e=>{e.preventDefault();const t=$('#hTick').value.trim().toUpperCase().replace(/^\$/,''),q=parseAmt($('#hQ').value),p=parseAmt($('#hP').value),h=$('#hHint');h.className='hint';
+  if(!/^[A-Z0-9]{2,5}$/.test(t)){h.textContent='Ticker is 2–5 letters, like VAS';return}if(!q){h.textContent='Units: a number, like 120';return}if(!p){h.textContent='Price: a number, like 104.50';return}
+  S.hold.push({t,q,p});logIt('money',`Holding ${t} · ${money(q)} units`);autosave();renderHold();h.className='hint ok';h.textContent='✓ Added '+t;$('#hTick').value=$('#hQ').value=$('#hP').value=''};
+renderHold();renderWatch();
+
+/* ---- goals: add your own ---- */
+$('#gForm').onsubmit=e=>{e.preventDefault();const n=$('#gName').value.trim(),t=parseAmt($('#gAmt').value),h=$('#gHint');h.className='hint';
+  if(!n){h.textContent='Give the goal a name';return}if(!t){h.textContent='Target: a number, like 2000';return}S.goals.push({n,s:0,t});autosave();renderGoals();h.className='hint ok';h.textContent='✓ Goal added';$('#gName').value=$('#gAmt').value=''};
+
+
+/* ---- daily budget + trip envelope ---- */
+$('#leftOf').textContent='of $'+money(S.daily);
+$('#dForm').onsubmit=e=>{e.preventDefault();const a=parseAmt($('#dAmt').value),h=$('#dHint');if(!a){h.className='hint';h.textContent='Numbers only, like 60';return}
+  const td=new Date().toDateString(),sp=S.items.filter(i=>new Date(i.at).toDateString()===td).reduce((x,i)=>x+i.amt,0);S.daily=a;S.left=Math.max(0,a-sp);autosave();renderLeft();$('#leftOf').textContent='of $'+money(a);h.className='hint ok';h.textContent='✓ $'+money(a)+' a day';$('#dAmt').value=''};
+function renderTrip(){const b=$('#tripBody'),t=S.trip;if(!b)return;
+  if(!t){$('#tripMeta').textContent='';b.innerHTML=`<div class="mini" style="margin-bottom:var(--s2)">Set a budget for a trip. Every spend you log while it's on counts toward it.</div><form id="tForm" class="field" novalidate style="margin-top:0"><input id="tName" value="Tassie" placeholder="Trip name" autocomplete="off" style="flex:1.1"><input id="tAmt" inputmode="decimal" placeholder="Budget $" style="flex:.9"><button class="chunk acc press">Start</button></form><div class="hint" id="tHint" aria-live="polite"></div>`;
+    $('#tForm').onsubmit=e=>{e.preventDefault();const n=$('#tName').value.trim()||'Trip',a=parseAmt($('#tAmt').value);if(!a){$('#tHint').textContent='Budget: numbers only, like 800';return}
+      S.trip={n,b:a,start:Date.now()};logIt('money',`Started ${n} trip · $${money(a)} budget`);autosave();renderTrip();toast(`${n} envelope started`,'img/aurelia-09.png')};return}
+  const spent=S.items.filter(i=>i.at>=t.start).reduce((a,i)=>a+i.amt,0),left=t.b-spent,f=Math.max(0,Math.min(1,left/t.b)),days=Math.max(1,Math.ceil((Date.now()-t.start)/864e5));
+  $('#tripMeta').textContent=`${t.n} · day ${days}`;
+  b.innerHTML=`<div class="big r num">$${money(Math.max(0,Math.round(left*100)/100))}</div><div class="mini num">${left<0?`Over by $${money(-left)} · `:'left · '}spent $${money(spent)} of $${money(t.b)} · about $${money(Math.round(spent/days))} a day</div><div class="bar1" style="margin-top:var(--s2)"><i style="transform:scaleX(${f})"></i></div><button class="chunk press" id="tEnd" style="width:100%;margin-top:var(--s3)">End trip</button>`;
+  $('#tEnd').onclick=()=>{if(!confirm(`End the ${t.n} envelope? Your spends stay in your log.`))return;logIt('money',`Ended ${t.n} trip · spent $${money(spent)} of $${money(t.b)}`);S.trip=null;autosave();renderTrip()}}
+{const _l=renderLeft;renderLeft=function(){_l();renderTrip()}}renderTrip();
+
+/* ---- night dim ---- */
+const dimT=$('#dimT');dimT.checked=!!S.dim;ph.classList.toggle('dim',!!S.dim);dimT.onchange=()=>{S.dim=dimT.checked?1:0;ph.classList.toggle('dim',!!S.dim);autosave()};
+
+/* ---- journal: real reflections, moods, pixels, recap ---- */
+$('#reflSave').onclick=()=>{const t=refl.value.trim();if(!t){refl.classList.add('shake');setTimeout(()=>refl.classList.remove('shake'),400);return}
+  S.refls.unshift({text:t,mood:S.mood,at:Date.now()});logIt('refl',t);S.refl='';refl.value='';$('#reflHint').textContent='✓ Saved. Rumi will remember this.';autosave();cheer($('#tJournal'))};
+$$('.moods button').forEach(b=>b.addEventListener('click',()=>{if(S.mood<0)delete S.moods[S.day];else S.moods[S.day]=S.mood;autosave();renderPixels();renderRecap()}));
+function renderPixels(){const box=$('#pixels');if(!box)return;const MC=['#8a7fd0','#7fb2ff','#a3aed8','#4fd6c4','#ffd36b'],days=[];for(let i=55;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+  box.innerHTML=days.map(d=>{const ds=d.toDateString(),m=S.moods&&S.moods[ds],n=S.log.filter(e=>new Date(e.at).toDateString()===ds).length;
+    return `<i title="${ds}" style="${m!=null?'background:'+MC[m]:n?'background:var(--acc);opacity:'+Math.min(1,.25+n*.12).toFixed(2):''}"></i>`}).join('');
+  box.onclick=e=>{const i=[...box.children].indexOf(e.target);if(i<0)return;const ds=days[i].toDateString(),es=S.log.filter(x=>new Date(x.at).toDateString()===ds),m=S.moods[ds];
+    const c=t=>es.filter(x=>x.type===t).length;toast(es.length||m!=null?`${days[i].toLocaleDateString('en-AU',{day:'numeric',month:'short'})}: ${c('money')} money, ${c('idea')} ideas, ${c('lesson')} lessons${m!=null?', mood '+['rough','meh','okay','good','great'][m]:''}`:'Nothing logged that day.','img/ledger-pleased.png')}}
+function renderRecap(){const box=$('#recap');if(!box)return;const wk=new Date(weekKey()).getTime(),es=S.log.filter(e=>e.at>=wk),ms=Object.entries(S.moods||{}).filter(([d])=>new Date(d).getTime()>=wk).map(([,v])=>v);
+  const sp=S.items.filter(i=>i.at>=wk).reduce((a,i)=>a+i.amt,0),avg=ms.length?['Rough','Meh','Okay','Good','Great'][Math.round(ms.reduce((a,b)=>a+b,0)/ms.length)]:'–';
+  box.innerHTML=[['$'+money(Math.round(sp)),'spent'],[es.filter(e=>e.type==='idea').length,'ideas'],[avg,'avg mood'],[es.filter(e=>e.type==='lesson').length,'lessons']].map(([b,l])=>`<div><b>${b}</b><span>${l}</span></div>`).join('')}
+{const _lg=logIt;logIt=function(a,b){_lg(a,b);renderWeek();renderPixels();renderRecap()}}renderPixels();renderRecap();renderTimeline();
+
+/* ---- backup: share sheet on the phone, download in a browser; restore from a file ---- */
+$('#export').onclick=async()=>{const name=`pocket-tomsville-backup-${new Date().toISOString().slice(0,10)}.json`,json=JSON.stringify({app:'Pocket Tomsville',v:PT_V,exported:new Date().toISOString(),data:S},null,1);
+  const P=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?window.Capacitor.Plugins:null;
+  try{if(P&&P.Filesystem&&P.Share){const r=await P.Filesystem.writeFile({path:name,data:json,directory:'CACHE',encoding:'utf8'});await P.Share.share({title:'Pocket Tomsville backup',url:r.uri});}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+    S.lastBackup=Date.now();autosave();toast('Backup ready · save it to Files or send it to the Mac','img/ledger-pleased.png')}catch(e){if(!/cancel/i.test(String(e&&e.message)))toast('Backup did not save. Try again.','img/ledger-pleased.png')}};
+$('#restore').onclick=()=>$('#restoreF').click();
+$('#restoreF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='Pocket Tomsville'||!j.data)throw 0;
+  if(!confirm(`Replace everything on this phone with the backup from ${new Date(j.exported).toLocaleString('en-AU')}? This can't be undone.`))return;S=Object.assign({},DEF,j.data);save();location.reload()}catch(_){toast('That file is not a Pocket Tomsville backup.',null)}};r.readAsText(f);e.target.value=''};
+
+/* ===== LESSONS: the town's written courses, one card per course, story-card player ===== */
+var TEACH={ada:['Chika','img/chika-09.png','#7fb2ff','chika'],penny:['Aurelia','img/aurelia-05.png','#e0b04a','aurelia'],echo:['Gioia','img/gioia-01.png','#4fd6c4','gioia'],
+  ledger:['Fumio','img/ledger-pleased.png','#6f86c9'],rumi:['Rumi','img/rumi-neutral.png','#d99aa8'],vera:['Iris','img/vera-neutral.png','#b48cff'],sati:['Sati','img/sati-neutral.png','#e8e4da'],
+  wil:['Wil','img/wil-neutral.png','#d8b36a'],ritu:['Ritu','img/ritu-neutral.png','#c9ccd6'],juno:['Nayeli','img/juno-neutral.png','#a57ee8'],tess:['Bayan','img/tess-neutral.png','#ff9f7a'],
+  sol:['Hikma','img/sol-neutral.png','#f0c36a'],mira:['Salma','img/mira-neutral.png','#7fd1a8'],kokoro:['Kokoro','img/kokoro-neutral.png','#ff8fb1'],kai:['Jasper','img/kai-neutral.png','#8fc7ff'],
+  dex:['Mercer','','#c79a6a'],rio:['Kenzo','','#7fbf7f'],ventura:['Ventura','','#e7a35c'],ren:['Dao','','#9bc53d']};
+function tInfo(t){return TEACH[t]||[t,'','#7fb2ff']}
+function avatar(t){const [n,img,col]=tInfo(t);if(img)return img;return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><circle cx="48" cy="52" r="38" fill="${col}"/><text x="48" y="66" text-anchor="middle" font-family="system-ui" font-weight="800" font-size="40" fill="#12133a">${n[0]}</text></svg>`)}
+function coachImg(im,t,expr){const [,,,host]=tInfo(t);if(host&&POOL[host]){const pp=POOL[host],list=/pleas|laugh|happy|excit|proud/.test(expr||'')?pp.done:(pp.day||pp.ok);
+    let o=list.filter(x=>`img/${host}-${x}.png`!==im.getAttribute('src'));im.src=`img/${host}-${o[Math.floor(Math.random()*o.length)]||list[0]}.png`}else im.src=avatar(t)}
+function lkey(c,n){return c.id+':'+n}
+function cProg(c){const n=c.units.length,d=c.units.filter((_,k)=>S.lp[lkey(c,k+1)]).length,nx=c.units.findIndex((_,k)=>!S.lp[lkey(c,k+1)]);return{n,d,nx}}
+function coachLv(t){return 1+Math.floor(Object.keys(S.lp).filter(k=>{const c=LES&&LES.find(x=>x.id===k.split(':')[0]);return c&&c.teacher===t}).length/3)}
+function lastStudied(t){const x=S.studied[t];if(!x)return'new';const d=Math.floor((Date.now()-x)/864e5);return d<1?'studied today':d<2?'studied yesterday':`studied ${d} days ago`}
+function renderShelves(){if(!LES)return;const box=$('#shelves');box.innerHTML='';
+  const rank=c=>{const p=cProg(c);return S.lpos&&S.lpos.c===c.id?-1:p.d>0&&p.d<p.n?0:p.d===p.n?2:1};
+  LES.slice().sort((a,b)=>rank(a)-rank(b)).forEach(c=>{const [name,,col]=tInfo(c.teacher),{n,d,nx}=cProg(c);if(SEL[c.id]==null||SEL[c.id]>=n)SEL[c.id]=nx<0?n-1:nx;const sel=SEL[c.id];
+    const el=document.createElement('div');el.className='card coach';el.dataset.id=c.id;el.dataset.name=c.id;el.dataset.p=d/n;el.style.setProperty('--cc',col);
+    const X=k=>20+k*44,Y=k=>k%2?50:22,W=X(n-1)+24;let p=`M${X(0)} ${Y(0)}`;for(let k=1;k<n;k++){const mx=(X(k-1)+X(k))/2;p+=` C${mx} ${Y(k-1)} ${mx} ${Y(k)} ${X(k)} ${Y(k)}`}
+    let dd=`M${X(0)} ${Y(0)}`;for(let k=1;k<=Math.max(0,(nx<0?n:nx)-1)&&k<n;k++){const mx=(X(k-1)+X(k))/2;dd+=` C${mx} ${Y(k-1)} ${mx} ${Y(k)} ${X(k)} ${Y(k)}`}
+    el.innerHTML=`<img alt="${name}"><div style="min-width:0"><div class="chead"><b></b><span class="lvb">${I('heart')} Lv ${coachLv(c.teacher)}</span></div>
+      <div class="mini cmeta"></div><div class="map" role="group" aria-label="${d} of ${n} bites done"><div class="map-in" style="width:${W}px"><svg class="path" aria-hidden="true"><path d="${p}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="3 5"/>${d?`<path d="${dd}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`:''}</svg></div></div>
+      <div class="cnext"><span class="cn-t"><small></small><span></span></span><button class="cstart press"></button></div></div>`;
+    el.querySelector('.chead b').textContent=c.title;el.querySelector('.cmeta').textContent=`${name} · ${d}/${n} bites · ${lastStudied(c.teacher)}`;
+    const mi=el.querySelector('.map-in');c.units.forEach((u,k)=>{const dn=!!S.lp[lkey(c,k+1)],has=!!c.les[k+1],b=document.createElement('button');
+      b.className='stone press'+(dn?' done':'')+(k===nx?' next':'')+(k===sel?' sel':'')+(has?'':' off');b.style.left=X(k)+'px';b.style.top=Y(k)+'px';b.innerHTML=dn?I('task'):String(k+1);
+      b.setAttribute('aria-label',`${k+1}. ${u}${dn?' (done)':has?'':' (not written yet)'}`);b.onclick=()=>{SEL[c.id]=k;renderShelves()};mi.appendChild(b)});
+    const dn=!!S.lp[lkey(c,sel+1)],has=!!c.les[sel+1],mid=S.lpos&&S.lpos.c===c.id&&S.lpos.n===sel+1;
+    el.querySelector('.cnext small').textContent=dn?`Bite ${sel+1} · ${'★'.repeat(S.lp[lkey(c,sel+1)].stars||1)}`:!has?`Bite ${sel+1} · not written yet`:mid?`Bite ${sel+1} · in progress`:`${sel===nx?'Next · ':''}bite ${sel+1} · 5 min`;
+    el.querySelector('.cn-t>span').textContent=c.units[sel];const go2=el.querySelector('.cstart');
+    go2.innerHTML=dn?'Review':`${I('play')}${mid?'Resume':'Start'}`;go2.classList.toggle('ghost2',dn);go2.disabled=!has;
+    go2.onclick=()=>dn?openLesson(c,sel+1,0,true):openLesson(c,sel+1,mid?S.lpos.s:0);
+    coachImg(el.querySelector('img'),c.teacher);box.appendChild(el);
+    const m=el.querySelector('.map');requestAnimationFrame(()=>{const st=m.querySelector('.stone.sel');if(st)m.scrollLeft=st.offsetLeft-m.clientWidth/2})})}
+function nextBite(){if(!LES)return null;if(S.lpos){const c=LES.find(x=>x.id===S.lpos.c);if(c&&c.les[S.lpos.n])return[c,S.lpos.n,true]}
+  const ok=c=>{const p=cProg(c);return p.nx>=0&&c.les[p.nx+1]},ip=LES.find(c=>cProg(c).d>0&&ok(c))||LES.find(ok);return ip?[ip,cProg(ip).nx+1,false]:null}
+function renderCtn(){const nb=nextBite();if(!nb){$('#ctnC').textContent='Every written bite is done!';$('#ctnT').textContent='New ones arrive with the next update.';$('#ctnGo').hidden=true;return}
+  const [c,n,mid]=nb,[name]=tInfo(c.teacher),p=cProg(c);$('#ctnK').textContent=mid?'Continue · where you left off':'Next bite · 5 min';$('#ctnN').textContent=name;$('#ctnC').textContent=c.title;$('#ctnT').textContent=`${n}. ${c.units[n-1]}`;
+  coachImg($('#ctnImg'),c.teacher);const r=$('#lessonRing');r.style.setProperty('--p',p.d/p.n);r.dataset.t=`${p.d}/${p.n}`;
+  $('#ctnGo').innerHTML=`${I('play')} ${mid?'Resume':'Start'}`;$('#ctnGo').onclick=()=>openLesson(c,n,mid?S.lpos.s:0);
+  $('#nlT').textContent=c.units[n-1];$('#nlC').textContent=name+' · 5 min'}
+fetch('lessons.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{LES=j.courses;renderShelves();renderCtn()}).catch(()=>{$('#ctnC').textContent='Lessons live in the phone app';$('#ctnT').textContent='';$('#ctnGo').hidden=true;$('#nlT').textContent='Open the app';});
+
+/* ---- story-card player ---- */
+function openLesson(c,n,at=0,review=false){const les=c.les[n];if(!les){toast('Not written yet. Claude writes it next time you are online.',null);return}
+  const steps=[];if(les.preview&&les.preview.options)steps.push({t:'warm'});les.slides.forEach(s=>steps.push({t:'slide',s}));if(les.terms&&les.terms.length)steps.push({t:'terms'});(les.quiz||[]).forEach((q,i)=>steps.push({t:'quiz',i}));steps.push({t:'end'});
+  L={c,n,les,steps,i:review?steps.length-1:Math.max(0,Math.min(at,steps.length-2)),first:{},solved:{},picked:{},review};
+  melt();const lp=$('#lp'),[,,col]=tInfo(c.teacher);lp.style.setProperty('--cc',col);$('#lpBars').innerHTML=steps.slice(0,-1).map(()=>'<i></i>').join('');
+  lp.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>lp.classList.add('on')));show(0)}
+function closeLesson(){const lp=$('#lp');lp.classList.remove('on');setTimeout(()=>{lp.hidden=true;$('#lpStage').innerHTML=''},reduce?0:300);L=null;renderShelves();renderCtn()}
+function canNext(){const st=L.steps[L.i];if(st.t==='quiz')return!!L.solved[st.i];if(st.t==='warm')return L.picked.w!=null;return true}
+function esc(t){const d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
+function card(st){const {les,c}=L,[name]=tInfo(c.teacher),k=L.steps.filter(x=>x.t==='slide').indexOf(st);let h='';
+  if(st.t==='warm'){const p=les.preview;h=`<div class="lp-lbl">Warm-up · what would you do?</div><h2>${esc(p.situation)}</h2><div class="lp-opts">${p.options.map((o,j)=>`<button class="lp-opt press" data-j="${j}">“${esc(o.say)}”<small>${esc(o.think)}</small></button>`).join('')}</div><div class="lp-why" hidden></div>`}
+  else if(st.t==='slide'){const s=st.s;h=`<div class="lp-lbl">${k===0?'Why this matters':'Card '+(k+1)}</div><h2>${esc(s.title)}</h2><div class="lp-coach"><img alt="${esc(name)}"><div class="lp-say">${esc(s.say)}</div></div>`;
+    if(s.bullets)h+=`<ul class="lp-ul">${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
+    if(s.flow)h+=`<div class="lp-flow">${s.flow.map(b=>`<div>${esc(b)}</div>`).join('')}</div>`;
+    if(s.chart){const mx=Math.max(...s.chart.values,1);h+=`<div class="lp-chart">${s.chart.labels.map((l,j)=>`<div class="r1"><span>${esc(l)}</span><div class="tr"><i style="width:${s.chart.values[j]/mx*100}%;animation-delay:${j*80}ms"></i></div><b class="num">${esc(s.chart.values[j])}</b></div>`).join('')}<div class="mini">${esc(s.chart.unit)}${s.chart.caption?' · '+esc(s.chart.caption):''}</div></div>`}
+    if(s.compare){const cp=s.compare;h+=`<table class="lp-cmp"><tr><th>${esc(cp.left)}</th><th>${esc(cp.right)}</th></tr>${cp.rows.map(r=>{const a=Array.isArray(r)?r:[r.left,r.right];return`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`}).join('')}</table>`}
+    if(s.example)h+=`<blockquote class="lp-ex">${esc(s.example)}</blockquote>`}
+  else if(st.t==='terms')h=`<div class="lp-lbl">Key terms</div><h2>Words to keep</h2><div class="lp-terms">${les.terms.map(t=>`<div><b>${esc(t.term)}</b><span>${esc(t.meaning)}</span></div>`).join('')}</div>`;
+  else if(st.t==='quiz'){const q=les.quiz[st.i];h=`<div class="lp-lbl">Quick check ${st.i+1} of ${les.quiz.length}</div><h2>${esc(q.q)}</h2><div class="lp-opts">${q.options.map((o,j)=>`<button class="lp-opt press" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="lp-why" hidden></div>`}
+  else h=endCard();
+  return h}
+function stars(){const n=les=>les.quiz.length;const tot=n(L.les),ok=Object.values(L.first).filter(Boolean).length;return tot?Math.max(1,Math.round(ok/tot*3)):3}
+function points(){return L.les.slides.filter(s=>s.kind!=='example').slice(1,4).map(s=>s.title)}
+function endCard(){const {c,n,les,review}=L,[name]=tInfo(c.teacher),rec=S.lp[lkey(c,n)],st=review?(rec&&rec.stars)||1:L.stars;
+  return `<div class="lp-end"><img class="lp-big" alt="${esc(name)}">${review?'':`<div class="lp-stars" aria-label="${st} of 3 stars">${[1,2,3].map(k=>`<span class="${k<=st?'':'o'}">★</span>`).join('')}</div>`}
+    <h2>${review?esc(c.units[n-1]):'Bite passed!'}</h2><div class="mini">${review?`${esc(name)} · ${'★'.repeat(st)}`:`First try: ${Object.values(L.first).filter(Boolean).length} of ${les.quiz.length} · ${esc(name)} bond +1`}</div>
+    <div class="lp-rc"><div class="lp-lbl">Recap</div>${les.objective?`<p style="margin:var(--s2) 0;line-height:1.45">${esc(les.objective)}</p>`:''}<ul class="lp-ul">${points().map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+    ${les.terms&&les.terms.length?`<div class="lp-lbl" style="margin-top:var(--s4)">Key terms</div><div class="lp-terms" style="margin-top:var(--s2)">${les.terms.map(t=>`<div><b>${esc(t.term)}</b><span>${esc(t.meaning)}</span></div>`).join('')}</div>`:''}</div></div>`}
+function finish(){const {c,n}=L,key=lkey(c,n),first=!S.lp[key];L.stars=stars();S.lp[key]={at:Date.now(),stars:Math.max(L.stars,(S.lp[key]||{}).stars||0)};S.studied[c.teacher]=Date.now();S.lpos=null;
+  if(first){logIt('lesson',`Passed: ${c.units[n-1]}`);S.bond=Math.min(100,S.bond+4);$('#bond').style.width=S.bond+'%'}
+  if(!S.habits[1]){S.habits[1]=1;const cb=$$('#habits input')[1];if(cb){cb.checked=true;cb.nextElementSibling.classList.add('done-txt')}habTile()}autosave()}
+function show(dir){const st=L.steps[L.i],stage=$('#lpStage'),old=stage.querySelector('.lp-card:not(.gone)'),el=document.createElement('div');
+  if(st.t==='end'&&!L.review&&!L.done){L.done=true;finish()}
+  el.className='lp-card'+(dir>0?' in-r':dir<0?' in-l':'');el.innerHTML=card(st);stage.appendChild(el);
+  if(old){old.classList.add('gone',dir<0?'out-r':'out-l');setTimeout(()=>old.remove(),reduce?0:330)}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('in-r','in-l')));
+  const im=el.querySelector('.lp-coach img,.lp-big');if(im){coachImg(im,L.c.teacher,st.t==='end'?'pleased':st.s&&st.s.expr);if(!reduce){im.classList.remove('hop');void im.offsetWidth;im.classList.add('hop')}}
+  $$('#lpBars i').forEach((b,k)=>b.style.setProperty('--f',k<L.i?1:k===L.i?.5:0));
+  const [name]=tInfo(L.c.teacher);$('#lpK').textContent=`${name} · ${L.c.units[L.n-1]}`;
+  if(st.t==='end'){$$('#lpBars i').forEach(b=>b.style.setProperty('--f',1));
+    if(!L.review&&!reduce){const r=el.querySelector('.lp-big').getBoundingClientRect(),p=ph.getBoundingClientRect();setTimeout(()=>confetti(r.left-p.left+r.width/2,r.top-p.top+40),250);hap('MEDIUM')}}
+  else if(!L.review){S.lpos={c:L.c.id,n:L.n,s:L.i};autosave()}
+  el.querySelectorAll('.lp-opt').forEach(b=>b.onclick=()=>answer(st,b,el));
+  nav()}
+function nav(){const st=L.steps[L.i],nx=$('#lpNext'),bk=$('#lpBack');bk.hidden=L.i===0||st.t==='end';
+  if(st.t==='end'){const nb=L.review?null:nextIn();nx.disabled=false;
+    if(L.review){bk.hidden=false;bk.textContent='Redo';nx.textContent='Close'}else{bk.hidden=false;bk.textContent='Done';nx.textContent=nb?`Next bite: ${L.c.units[nb-1]}`:'Done for now'}}
+  else{bk.textContent='Back';const last=L.steps[L.i+1]&&L.steps[L.i+1].t==='end';nx.textContent=st.t==='quiz'&&!L.solved[st.i]?'Pick an answer':st.t==='warm'&&L.picked.w==null?'Pick one':last?'Finish':'Next';nx.disabled=!canNext()}}
+function nextIn(){const c=L.c;for(let k=L.n+1;k<=c.units.length;k++)if(c.les[k]&&!S.lp[lkey(c,k)])return k;return null}
+function answer(st,b,el){const j=+b.dataset.j,why=el.querySelector('.lp-why');
+  if(st.t==='warm'){const p=L.les.preview;if(L.picked.w!=null)return;L.picked.w=j;el.querySelectorAll('.lp-opt').forEach((x,k)=>{x.disabled=true;if(k===p.answer)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+    why.hidden=false;why.innerHTML=`<b>${j===p.answer?'Nice instinct.':'Most helpful: option '+(p.answer+1)+'.'}</b> ${esc(p.why)}`;hap(j===p.answer?'MEDIUM':'LIGHT');nav();return}
+  const q=L.les.quiz[st.i];if(L.solved[st.i])return;const ok=j===q.answer;if(!(st.i in L.first))L.first[st.i]=ok;
+  if(ok){L.solved[st.i]=true;b.classList.add('right');el.querySelectorAll('.lp-opt').forEach(x=>x.disabled=true);why.hidden=false;why.innerHTML=`<b>${L.first[st.i]?'Yes!':'Got it.'}</b> ${esc(q.why)}`;hap('MEDIUM');
+    if(!reduce){const r=b.getBoundingClientRect(),p=ph.getBoundingClientRect();confetti(r.left-p.left+r.width/2,r.top-p.top)}}
+  else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');b.disabled=true;why.hidden=false;why.innerHTML=`<b>Not quite, no penalty.</b> Hint: ${esc(q.why)}`;hap('HEAVY')}
+  nav();why.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+function step(d){if(!L)return;const st=L.steps[L.i];
+  if(st.t==='end'){if(d<0){if(L.review){openLesson(L.c,L.n,0,false)}else closeLesson();return}const nb=L.review?null:nextIn();if(nb){const c=L.c;closeLesson();setTimeout(()=>openLesson(c,nb),reduce?0:320)}else closeLesson();return}
+  if(d>0&&!canNext()){const o=$('#lpStage .lp-card:not(.gone) .lp-opts');if(o){o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake')}return}
+  const ni=L.i+d;if(ni<0||ni>=L.steps.length)return;L.i=ni;show(d)}
+$('#lpNext').onclick=()=>step(1);$('#lpBack').onclick=()=>step(-1);$('#lpX').onclick=closeLesson;
+addEventListener('keydown',e=>{if(!L)return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Escape')closeLesson()});
+/* swipe left/right, or tap the outer edges, to move between cards */
+{let x0=null,y0=0,t0=0;const sg=$('#lpStage');sg.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;t0=Date.now()},{passive:true});
+  sg.addEventListener('pointerup',e=>{if(x0==null||!L)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(e.target.closest('button,a,input'))return;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){if(L.steps[L.i].t!=='end')step(dx<0?1:-1);return}
+    if(Math.abs(dx)<8&&Math.abs(dy)<8&&Date.now()-t0<350&&L.steps[L.i].t!=='end'){const r=sg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;if(fx<.22)step(-1);else if(fx>.78)step(1)}});}
+{const _g=go;go=function(t,a){if(L)closeLesson();_g(t,a)}}
+
+/* ---- new day while the app stayed open: refresh ---- */
+{const _r=resume;resume=function(){_r();if(newDay()){save();location.reload();return}const o=otaReady();if(o&&!L&&!ph.classList.contains('open-sheet')){save();location.replace('index.html')}}}
+
+/* ---- updates over Wi-Fi: the app checks the GitHub page, downloads a newer version, and it loads next open ---- */
+var PAGES='https://wjj112t.github.io/pocket-tomsville-mockup/';
+function otaReady(){try{const o=JSON.parse(localStorage.getItem('pt.ota'));return o&&o.v>PT_V?o:null}catch(e){return null}}
+async function checkUpd(manual){const app=location.protocol==='capacitor:';if(!app){if(manual)toast('Updates arrive through the phone app.',null);return}
+  if(!navigator.onLine){if(manual)toast('Offline. Try again on Wi-Fi.',null);return}
+  try{const v=await fetch(PAGES+'version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+    if(!(v.v>PT_V)){if(manual)toast(`You're up to date (version ${PT_V}).`,'img/gioia-09.png');return}
+    const html=await fetch(PAGES+'index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(!html.includes(`const PT_V=${v.v};`))throw 0;
+    localStorage.setItem('pt.ota',JSON.stringify({v:v.v,html}));
+    if(manual){toast(`Version ${v.v} downloaded. Restarting…`,'img/gioia-09.png');save();setTimeout(()=>location.replace('index.html'),1200)}
+    else toast(`Version ${v.v} is ready. It loads next time you open the app.`,'img/gioia-09.png')}catch(e){if(manual)toast('Could not update right now. Try again later.',null)}}
+$('#updT').onclick=()=>checkUpd(true);$('#verTxt').textContent='version '+PT_V;
+setTimeout(()=>{localStorage.removeItem('pt.boot');checkUpd(false)},4000);addEventListener('online',()=>checkUpd(false));
 
 </script>
 </body>
