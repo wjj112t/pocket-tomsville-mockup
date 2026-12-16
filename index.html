@@ -400,6 +400,10 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
 /* perched title chibi sits in front of the card below her (Tom, 17 Dec) */
 .tchibi{z-index:3}
+
+/* pages scroll up/down only; background art can't drag the page sideways (Tom, 17 Dec) */
+.screen{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+.phone{overflow:hidden;overflow:clip}
 </style>
 </head>
 <body>
@@ -545,7 +549,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=6;
+const KEY='pt-app-v1';const PT_V=7;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -1218,6 +1222,9 @@ function switchCoach(t){const all=coaches(),from=curCoach();if(t===from||!all.in
     if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;const all=coaches(),i=all.indexOf(curCoach()),j=i+(dx<0?1:-1);if(j>=0&&j<all.length)switchCoach(all[j]);else sh.animate&&sh.animate([{transform:'none'},{transform:`translateX(${dx<0?-10:10}px)`},{transform:'none'}],{duration:260,easing:'ease-out'})},{passive:true})}
 addEventListener('resize',()=>placeCInd(false));
 {const _g=go;go=function(t,a){_g(t,a);if(t==='lessons')setTimeout(()=>placeCInd(false),40)}}
+
+/* safety: if anything ever nudges a page sideways, snap it back */
+$$('.screen').forEach(sc=>sc.addEventListener('scroll',()=>{if(sc.scrollLeft)sc.scrollLeft=0},{passive:true}));ph.addEventListener('scroll',()=>{if(ph.scrollLeft||ph.scrollTop){ph.scrollLeft=0;ph.scrollTop=0}},{passive:true});
 </script>
 </body>
 </html>
