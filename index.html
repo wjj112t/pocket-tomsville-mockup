@@ -397,6 +397,9 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .cind{position:absolute;left:0;bottom:0;height:3px;width:28px;border-radius:3px;background:var(--cc,var(--lessons));transition:transform .32s var(--enter),background .25s}
 #shelves{touch-action:pan-y}
 @media (prefers-reduced-motion:reduce){.cface,.cind,.screen{transition:opacity .12s}}
+
+/* perched title chibi sits in front of the card below her (Tom, 17 Dec) */
+.tchibi{z-index:3}
 </style>
 </head>
 <body>
@@ -542,7 +545,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=5;
+const KEY='pt-app-v1';const PT_V=6;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
