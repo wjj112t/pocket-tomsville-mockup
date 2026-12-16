@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Pocket Tomsville: app mockup (style D)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d1430">
 <style>
 /* tokens: one spacing scale, concentric radii, one motion object */
 :root{
@@ -184,6 +186,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .av{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.08);display:grid;place-items:start center;font:800 16px ui-rounded,system-ui}.av img{width:140%;max-width:none;margin-top:-3px}
 .sync{font-size:12px;color:var(--ink-2);margin:-8px 0 var(--s3)}
 .note{max-width:390px;margin:var(--s4) auto 0;color:#8f98bd;font-size:12.5px;padding:0 var(--s4)}
+@media (max-width:500px){body{padding:0}.phone{width:100vw;height:100dvh;border:0;border-radius:0}.notch,.note{display:none}.screen{padding-top:calc(var(--s4) + env(safe-area-inset-top))}.net{top:calc(var(--s2) + env(safe-area-inset-top))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:120ms!important;animation:none!important}.press:active{transform:none}}
 </style>
 </head>
