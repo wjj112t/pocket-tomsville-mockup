@@ -23,12 +23,10 @@ body{background:#07080f;color:var(--ink);font:15px/1.4 system-ui,-apple-system,s
 .num{font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
-.phone{position:relative;width:390px;height:844px;max-width:100vw;border-radius:var(--r-phone);overflow:hidden;border:10px solid #1b1d26;background:var(--bg);isolation:isolate}
-.phone::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background:var(--motif)}
-.phone[data-tab=home]{--motif:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.7) 50%,transparent 51%) 0 0/56px 56px}
-.phone[data-tab=money]{--motif:none}
-.phone[data-tab=journal]{--motif:repeating-radial-gradient(circle at 50% 120%,transparent 0 22px,rgba(255,255,255,.03) 22px 24px)}
-.phone[data-tab=lessons]{--motif:none}
+@property --g1{syntax:"<color>";inherits:true;initial-value:#1c2456}
+.phone{--g1:#1c2456;position:relative;width:390px;height:844px;max-width:100vw;border-radius:var(--r-phone);overflow:hidden;border:10px solid #1b1d26;background:linear-gradient(160deg,var(--g1) 0%,var(--bg) 52%,#070b1c 100%);isolation:isolate;transition:--g1 .6s var(--enter)}
+.phone::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px} /* grain: static, ~5% */
+.phone[data-tab=home]{--g1:#1c2456}.phone[data-tab=money]{--g1:#14304a}.phone[data-tab=journal]{--g1:#1d2552}.phone[data-tab=lessons]{--g1:#271f55}
 .notch{position:absolute;top:var(--s2);left:50%;translate:-50% 0;width:112px;height:32px;border-radius:20px;background:#000;z-index:9}
 
 .screen{position:absolute;inset:0;overflow-y:auto;padding:64px var(--s4) 128px;scrollbar-width:none;transition:transform .32s var(--enter),opacity .25s}
@@ -37,7 +35,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .screen.out-l{transform:translateX(-30%);opacity:0}.screen.out-r{transform:translateX(30%);opacity:0}
 
 h1{font-size:28px;line-height:1.1;margin:0 0 var(--s5)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad);margin-bottom:var(--s4);
+.card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px,var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad);margin-bottom:var(--s4);
 }
 .lbl{font:700 12px ui-rounded,system-ui;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-bottom:var(--s2);display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
 .row{display:flex;align-items:center;gap:var(--s3)}
@@ -228,6 +226,21 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .srow.in{max-height:0;padding:0;opacity:0}
 .srow.pop .ic{animation:pop .45s var(--spring)}
 @keyframes pop{40%{transform:scale(1.25)}}
+/* page load: headline holds, then cards cascade, then their insides */
+.enter .st{animation:rise .34s var(--enter) both;animation-delay:var(--d,0ms)}
+.enter .stw{display:inline-block;animation:rise .4s var(--enter) both;animation-delay:var(--d,0ms)}
+.enter .sti{animation:ipop .4s var(--spring) both;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes ipop{from{opacity:0;transform:scale(.6)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+.drawing .draw{animation:draw .9s var(--enter) both;animation-delay:var(--d,0ms)}
+.drawing .fadein{animation:fade .5s both;animation-delay:calc(var(--d,0ms) + .7s)}
+@keyframes draw{from{stroke-dashoffset:1}}@keyframes fade{from{opacity:0}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.flash-up{animation:fu 1.2s}.flash-dn{animation:fd 1.2s}
+@keyframes fu{15%{color:#4fd6c4;background:rgba(79,214,196,.14)}}@keyframes fd{15%{color:#ff8a7a;background:rgba(255,138,122,.14)}}
+@media (prefers-reduced-motion:reduce){.enter .st,.enter .stw,.enter .sti,.drawing .draw,.drawing .fadein,.pulse,.flash-up,.flash-dn{animation:none}}
 .note{max-width:390px;margin:var(--s4) auto 0;color:#8f98bd;font-size:12.5px;padding:0 var(--s4)}
 @media (max-width:500px){body{padding:0}.phone{width:100vw;height:100dvh;border:0;border-radius:0}.notch,.note{display:none}.screen{padding-top:calc(var(--s4) + env(safe-area-inset-top))}.net{top:calc(var(--s2) + env(safe-area-inset-top))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:120ms!important;animation:none!important}.press:active{transform:none}}
@@ -270,7 +283,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <div id="m-spend">
     <div class="card"><div class="lbl"><span>Net worth</span><span class="mini num" id="nwDelta">+$1,240 this month</span></div>
       <div class="big r num" id="nw" data-hero="48320" data-pre="$">$48,320</div>
-      <svg viewBox="0 0 300 60" width="100%" height="60" aria-hidden="true"><path d="M0 48 L40 44 L80 46 L120 36 L160 38 L200 28 L240 24 L300 14" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <svg viewBox="0 0 300 60" width="100%" height="60" aria-hidden="true"><path class="draw" pathLength="1" d="M0 48 L40 44 L80 46 L120 36 L160 38 L200 28 L240 24 L296 14" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><circle class="fadein" cx="296" cy="14" r="4" fill="var(--acc)"/><circle class="pulse" cx="296" cy="14" r="4" fill="var(--acc)"/></svg></div>
     <div class="card"><div class="lbl"><span>Log a spend</span><span style="color:var(--money)">Aurelia</span></div>
       <form id="spendForm" class="field" novalidate style="margin-top:0"><input id="amt" placeholder="coffee 6.50  or  12 lunch with Ana" aria-describedby="amtHint" autocomplete="off" enterkeyhint="done">
         <button class="chunk acc press" id="saveSpend"><span class="swap"><span>Add</span><span class="dn">Adding…</span><span class="dn">Added <svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></span></button></form>
@@ -417,10 +430,24 @@ function go(tab,anim=true){const from=S.tab,sc=$('#s-'+from);if(sc)S.scroll[from
     else if(!s.hidden){if(anim){s.classList.add(dir>0?'out-l':'out-r');setTimeout(()=>{s.hidden=true;s.classList.remove('out-l','out-r')},260)}else s.hidden=true}});
   $$('.tab').forEach(b=>{if(b.dataset.t===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   ph.dataset.tab=tab;movePill($(`.tab[data-t=${tab}]`),anim);S.tab=tab;autosave();
-  if(anim&&from!==tab&&!skelDone[tab])skeleton(tab);if(from!==tab||!anim)setTimeout(()=>heroes($('#s-'+tab)),anim?120:0)}
+  if(anim&&from!==tab&&!skelDone[tab])skeleton(tab);if(from!==tab||!anim){stagger($('#s-'+tab));setTimeout(()=>heroes($('#s-'+tab)),reduce?0:HOLD_MS)}}
 /* hero numbers count up from 0 on every tab open */
 function heroes(root){root.querySelectorAll('[data-hero]').forEach(el=>{if(el.closest('[hidden]'))return;const to=+el.dataset.hero,pre=el.dataset.pre||'';el.dataset.v=0;count(el,to,n=>pre+money(to%1&&n>=to?to:Math.round(n)))})}
-const skelDone={home:true};function skeleton(tab){skelDone[tab]=true;const s=$('#s-'+tab);s.classList.add('skel');setTimeout(()=>s.classList.remove('skel'),450)}
+const skelDone={home:true,money:true,journal:true,lessons:true};function skeleton(){}
+/* rules.md §5: headline first + hold ~300ms, then cards ~60ms apart, then items/icons inside; bars, rings and charts fill as their card lands */
+const HOLD_MS=300,CARD_MS=60,ITEM_MS=35;
+function stagger(sc){if(!sc||reduce)return;clearTimeout(sc._st);sc.classList.remove('enter');
+  const h=sc.querySelector('h1');if(h&&!h.dataset.w){h.dataset.w=1;h.innerHTML=h.textContent.split(' ').map(w=>`<span class="stw">${w}</span>`).join(' ')}
+  h&&h.querySelectorAll('.stw').forEach((w,i)=>w.style.setProperty('--d',i*70+'ms'));
+  const top=sc.querySelector('.greet,.big');if(top)top.closest('.card,.greet')?.classList.add('st');
+  let i=0,last=0;[...sc.children].forEach(c=>{if(c.tagName==='H1'||c.hidden)return;const d=(c.classList.contains('greet')?0:HOLD_MS+i++*CARD_MS);c.classList.add('st');c.style.setProperty('--d',d+'ms');
+    c.querySelectorAll('.item,.bar-row,.topic,.tile,.row,.chunk,.cat,.sorts,.hab').forEach((x,j)=>{x.classList.add('st');x.style.setProperty('--d',d+120+Math.min(j,8)*ITEM_MS+'ms')});
+    c.querySelectorAll('.ic,.ring,.coach>img').forEach((x,j)=>{x.classList.add('sti');x.style.setProperty('--d',d+140+Math.min(j,8)*ITEM_MS+'ms')});
+    c.querySelectorAll('.track i').forEach(b=>{const t=b.style.transform;b.style.transition='none';b.style.transform='scaleX(0)';void b.offsetWidth;b.style.transition='';setTimeout(()=>b.style.transform=t,d+180)});
+    c.querySelectorAll('.ring').forEach(r=>{const p=r.style.getPropertyValue('--p');if(!p)return;r.style.setProperty('--p',0);setTimeout(()=>r.style.setProperty('--p',p),d+200)});
+    c.querySelectorAll('svg:has(.draw)').forEach(g=>{g.classList.remove('drawing');g.style.setProperty('--d',d+150+'ms');void g.getBoundingClientRect();g.classList.add('drawing')});
+    last=d});
+  void sc.offsetWidth;sc.classList.add('enter');sc._st=setTimeout(()=>sc.classList.remove('enter'),last+900)} // remove so press/drag transforms work again
 $$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t));
 
 /* ---- B5 gooey + menu with + → ×, B4 glass sheet ---- */
@@ -564,7 +591,7 @@ if(S.lesson>2){const ring=$('#lessonRing');ring.style.setProperty('--p',S.lesson
 function logIt(type,text){S.log.unshift({type,text,at:Date.now()});S.log=S.log.slice(0,200);autosave();if(typeof renderTimeline==='function')renderTimeline()}
 
 /* ---- MONEY: Spending | Stocks switch ---- */
-function mview(v){$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));$('#m-spend').hidden=v!=='spend';$('#m-stocks').hidden=v!=='stocks';heroes($(v==='stocks'?'#m-stocks':'#m-spend'));S.mview=v;autosave();if(v==='stocks')drawChart()}
+function mview(v){$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));$('#m-spend').hidden=v!=='spend';$('#m-stocks').hidden=v!=='stocks';stagger($('#s-money'));heroes($(v==='stocks'?'#m-stocks':'#m-spend'));S.mview=v;autosave();if(v==='stocks')drawChart()}
 $$('.seg button').forEach(b=>b.onclick=()=>mview(b.dataset.m));
 
 /* ---- STOCKS (example data, seeded so it is the same every load) ---- */
@@ -574,7 +601,7 @@ const HOLD=[{t:'VAS',name:'ASX 300 ETF',q:120,p:104.0,vol:.008,tgt:108,ev:[['Div
   {t:'CBA',name:'Commonwealth Bank',q:20,p:162.4,vol:.011,tgt:118,ev:[['Half-year results','11 Feb'],['Dividend','27 Mar']]}];
 const PRICE={BHP:44.1,CSL:251.2,WES:79.8,WOW:31.6,FMG:19.4,TLS:4.3,RIO:121.5,MQG:212.9};
 function series(h,n){const r=rng(h.t.charCodeAt(0)*97+h.t.charCodeAt(1)),out=[];let v=h.p;for(let i=0;i<n;i++){out.unshift(v);v=v/(1+(r()-.48)*h.vol*2)}return out}
-function sparkSVG(d,up){const mn=Math.min(...d),mx=Math.max(...d);return `<svg class="spark" viewBox="0 0 64 24"><polyline fill="none" stroke="${up?'#4fd6c4':'#ff8a7a'}" stroke-width="2" points="${d.map((v,i)=>`${i/(d.length-1)*64},${22-(v-mn)/(mx-mn||1)*20}`).join(' ')}"/></svg>`}
+function sparkSVG(d,up){const mn=Math.min(...d),mx=Math.max(...d);return `<svg class="spark" viewBox="0 0 64 24"><polyline class="draw" pathLength="1" fill="none" stroke="${up?'#4fd6c4':'#ff8a7a'}" stroke-width="2" points="${d.map((v,i)=>`${i/(d.length-1)*60},${22-(v-mn)/(mx-mn||1)*20}`).join(' ')}"/><circle class="pulse" cx="60" cy="${22-(d[d.length-1]-mn)/(mx-mn||1)*20}" r="2" fill="${up?'#4fd6c4':'#ff8a7a'}"/></svg>`}
 function renderHold(){let tot=0,day=0;$('#holdings').innerHTML='';HOLD.forEach(h=>{const d=series(h,30),ch=(h.p/d[d.length-2]-1);tot+=h.q*h.p;day+=h.q*(h.p-d[d.length-2]);
   const el=document.createElement('button');el.className='item press';el.style.width='100%';el.setAttribute('aria-pressed',S.held===h.t);
   el.innerHTML=`<div class="grow" style="text-align:left"><span class="tick">${h.t}</span><div class="mini">${h.name} · ${h.q} units</div></div>${sparkSVG(d,ch>=0)}<div class="num" style="text-align:right;min-width:76px">$${money(h.q*h.p)}<div class="mini ${ch>=0?'up':'dn'}">${ch>=0?'+':''}${(ch*100).toFixed(1)}%</div></div>`;
@@ -582,12 +609,15 @@ function renderHold(){let tot=0,day=0;$('#holdings').innerHTML='';HOLD.forEach(h
   $('#pfTotal').dataset.hero=$('#pfTile').dataset.hero=Math.round(tot);$('#pfTotal').textContent=$('#pfTile').textContent='$'+money(Math.round(tot));$('#pfTileDay').innerHTML=`<span class="${day>=0?'up':'dn'}">${day>=0?'+':'−'}${Math.abs(day/tot*100).toFixed(1)}% today</span>`;$('#pfDay').innerHTML=`<span class="${day>=0?'up':'dn'}">${day>=0?'+':'−'}$${money(Math.abs(Math.round(day)))} today</span>`}
 function drawChart(){const h=HOLD.find(x=>x.t===S.held)||HOLD[0],n=S.per||30,d=series(h,n),sd=h.vol*Math.sqrt(21),lo=h.p*(1-sd*1.2),hi=h.p*(1+sd*1.2);
   const all=d.concat([lo,hi,h.tgt]),mn=Math.min(...all)*.995,mx=Math.max(...all)*1.005,Y=v=>140-(v-mn)/(mx-mn)*130,X=i=>i/(n-1)*230;
-  $('#chart').innerHTML=`<path d="M230 ${Y(h.p)} L320 ${Y(hi)} L320 ${Y(lo)} Z" fill="rgba(79,214,196,.2)"/><line x1="0" x2="320" y1="${Y(h.tgt)}" y2="${Y(h.tgt)}" stroke="#a3aed8" stroke-dasharray="5 4" stroke-width="1.5"/>
-   <polyline fill="none" stroke="#eef2ff" stroke-width="2.5" stroke-linejoin="round" points="${d.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><circle cx="230" cy="${Y(h.p)}" r="4" fill="#eef2ff"/><line x1="230" x2="230" y1="0" y2="150" stroke="rgba(255,255,255,.15)"/><text x="236" y="12" fill="#a3aed8" font-size="10">next month</text>`;
+  $('#chart').classList.remove('drawing');$('#chart').innerHTML=`<path class="fadein" d="M230 ${Y(h.p)} L320 ${Y(hi)} L320 ${Y(lo)} Z" fill="rgba(79,214,196,.2)"/><line x1="0" x2="320" y1="${Y(h.tgt)}" y2="${Y(h.tgt)}" stroke="#a3aed8" stroke-dasharray="5 4" stroke-width="1.5"/>
+   <polyline class="draw" pathLength="1" fill="none" stroke="#eef2ff" stroke-width="2.5" stroke-linejoin="round" points="${d.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><circle cx="230" cy="${Y(h.p)}" r="4" fill="#eef2ff" class="fadein"/><circle class="pulse" cx="230" cy="${Y(h.p)}" r="4" fill="#eef2ff"/><line x1="230" x2="230" y1="0" y2="150" stroke="rgba(255,255,255,.15)"/><text x="236" y="12" fill="#a3aed8" font-size="10">next month</text>`;
   $('#dTitle').textContent=h.t+' · '+h.name;$('#dPrice').textContent='$'+money(h.p);
   $('#dRange').textContent=`In most past months ${h.t} stayed between $${money(+lo.toFixed(2))} and $${money(+hi.toFixed(2))}. Analysts’ average target: $${money(h.tgt)} (their opinion, often wrong).`;
   $('#events').innerHTML=h.ev.map(e=>`<div class="item"><div class="ic">${I('cal')}</div><span class="grow">${e[0]}</span><span class="mini">${e[1]}</span></div>`).join('');
-  $$('.per button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===n))}
+  $$('.per button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===n));void $('#chart').getBoundingClientRect();$('#chart').classList.add('drawing')}
+setInterval(()=>{if(reduce||document.hidden||S.tab!=='money'||$('#m-stocks').hidden)return;const k=Math.floor(Math.random()*HOLD.length),h=HOLD[k],old=h.p;
+  h.p=Math.round(h.p*(1+(Math.random()-.5)*.006)*100)/100;renderHold();const n=$$('#holdings .item')[k]?.querySelector('.num');if(n)n.classList.add(h.p>=old?'flash-up':'flash-dn');
+  if(S.held===h.t)$('#dPrice').textContent='$'+money(h.p)},4000); // example prices only, never real
 $$('.per button').forEach(b=>b.onclick=()=>{S.per=+b.dataset.p;autosave();drawChart()});
 function renderWatch(){$('#watch').innerHTML='';S.watch.forEach((w,i)=>{const p=PRICE[w.t]||+(10+(w.t.charCodeAt(0)%40)+(w.t.charCodeAt(1)%10)/10).toFixed(2),gap=w.at?Math.min(1,Math.max(0,1-Math.abs(p-w.at)/w.at*4)):0,hit=w.at&&p<=w.at;
   const el=document.createElement('div');el.className='item';el.innerHTML=`<div class="grow"><span class="tick">${w.t}</span>${w.from?'<span class="from">from Journal</span>':''}<div class="mini"></div>${w.at?`<div class="dist"><i style="transform:scaleX(${gap})"></i></div>`:''}</div>
