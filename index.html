@@ -30,12 +30,25 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .phone[data-tab=home]{--c1:#1b1e4a;--c2:#4a3a7a;--c3:#b86e9a;--c4:#f2a48a}.phone[data-tab=money]{--c1:#191b46;--c2:#433578;--c3:#a6628f;--c4:#e3917f}
 .phone[data-tab=journal]{--c1:#161842;--c2:#3b306f;--c3:#8f5888;--c4:#cc7f7a}.phone[data-tab=lessons]{--c1:#12133a;--c2:#322a66;--c3:#754a7e;--c4:#ad6a7c}
 .sky{position:absolute;inset:-25% -30%;z-index:-2;pointer-events:none;translate:0 calc(var(--sy,0) * -1px);background:linear-gradient(180deg,var(--c1) 22%,var(--c2) 48%,var(--c3) 70%,var(--c4) 86%,var(--c4));animation:sky 26s ease-in-out infinite alternate;will-change:transform}
+.sky::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/200px;mix-blend-mode:overlay;opacity:.9}
+.sky b{position:absolute;border-radius:50%;background:rgba(255,226,236,.13);filter:blur(28px)}
 .sky i{position:absolute;left:10%;right:10%;bottom:8%;height:42%;background:radial-gradient(50% 60% at 50% 100%,rgba(255,214,170,.55),rgba(255,170,150,.18) 55%,transparent 75%);animation:sun 19s ease-in-out infinite alternate}
 @keyframes sky{0%{transform:translate(-4%,0) rotate(-4deg)}50%{transform:translate(3%,-3%) rotate(2deg)}100%{transform:translate(5%,1%) rotate(5deg)}}
 @keyframes sun{0%{transform:translateX(-14%) scale(1)}100%{transform:translateX(14%) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.sky,.sky i{animation:none}}
 .notch{position:absolute;top:var(--s2);left:50%;translate:-50% 0;width:112px;height:32px;border-radius:20px;background:#000;z-index:9}
 
+.screen>.tbg{position:absolute;left:0;right:0;top:0;height:340px;z-index:-1;pointer-events:none;opacity:.10;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+#s-home>.tbg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='300' fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M-20 40 C 80 10, 160 80, 250 40 S 380 0, 420 50'/%3E%3Cpath d='M-20 66 C 80 36, 160 106, 250 66 S 380 26, 420 76'/%3E%3Cpath d='M-20 92 C 80 62, 160 132, 250 92 S 380 52, 420 102'/%3E%3Cpath d='M-20 118 C 80 88, 160 158, 250 118 S 380 78, 420 128'/%3E%3Cpath d='M-20 144 C 80 114, 160 184, 250 144 S 380 104, 420 154'/%3E%3Cpath d='M-20 170 C 80 140, 160 210, 250 170 S 380 130, 420 180'/%3E%3Cpath d='M-20 196 C 80 166, 160 236, 250 196 S 380 156, 420 206'/%3E%3Cpath d='M-20 222 C 80 192, 160 262, 250 222 S 380 182, 420 232'/%3E%3Cpath d='M-20 248 C 80 218, 160 288, 250 248 S 380 208, 420 258'/%3E%3Cpath d='M-20 274 C 80 244, 160 314, 250 274 S 380 234, 420 284'/%3E%3Cellipse cx='300' cy='90' rx='40' ry='22'/%3E%3Cellipse cx='300' cy='90' rx='22' ry='11'/%3E%3C/svg%3E") 50% 0/390px 300px no-repeat}
+#s-money>.tbg{opacity:.14;background:linear-gradient(rgba(150,200,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(150,200,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(150,200,255,.4) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(150,200,255,.4) 1px,transparent 1px) 0 0/8px 8px}
+#s-journal>.tbg{opacity:.18;background:radial-gradient(circle,#fff 1.1px,transparent 1.4px) 0 0/18px 18px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/200px}
+#s-lessons>.tbg{opacity:.16;background:radial-gradient(circle,#fff 2.2px,transparent 2.6px) 0 0/12px 12px;-webkit-mask-image:radial-gradient(120% 90% at 100% 0,#000,transparent 70%);mask-image:radial-gradient(120% 90% at 100% 0,#000,transparent 70%)}
+.holo{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;animation:holo 2.6s ease-out forwards}
+.holo i{position:absolute;width:220px;height:220px;border-radius:50%;background:conic-gradient(from 0deg,#ff9ad5,#8fe8ff,#fff6a8,#b49cff,#ff9ad5);filter:blur(36px);mix-blend-mode:screen;opacity:.55;animation:holospin 2.6s linear}
+@keyframes holo{0%{opacity:0}15%{opacity:1}100%{opacity:0}}@keyframes holospin{to{transform:rotate(200deg) scale(1.3)}}
+.ripples{position:absolute;left:50%;top:180px;width:700px;height:700px;margin-left:-350px;z-index:-1;pointer-events:none;border-radius:50%;opacity:.10;background:repeating-radial-gradient(circle,transparent 0 22px,rgba(190,210,255,.9) 23px 24px);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%);animation:ripple 9s linear infinite}
+@keyframes ripple{from{background-size:100% 100%;transform:scale(1)}to{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.ripples,.holo i{animation:none}}
 .screen{position:absolute;inset:0;overflow-y:auto;padding:64px var(--s4) 128px;scrollbar-width:none;transition:transform .32s var(--enter),opacity .25s}
 .screen::-webkit-scrollbar{display:none}
 .screen[hidden]{display:block;visibility:hidden;opacity:0;pointer-events:none}
@@ -74,7 +87,7 @@ h1{font-size:28px;line-height:1.1;margin:0 0 var(--s5)}
 .ptr{position:absolute;top:calc(env(safe-area-inset-top) + 4px);left:50%;width:56px;margin-left:-28px;z-index:7;pointer-events:none;opacity:0}
 .goal{width:100%;text-align:left}.goal+.goal{margin-top:var(--s4)}
 @media (prefers-reduced-motion:reduce){.breathe,.amb .tw,.amb .bird path{animation:none}}
-.card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px,var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad);margin-bottom:var(--s4);
+.card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px,var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad);margin-bottom:var(--s4);
 }
 .lbl{font:700 12px ui-rounded,system-ui;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-bottom:var(--s2);display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
 .row{display:flex;align-items:center;gap:var(--s3)}
@@ -327,7 +340,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
   <div class="net" role="status">Offline · saved on this phone</div>
 
   <!-- HOME -->
-  <section class="screen" id="s-home" aria-label="Home">
+  <section class="screen" id="s-home" aria-label="Home"><div class="tbg" aria-hidden="true"></div>
     <div class="hero"><div class="hero-txt"><div class="hero-k"><span id="heroDay"></span> · <b class="r">Gioia</b></div><h1 class="hero-h" id="heroH">Hi, Tom</h1><script>(function(){const d=new Date(),h=d.getHours();document.getElementById('heroH').textContent=(h>=23||h<5?'Late night':h<12?'Morning':h<17?'Afternoon':'Evening')+', Tom';document.getElementById('heroDay').textContent=d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'})})()</script><p class="hero-line" id="greetTxt">Morning Tom! 3 things in your Inbox.</p><div class="hero-bond"><div class="bond"><i id="bond"></i></div><span class="lvb"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Lv <span id="lv">4</span></span></div></div><img id="greeter" data-host="gioia" src="img/gioia-11.png" alt="Gioia"></div>
     <div class="card next">
       <div class="lbl"><span>Next up</span><span class="mini num" id="by"></span></div>
@@ -349,7 +362,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
   </section>
 
   <!-- MONEY -->
-  <section class="screen" id="s-money" aria-label="Money" hidden>
+  <section class="screen" id="s-money" aria-label="Money" hidden><div class="tbg" aria-hidden="true"></div>
     <h1>Money</h1><img class="tchibi" id="tMoney" data-host="aurelia" src="img/aurelia-03.png" alt="Aurelia">
     <div class="seg" role="group" aria-label="Money view"><button class="press" data-m="spend" aria-pressed="true">Spending</button><button class="press" data-m="stocks" aria-pressed="false">Stocks</button></div>
     <div id="m-spend">
@@ -389,7 +402,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
   </section>
 
   <!-- JOURNAL -->
-  <section class="screen" id="s-journal" aria-label="Journal" hidden>
+  <section class="screen" id="s-journal" aria-label="Journal" hidden><div class="tbg" aria-hidden="true"></div>
     <h1>Journal</h1><img class="tchibi" id="tJournal" data-host="chika" src="img/chika-03.png" alt="Chika">
     <div class="card"><div class="lbl"><span>Ideas</span><span style="color:var(--journal)">Chika</span></div>
       <div class="row"><div class="grow tags" id="boards"></div></div>
@@ -411,7 +424,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
   </section>
 
   <!-- LESSONS -->
-  <section class="screen" id="s-lessons" aria-label="Lessons" hidden>
+  <section class="screen" id="s-lessons" aria-label="Lessons" hidden><div class="tbg" aria-hidden="true"></div>
     <h1>Lessons</h1>
     <div class="sync" id="sync">Synced with the town app · just now</div>
     <div class="card"><div class="lbl"><span>Next bite · 5 min</span><span style="color:var(--lessons)">Chika</span></div>
@@ -821,6 +834,12 @@ $('#plus').onclick=()=>{if(ph.classList.contains('open')||$('#sheet').classList.
 {const sh=$('#sheet');let y0=null,dy=0;sh.addEventListener('pointerdown',e=>{if(e.target.closest('textarea,button,input'))return;y0=e.clientY;dy=0;sh.classList.add('drag');try{sh.setPointerCapture(e.pointerId)}catch(_){}});
   sh.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform=`translateY(${dy}px)`});
   const end=()=>{if(y0==null)return;y0=null;sh.classList.remove('drag');sh.style.transform='';if(dy>80)melt()};sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end)}
+
+/* backgrounds (Tom, 16 Dec): grainy sunset sky + painted clouds, per-tab accents, holo on milestones, night ripples */
+{const sk=$('.sky');[[8,14,260,70],[52,24,320,90],[20,38,240,60],[60,52,280,70]].forEach(([x,y,w,h])=>{const b=document.createElement('b');b.style.cssText=`left:${x}%;top:${y}%;width:${w}px;height:${h}px`;sk.appendChild(b)})}
+{const _c=confetti;confetti=function(x,y){_c(x,y);if(reduce)return;const h=document.createElement('div');h.className='holo';h.setAttribute('aria-hidden','true');[[x-110,y-110],[x+40,y-180],[x-220,y+10]].forEach(([l,t])=>{const i=document.createElement('i');i.style.left=l+'px';i.style.top=t+'px';h.appendChild(i)});ph.appendChild(h);setTimeout(()=>h.remove(),2700)}}
+function ripplesNow(){const h=new Date().getHours(),on=h>=23||h<6,home=$('#s-home');let r=home.querySelector('.ripples');if(on&&!r){r=document.createElement('div');r.className='ripples';r.setAttribute('aria-hidden','true');home.prepend(r)}else if(!on&&r)r.remove()}
+ripplesNow();setInterval(ripplesNow,5*60e3);
 /* ===== LIFE (Tom, 16 Dec): chibis react and breathe, sky has life, touch feedback, swipe rows, pull to refresh, milestone bursts. No chibi talking. ===== */
 (function(){
 const hop=el=>{if(!el||reduce)return;el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');setTimeout(()=>el.classList.remove('hop'),600)};
