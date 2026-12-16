@@ -249,9 +249,26 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .sorts button.guess{background:var(--acc);color:#06201c;box-shadow:none}
 .inb{flex-direction:column;align-items:stretch;max-height:140px}
 .inb .top{display:flex;align-items:center;gap:var(--s3)}
-.coach{display:grid;grid-template-columns:96px 1fr;gap:var(--s3);align-items:stretch}
-.coach>img,.coach>.ph{width:96px;align-self:stretch;height:calc(100% + var(--pad));min-height:0;object-fit:contain;object-position:50% 100%;margin-bottom:calc(var(--pad) * -1)}
-.coach>.ph{height:128px;border-radius:999px 999px var(--r-in) var(--r-in);background:rgba(255,255,255,.07);display:grid;place-items:center;font:800 28px ui-rounded,system-ui;color:var(--ink-2)}
+.coach{display:grid;grid-template-columns:128px 1fr;gap:var(--s3);align-items:center}
+.coach::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 26%,transparent),transparent 70%);pointer-events:none}
+.coach>*{position:relative}
+.coach>img,.coach>.ph{width:128px;height:150px;object-fit:contain;object-position:50% 50%;align-self:center}
+.chead{display:flex;align-items:center;gap:var(--s2)}.chead b{font:800 18px ui-rounded,system-ui;color:var(--cc)}.chead .lvb{margin:0}.chead .lvb .i{fill:var(--cc)}
+.cmeta{margin-top:var(--s1)}
+.map{position:relative;overflow-x:auto;scrollbar-width:none;margin:var(--s2) 0 var(--s3);-webkit-mask:linear-gradient(90deg,#000 calc(100% - var(--s5)),transparent)}.map::-webkit-scrollbar{display:none}
+.map-in{position:relative;height:72px}.map svg.path{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.stone{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;font:800 12px ui-rounded,system-ui;color:var(--ink-2);background:var(--card);border:2px solid rgba(255,255,255,.22);transition:transform .2s var(--spring)}
+.stone .i{width:14px;height:14px;stroke-width:3}
+.stone.done{background:var(--cc);border-color:var(--cc);color:#0b1020}
+.stone.next{border-color:var(--cc);color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--cc) 30%,transparent);animation:glow 1.8s ease-in-out infinite}
+.stone.sel{transform:scale(1.18);outline:2px solid #fff;outline-offset:2px}
+@keyframes glow{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--cc) 12%,transparent)}}
+.cnext{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s3);border-radius:var(--r-in);background:rgba(255,255,255,.06)}
+.cnext .cn-t{flex:1;min-width:0;font:700 14px/1.25 ui-rounded,system-ui}.cnext small{display:block;font:600 11px system-ui;color:var(--ink-2);margin-bottom:2px}
+.cstart{flex:none;min-height:40px;padding:0 var(--s4);border-radius:999px;background:var(--cc);color:#0b1020;font:800 14px ui-rounded,system-ui;display:inline-flex;align-items:center;gap:6px}.cstart .i{width:14px;height:14px;fill:currentColor;stroke:none}
+.cstart.ghost2{background:rgba(255,255,255,.1);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.stone.next{animation:none}}
+.coach>.ph{height:150px;width:96px;justify-self:center;border-radius:999px 999px var(--r-in) var(--r-in);background:rgba(255,255,255,.07);display:grid;place-items:center;font:800 28px ui-rounded,system-ui;color:var(--ink-2)}
 .coach .shelf{padding-bottom:0}
 .draft{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4);padding:var(--s3);border-radius:var(--r-in);background:#1f2a55;touch-action:none;cursor:grab;user-select:none;transition:opacity .2s,transform .3s var(--spring)}
 .draft.empty{opacity:.45;cursor:default}
@@ -719,11 +736,33 @@ $('#export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Pocket Tomsv
 const TOPICS={"sati": [["Conscious vs subconscious mind", false], ["Cognitive biases", false], ["Cognitive dissonance", false], ["Decision-making", false]], "wil": [["Neuroplasticity", false], ["Learned helplessness", false], ["Intrinsic vs extrinsic motivation", false]], "vera": [["Conformity", false], ["Social proof", false], ["Bystander effect", false], ["Attribution theory", false], ["Personality theories", false], ["Social psychology", false]], "ren": [["Peer pressure", false], ["Tall poppy syndrome", false]], "juno": [["Attachment theory", false]], "ritu": [["Social conditioning", false], ["Behavioural psychology", false], ["Psychology of habits", false]], "ledger": [["Political geography", false], ["Soft power vs hard power", false], ["Maritime geopolitics", false], ["Thucydides trap", false], ["Strategic chokepoints", false], ["Nuclear deterrence", false], ["Regional hegemony", false], ["Global South", false], ["Multilateralism", false], ["International law", false], ["Refugee politics", false], ["Security dilemma", false]], "rumi": [["Political ideologies", false], ["Democracy vs authoritarianism", false], ["Legislative, executive and judicial branches", false], ["Human rights", false], ["Populism", false], ["Nationalism", false], ["Lobbying", false], ["Bureaucracy", false], ["Decentralisation", false]], "penny": [["Budgeting and where money goes", false], ["Emergency fund", false], ["How shares and ETFs work", false], ["Dividends, index funds, fees and compounding", false], ["Reading a stock page (P/E, market cap, 52-week range)", false], ["Capital gains tax and franking credits (AU)", false], ["Super basics (AU)", false], ["Money and ADHD: impulse spending guard rails", false]], "ada": [["Time blindness and visible timers", false], ["Starting tasks: tiny first steps and body doubling", false], ["Focus and hyperfocus", false], ["Money and ADHD: impulse spending guard rails", false]]};
 const COACH=[['penny','Aurelia','Money','#e0b04a','img/aurelia-05.png'],['ada','Chika','ADHD starter','#7fb2ff','img/chika-09.png'],['ledger','Fumio','World affairs','#6f86c9','img/ledger-pleased.png'],['rumi','Rumi','Politics & philosophy','#d99aa8','img/rumi-neutral.png'],
   ['vera','Iris','Reading people','#b48cff','img/vera-neutral.png'],['sati','Sati','Mind','#e8e4da','img/sati-neutral.png'],['wil','Wil','Motivation','#d8b36a','img/wil-neutral.png'],['ritu','Ritu','Habits lab','#c9ccd6','img/ritu-neutral.png'],['ren','Dao','Life','#9bc53d',''],['juno','Nayeli','Relationships','#a57ee8','img/juno-neutral.png']];
-function renderShelves(){const box=$('#shelves');box.innerHTML='';COACH.forEach(([id,name,area,col,img])=>{const t=TOPICS[id]||[];if(!t.length)return;const done=t.filter(x=>S.done[x[0]]??x[1]).length;
-  const c=document.createElement('div');c.className='card coach';c.innerHTML=`${img?`<img src="${img}" alt="${name}">`:`<div class="ph" aria-hidden="true">${name[0]}</div>`}<div style="min-width:0"><div class="row"><div class="grow"><b class="r">${name}</b><div class="mini">${area} · ${t.length} bites</div></div><div class="ring" style="--p:${done/t.length}" data-t="${done}/${t.length}"></div></div><div class="shelf"></div></div>`;
-  t.forEach(([title,d0])=>{const d=S.done[title]??d0,b=document.createElement('button');b.className='topic press'+(d?' done':'');b.innerHTML=`<span></span><small>${d?'✓ Done · synced':'5 min'}</small>`;b.firstChild.textContent=title;
-    b.onclick=()=>{S.done[title]=!d;if(!d){logIt('lesson','Finished: '+title);cheer(c.firstElementChild)}autosave();renderShelves();$('#sync').textContent='Synced with the town app · just now';
-      toast(!d?`${title} done · also ticked in the town`:`Marked not done`,img||null)};c.querySelector('.shelf').appendChild(b)});box.appendChild(c)})}
+/* Lessons coach cards (Tom, 16 Dec): game-map of stepping stones (= progress dots), a Next row with Start, coach tint, bond + streak. */
+const COACH_HOST={penny:'aurelia',ada:'chika'},KEEP={},SEL={};
+const BOND={penny:5,ada:4,ledger:3,rumi:2,vera:2,sati:1,wil:1,ritu:1,ren:1,juno:1};
+const STREAK={penny:[0,2],ada:[3,0],ledger:[1,1],rumi:[0,5],vera:[0,null],sati:[0,null],wil:[0,null],ritu:[0,null],ren:[0,null],juno:[0,null]};
+function coachMeta(id){S.studied=S.studied||{};let [st,last]=STREAK[id]||[0,null];const t=S.studied[id];if(t){const d=Math.floor((Date.now()-t)/864e5);if(d===0){last=0;st=Math.max(st,1)}}
+  if(last==null)return'New · start anytime';const l=last===0?'studied today':last===1?'studied yesterday':`studied ${last} days ago`;return st?`${st}-day streak · ${l}`:l}
+function renderShelves(){const box=$('#shelves');box.innerHTML='';COACH.forEach(([id,name,area,col,img])=>{const t=TOPICS[id]||[];if(!t.length)return;
+  const dn=t.map(([title,d0])=>S.done[title]??d0),done=dn.filter(Boolean).length,next=dn.indexOf(false);if(SEL[id]==null||SEL[id]>=t.length)SEL[id]=next<0?t.length-1:next;const sel=SEL[id];
+  const c=document.createElement('div');c.className='card coach';c.dataset.id=id;c.dataset.name=name;c.dataset.p=done/t.length;c.style.setProperty('--cc',col);
+  const X=k=>20+k*44,Y=k=>k%2?50:22,W=X(t.length-1)+24;let d=`M${X(0)} ${Y(0)}`;for(let k=1;k<t.length;k++){const mx=(X(k-1)+X(k))/2;d+=` C${mx} ${Y(k-1)} ${mx} ${Y(k)} ${X(k)} ${Y(k)}`}
+  let dd=`M${X(0)} ${Y(0)}`;for(let k=1;k<=Math.max(0,(next<0?t.length:next)-1)&&k<t.length;k++){const mx=(X(k-1)+X(k))/2;dd+=` C${mx} ${Y(k-1)} ${mx} ${Y(k)} ${X(k)} ${Y(k)}`}
+  c.innerHTML=`${img?`<img src="${img}" alt="${name}">`:`<div class="ph" aria-hidden="true">${name[0]}</div>`}<div style="min-width:0">
+    <div class="chead"><b></b><span class="lvb"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Lv ${BOND[id]||1}</span></div>
+    <div class="mini cmeta">${coachMeta(id)}</div>
+    <div class="map" role="group" aria-label="${name}'s bites, ${done} of ${t.length} done"><div class="map-in" style="width:${W}px"><svg class="path" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="3 5"/>${done?`<path d="${dd}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`:''}</svg></div></div>
+    <div class="cnext"><span class="cn-t"><small></small><span></span></span><button class="cstart press"></button></div></div>`;
+  c.querySelector('.chead b').textContent=name;
+  const mi=c.querySelector('.map-in');t.forEach(([title],k)=>{const b=document.createElement('button');b.className='stone press'+(dn[k]?' done':'')+(k===next?' next':'')+(k===sel?' sel':'');
+    b.style.left=X(k)+'px';b.style.top=Y(k)+'px';b.innerHTML=dn[k]?I('task'):String(k+1);b.setAttribute('aria-label',`${k+1}. ${title}${dn[k]?' (done)':''}`);
+    b.onclick=()=>{SEL[id]=k;renderShelves()};mi.appendChild(b)});
+  const [title]=t[sel],isDone=dn[sel];c.querySelector('.cnext small').textContent=isDone?`Bite ${sel+1} · done`:sel===next?`Next · bite ${sel+1} · 5 min`:`Bite ${sel+1} · 5 min`;c.querySelector('.cn-t>span').textContent=title;
+  const go2=c.querySelector('.cstart');go2.innerHTML=isDone?'Undo':`<svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Start`;go2.classList.toggle('ghost2',isDone);
+  go2.onclick=()=>{S.done[title]=!isDone;if(!isDone){logIt('lesson','Finished: '+title);S.studied=S.studied||{};S.studied[id]=Date.now();cheer(c.firstElementChild);const nx=dn.findIndex((v,k)=>!v&&k!==sel);SEL[id]=nx<0?sel:nx}
+    autosave();renderShelves();$('#sync').textContent='Synced with the town app · just now';toast(!isDone?`${title} done · also ticked in the town`:`Marked not done`,img||null)};
+  const im=c.querySelector('img');if(im&&COACH_HOST[id]){im.dataset.host=COACH_HOST[id];if(KEEP[id])im.dataset.pose=KEEP[id];face(im);if(im.dataset.pose)KEEP[id]=im.dataset.pose}
+  box.appendChild(c);const m=c.querySelector('.map');requestAnimationFrame(()=>{m.scrollLeft=Math.max(0,X(sel)-m.clientWidth/2)})})}
+shuffleTab=(o=>function(tb){o(tb);if(tb==='lessons')$$('#shelves .coach>img[data-host]').forEach(i=>KEEP[i.closest('.coach').dataset.id]=i.dataset.pose)})(shuffleTab);
 
 /* ---- start: restore place ---- */
 renderInbox();renderNext();tRender();setTimeout(empties);habTile();renderLeft();renderCats();renderItems();renderDraft();renderBoards();renderHold();renderWatch();renderTimeline();renderShelves();mview(S.mview||'spend');go(S.tab||'home',false);resume();
@@ -822,7 +861,7 @@ function renderGoals(){const box=$('#goals');box.innerHTML='';S.goals.forEach((g
     if(crossed){const [x,y]=at(ring);confetti(x,y);const t=$('#tMoney');t&&pose(t,'img/aurelia-09.png',tMoneyFace,2200)}
     toast(crossed?`${g.n}: ${Math.round(quarter(g.s/g.t)*25)}% reached!`:`+$50 to ${g.n}`,crossed?'img/aurelia-09.png':'img/aurelia-01.png',()=>{g.s=old;renderGoals();autosave()})};box.appendChild(b)})}
 renderGoals();
-let prevRing={};const _rs=renderShelves;renderShelves=function(){_rs();$$('#shelves .coach').forEach(c=>{const name=c.querySelector('b').textContent,r=c.querySelector('.ring'),f=+r.style.getPropertyValue('--p');
+let prevRing={};const _rs=renderShelves;renderShelves=function(){_rs();$$('#shelves .coach').forEach(c=>{const name=c.dataset.name,r=c.querySelector('.stone.done:last-of-type')||c.querySelector('.map'),f=+c.dataset.p;
   if(name in prevRing&&quarter(f)>quarter(prevRing[name])){const [x,y]=at(r);confetti(x,y);hop(c.querySelector('img'))}prevRing[name]=f})};renderShelves();
 })();
 
