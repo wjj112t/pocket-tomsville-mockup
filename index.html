@@ -42,6 +42,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .screen.out-l{transform:translateX(-30%);opacity:0}.screen.out-r{transform:translateX(30%);opacity:0}
 
 h1{font-size:28px;line-height:1.1;margin:0 0 var(--s5)}
+.card{position:relative}
+/* characters: max 2 chibis per screen (title + one peek), different expressions; other cards get a prop token */
+.tchibi{position:absolute;top:calc(env(safe-area-inset-top) + 24px);right:var(--s5);width:52px;transition:opacity .3s}
+.peek{position:absolute;top:-46px;left:var(--s6);width:72px;clip-path:inset(0 0 calc(100% - 48px) 0);pointer-events:none}
+.card.has-peek{margin-top:var(--s6)}.card.is-empty .peek{display:none}
+.prop{position:absolute;top:-14px;right:var(--s5);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1a2148;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2);transform:rotate(-10deg);pointer-events:none}
+.prop .i{width:16px;height:16px;stroke-width:1.8}.tile .prop{top:-12px;right:var(--s4);width:24px;height:24px}.tile .prop .i{width:14px;height:14px}
+.empty-st{display:flex;align-items:center;gap:var(--s4);padding:var(--s2) 0}.empty-st img{width:88px;flex:none}.empty-st .prop-big{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--ink-2);flex:none}.empty-st .prop-big .i{width:28px;height:28px}
+.walker{position:absolute;bottom:calc(var(--s4) + 68px + env(safe-area-inset-bottom));left:0;width:56px;z-index:8;pointer-events:none;animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{margin-bottom:4px}}
 .card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px,var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad);margin-bottom:var(--s4);
 }
 .lbl{font:700 12px ui-rounded,system-ui;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-bottom:var(--s2);display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
@@ -202,7 +212,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .ghost{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);border-radius:var(--r-in);min-height:40px;font:800 13px ui-rounded,system-ui;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .then{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--sep)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-bottom:var(--s4)}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad);text-align:left;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s2)}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad);text-align:left;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s2)}
 .tile .lbl{margin:0}.tile .v{font:800 24px/1 ui-rounded,system-ui;letter-spacing:-.01em}
 .tile .bar1{height:6px;border-radius:4px;background:var(--sep);overflow:hidden}.tile .bar1 i{display:block;height:100%;background:var(--acc);transform-origin:left;transition:transform .5s var(--enter)}
 .sorts{display:flex;gap:var(--s2);flex-wrap:wrap;margin:var(--s2) 0 0 44px}
@@ -255,7 +265,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18M6 6l9-3 1 3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-tray" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l1.5-5M14 8l1.5-5"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M8 11l4-3 3 3 3 1M12 8l-1 7"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol><symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M8 20v-3M16 20v-3"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-f1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 16.5c2.5-2.5 5.5-2.5 8 0"/></symbol><symbol id="i-f2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 16c2-1.3 5-1.3 7 0"/></symbol><symbol id="i-f3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 15h7"/></symbol><symbol id="i-f4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 14.5c2 1.5 5 1.5 7 0"/></symbol><symbol id="i-f5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 14c2 3.2 6 3.2 8 0"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18M6 6l9-3 1 3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-tray" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l1.5-5M14 8l1.5-5"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M8 11l4-3 3 3 3 1M12 8l-1 7"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol><symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M8 20v-3M16 20v-3"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol><symbol id="i-ledger" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></symbol><symbol id="i-pick" viewBox="0 0 24 24"><path d="M12 21C7 16 4 11 4 7.5 4 5 6.5 3 12 3s8 2 8 4.5C20 11 17 16 12 21z"/><path d="M9.5 8.5h5"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4C11 4 6 9 6 18l-2 2M6 18c8 0 12-5 14-14M9 15h5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-f1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 16.5c2.5-2.5 5.5-2.5 8 0"/></symbol><symbol id="i-f2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 16c2-1.3 5-1.3 7 0"/></symbol><symbol id="i-f3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 15h7"/></symbol><symbol id="i-f4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 14.5c2 1.5 5 1.5 7 0"/></symbol><symbol id="i-f5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 14c2 3.2 6 3.2 8 0"/></symbol></svg>
 <div>
 <div class="phone" id="ph" data-tab="home"><div class="sky" aria-hidden="true"><i></i></div>
   <div class="notch"></div>
@@ -285,7 +295,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
   <!-- MONEY -->
   <section class="screen" id="s-money" aria-label="Money" hidden>
-    <h1>Money</h1>
+    <h1>Money</h1><img class="tchibi" id="tMoney" src="img/penny-pleased.png" alt="Aurelia">
     <div class="seg" role="group" aria-label="Money view"><button class="press" data-m="spend" aria-pressed="true">Spending</button><button class="press" data-m="stocks" aria-pressed="false">Stocks</button></div>
     <div id="m-spend">
     <div class="card"><div class="lbl"><span>Net worth</span><span class="mini num" id="nwDelta">+$1,240 this month</span></div>
@@ -327,17 +337,17 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
   <!-- JOURNAL -->
   <section class="screen" id="s-journal" aria-label="Journal" hidden>
-    <h1>Journal</h1>
+    <h1>Journal</h1><img class="tchibi" id="tJournal" src="img/ledger-thinking.png" alt="Fumio">
     <div class="card"><div class="lbl"><span>Ideas</span><span style="color:var(--journal)">Chika</span></div>
-      <div class="row"><div class="grow tags" id="boards"></div><img class="host" src="img/ada-thinking.png" alt="Chika"></div>
+      <div class="row"><div class="grow tags" id="boards"></div></div>
       <div id="ideas" style="margin-top:var(--s2)"></div></div>
     <div class="card"><div class="lbl"><span>Reflection</span><span style="color:var(--journal)">Rumi</span></div>
-      <div class="row"><img class="host" src="img/rumi-neutral.png" alt="Rumi"><div class="grow mini" style="font-size:14px;color:var(--ink)">“What surprised you today, even a little?”</div></div>
+      <div class="row"><div class="grow mini" style="font-size:14px;color:var(--ink)">“What surprised you today, even a little?”</div></div>
       <div class="moods" role="group" aria-label="Mood (optional)"><button aria-pressed="false" aria-label="Rough"><svg class="i" aria-hidden="true"><use href="#i-f1"/></svg></button><button aria-pressed="false" aria-label="Meh"><svg class="i" aria-hidden="true"><use href="#i-f2"/></svg></button><button aria-pressed="false" aria-label="Okay"><svg class="i" aria-hidden="true"><use href="#i-f3"/></svg></button><button aria-pressed="false" aria-label="Good"><svg class="i" aria-hidden="true"><use href="#i-f4"/></svg></button><button aria-pressed="false" aria-label="Great"><svg class="i" aria-hidden="true"><use href="#i-f5"/></svg></button></div>
       <div class="field"><textarea id="refl" rows="3" placeholder="A line or two… (autosaves)"></textarea></div>
       <div class="hint ok" id="reflHint" aria-live="polite"></div></div>
     <div class="card"><div class="lbl"><span>Fumio’s record</span><span style="color:var(--journal)">Fumio</span></div>
-      <div class="row"><img class="host" src="img/ledger-pleased.png" alt="Fumio"><input class="search grow" id="find" type="search" placeholder="Search all your logs" aria-label="Search everything"></div>
+      <div class="row"><input class="search grow" id="find" type="search" placeholder="Search all your logs" aria-label="Search everything"></div>
       <div class="tl" id="results"></div></div>
     <div class="card"><div class="lbl"><span>This week</span><span class="mini">recap every Sunday</span></div>
       <div class="recap num" id="recap"></div></div>
@@ -431,7 +441,7 @@ function movePill(btn,stretch){const p=$('#pill'),b=$('#bar').getBoundingClientR
   p.style.setProperty('--pc',btn.dataset.c);
   if(stretch&&!reduce){const cur=parseFloat(p.style.left)||L;const lo=Math.min(cur,L),hi=Math.max(cur,L)+60;p.style.left=lo+'px';p.style.width=(hi-lo)+'px';setTimeout(()=>{p.style.left=L+'px';p.style.width='60px'},150)}
   else{p.style.left=L+'px';p.style.width='60px'}}
-function go(tab,anim=true){const from=S.tab,sc=$('#s-'+from);if(sc)S.scroll[from]=sc.scrollTop;
+function go(tab,anim=true){$('.walker')?._done();const from=S.tab,sc=$('#s-'+from);if(sc)S.scroll[from]=sc.scrollTop;
   const dir=order.indexOf(tab)>order.indexOf(from)?1:-1;
   $$('.screen').forEach(s=>{const on=s.id==='s-'+tab;if(on){s.hidden=false;if(anim&&from!==tab){s.classList.add(dir>0?'out-r':'out-l');requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove('out-r','out-l')))}s.scrollTop=S.scroll[tab]||0}
     else if(!s.hidden){if(anim){s.classList.add(dir>0?'out-l':'out-r');setTimeout(()=>{s.hidden=true;s.classList.remove('out-l','out-r')},260)}else s.hidden=true}});
@@ -447,7 +457,7 @@ function stagger(sc){if(!sc||reduce)return;clearTimeout(sc._st);sc.classList.rem
   const h=sc.querySelector('h1');if(h&&!h.dataset.w){h.dataset.w=1;h.innerHTML=h.textContent.split(' ').map(w=>`<span class="stw">${w}</span>`).join(' ')}
   h&&h.querySelectorAll('.stw').forEach((w,i)=>w.style.setProperty('--d',i*70+'ms'));
   const top=sc.querySelector('.greet,.big');if(top)top.closest('.card,.greet')?.classList.add('st');
-  let i=0,last=0;[...sc.children].forEach(c=>{if(c.tagName==='H1'||c.hidden)return;const d=(c.classList.contains('greet')?0:HOLD_MS+i++*CARD_MS);c.classList.add('st');c.style.setProperty('--d',d+'ms');
+  let i=0,last=0;[...sc.children].forEach(c=>{if(c.tagName==='H1'||c.hidden)return;if(c.classList.contains('tchibi')){c.classList.add('sti');c.style.setProperty('--d','120ms');return}const d=(c.classList.contains('greet')?0:HOLD_MS+i++*CARD_MS);c.classList.add('st');c.style.setProperty('--d',d+'ms');
     c.querySelectorAll('.item,.bar-row,.topic,.tile,.row,.chunk,.cat,.sorts,.hab').forEach((x,j)=>{x.classList.add('st');x.style.setProperty('--d',d+120+Math.min(j,8)*ITEM_MS+'ms')});
     c.querySelectorAll('.ic,.ring,.coach>img').forEach((x,j)=>{x.classList.add('sti');x.style.setProperty('--d',d+140+Math.min(j,8)*ITEM_MS+'ms')});
     c.querySelectorAll('.track i').forEach(b=>{const t=b.style.transform;b.style.transition='none';b.style.transform='scaleX(0)';void b.offsetWidth;b.style.transition='';setTimeout(()=>b.style.transform=t,d+180)});
@@ -456,6 +466,25 @@ function stagger(sc){if(!sc||reduce)return;clearTimeout(sc._st);sc.classList.rem
     last=d});
   void sc.offsetWidth;sc.classList.add('enter');sc._st=setTimeout(()=>sc.classList.remove('enter'),last+900)} // remove so press/drag transforms work again
 $$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t));
+const PEEK=[['#inbox','ada-thinking','Chika'],['#items','ledger-pleased','Fumio'],['#holdings','vera-neutral','Iris'],['#pixels','ada-pleased','Chika']];
+PEEK.forEach(([box,img,name])=>{const c=$(box).closest('.card');c.classList.add('has-peek');c.insertAdjacentHTML('afterbegin',`<img class="peek" src="img/${img}.png" alt="" aria-hidden="true">`)});
+const PROP={'Next up':'hourglass','Quick spend':'ledger','Habits':'pick','Left today':'ledger','Portfolio':'coin','Next lesson':'hourglass','Net worth':'ledger','Log a spend':'ledger','This week by category':'ledger',
+  'Savings goals':'ledger','Subscriptions':'ledger','Watchlist':'coin','Reflection':'feather','Fumio’s record':'camera','This week':'camera','Year in pixels':'hourglass','Timeline':'camera'};
+$$('#s-home .card,#s-home .tile,#s-money .card,#s-journal .card').forEach(c=>{if(c.querySelector('img'))return;const l=c.querySelector('.lbl');if(!l)return;
+  const k=c.id==='detail'?'coin':PROP[(l.querySelector('span')||l).textContent.trim()];if(k)c.insertAdjacentHTML('beforeend',`<span class="prop" aria-hidden="true">${I(k)}</span>`)});
+/* empty and done states: the card's own character steps in (props where a chibi would make 3) */
+const EMPTY={'#inbox':['img','ada-laughing','All sorted. Brain clear!'],'#items':['img','ledger-neutral','No spends yet today. Fumio’s notebook is open.'],
+  '#ideas':['img','ada-laughing','No ideas waiting. Tap + to dump one.'],'#watch':['prop','coin','Nothing on the watchlist. Add a ticker, or type $TICKER in the Journal.']};
+function empties(){Object.entries(EMPTY).forEach(([box,[kind,v,txt]])=>{const b=$(box),c=b.closest('.card'),none=!b.querySelector('.item');c.classList.toggle('is-empty',none);let e=c.querySelector('.empty-st');
+  if(none&&!e){c.insertAdjacentHTML('beforeend',`<div class="empty-st">${kind==='img'?`<img src="img/${v}.png" alt="">`:`<span class="prop-big">${I(v)}</span>`}<span class="mini" style="color:var(--ink)">${txt}</span></div>`);b.hidden=true}
+  if(!none&&e){e.remove();b.hidden=false}})}
+Object.keys(EMPTY).forEach(k=>new MutationObserver(empties).observe($(k),{childList:true}));
+/* now and then, the page's own title character walks along above the tab bar (it leaves its spot, so still max 2) */
+const WALK={home:['echo','#greeter'],money:['penny','#tMoney'],journal:['ledger','#tJournal']};
+function walk(){if($('.walker')||reduce||document.hidden||!WALK[S.tab]||ph.classList.contains('open-sheet'))return;const[c,spot]=WALK[S.tab],home=$(spot),rtl=Math.random()<.5,w=document.createElement('img');
+  w.className='walker';w.alt='';w.src=`img/${c}-walk-${rtl?'left':'right'}.png`;ph.appendChild(w);if(home)home.style.opacity=0;
+  const W=ph.clientWidth;w.animate([{transform:`translateX(${rtl?W:-60}px)`},{transform:`translateX(${rtl?-60:W}px)`}],{duration:9000,easing:'linear'}).onfinish=w._done=()=>{w.remove();if(home)home.style.opacity=''}}
+setTimeout(walk,8000);setInterval(walk,45000);
 $$('.screen').forEach(sc=>sc.addEventListener('scroll',()=>{if(!reduce)ph.style.setProperty('--sy',Math.min(160,sc.scrollTop*.15))},{passive:true}));
 
 /* ---- B5 gooey + menu with + → ×, B4 glass sheet ---- */
@@ -523,7 +552,8 @@ const habTile=()=>$('#habTile').textContent=S.habits.filter(Boolean).length+'/3'
 $$('#habits input').forEach((c,i)=>c.onchange=()=>{S.habits[i]=c.checked?1:0;c.nextElementSibling.classList.toggle('done-txt',c.checked);habTile();
   if(c.checked){cheer($('#greeter'));S.bond=Math.min(100,S.bond+6);$('#bond').style.width=S.bond+'%';if(S.habits.every(Boolean)){const r=c.getBoundingClientRect(),p=ph.getBoundingClientRect();confetti(r.left-p.left,r.top-p.top);toast('All habits done today! Bond +1','img/echo-laughing.png');$('#lv').textContent=5}}autosave()});
 const left=$('#left');left.dataset.v=S.left;left.textContent=money(S.left);$('#bond').style.width=S.bond+'%';
-function renderLeft(){left.dataset.hero=S.left;count(left,S.left);$('#leftBar').style.transform=`scaleX(${Math.min(1,S.left/80)})`}
+function tMoneyFace(){const t=$('#tMoney');if(t)t.src=S.mview==='stocks'?'img/penny-thinking.png':S.left<20?'img/penny-concerned.png':'img/penny-pleased.png'}
+function renderLeft(){left.dataset.hero=S.left;tMoneyFace();count(left,S.left);$('#leftBar').style.transform=`scaleX(${Math.min(1,S.left/80)})`}
 $$('#s-home .chips .chunk').forEach(b=>b.onclick=()=>{const old=S.left,k=b.dataset.k,v=+b.dataset.s;S.left=Math.max(0,S.left-v);S.spends[k]+=v;S.items.unshift({cat:k,note:k,amt:v,at:Date.now()});renderItems();renderLeft();renderCats();logIt('money',`${k} $${v}`);autosave();
   toast(`Logged ${k.toLowerCase()} $${v}`+(S.left<20?' · getting low':''),S.left<20?'img/penny-concerned.png':'img/penny-pleased.png',()=>{S.left=old;S.spends[k]-=v;S.items.shift();renderItems();renderLeft();renderCats();autosave()})});
 $$('.tile').forEach(t=>t.onclick=()=>{const g=t.dataset.go;if(g==='habits'){$('#habCard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
@@ -599,7 +629,7 @@ if(S.lesson>2){const ring=$('#lessonRing');ring.style.setProperty('--p',S.lesson
 function logIt(type,text){S.log.unshift({type,text,at:Date.now()});S.log=S.log.slice(0,200);autosave();if(typeof renderTimeline==='function')renderTimeline()}
 
 /* ---- MONEY: Spending | Stocks switch ---- */
-function mview(v){$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));$('#m-spend').hidden=v!=='spend';$('#m-stocks').hidden=v!=='stocks';stagger($('#s-money'));heroes($(v==='stocks'?'#m-stocks':'#m-spend'));S.mview=v;autosave();if(v==='stocks')drawChart()}
+function mview(v){$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));$('#m-spend').hidden=v!=='spend';$('#m-stocks').hidden=v!=='stocks';S.mview=v;tMoneyFace();stagger($('#s-money'));heroes($(v==='stocks'?'#m-stocks':'#m-spend'));S.mview=v;autosave();if(v==='stocks')drawChart()}
 $$('.seg button').forEach(b=>b.onclick=()=>mview(b.dataset.m));
 
 /* ---- STOCKS (example data, seeded so it is the same every load) ---- */
@@ -665,7 +695,7 @@ function renderShelves(){const box=$('#shelves');box.innerHTML='';COACH.forEach(
       toast(!d?`${title} done · also ticked in the town`:`Marked not done`,img||null)};c.querySelector('.shelf').appendChild(b)});box.appendChild(c)})}
 
 /* ---- start: restore place ---- */
-renderInbox();renderNext();tRender();habTile();renderLeft();renderCats();renderItems();renderDraft();renderBoards();renderHold();renderWatch();renderTimeline();renderShelves();mview(S.mview||'spend');go(S.tab||'home',false);resume();
+renderInbox();renderNext();tRender();setTimeout(empties);habTile();renderLeft();renderCats();renderItems();renderDraft();renderBoards();renderHold();renderWatch();renderTimeline();renderShelves();mview(S.mview||'spend');go(S.tab||'home',false);resume();
 addEventListener('resize',()=>movePill($('.tab[aria-current]'),false));
 </script>
 </body>
