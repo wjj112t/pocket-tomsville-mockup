@@ -169,13 +169,14 @@ input[type=checkbox]:checked::after{scale:1}
 
 /* tab bar: B1 glass, B2 stretchy pill, B5 gooey + */
 .open-sheet .bar{z-index:9}
-.bar{position:absolute;left:var(--s3);right:var(--s3);bottom:calc(var(--s4) + env(safe-area-inset-bottom));height:68px;border-radius:999px;background:rgba(20,28,62,.75);
-  border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.bar{position:absolute;left:var(--s3);right:var(--s3);bottom:calc(var(--s4) + env(safe-area-inset-bottom));height:68px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%),rgba(26,34,74,.42);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;z-index:6;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 32px rgba(8,10,30,.45)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(26,34,74,.94)}}
 .pill{position:absolute;top:var(--s2);height:52px;left:0;width:60px;border-radius:999px;background:var(--pc,var(--home));opacity:.24;pointer-events:none;transition:left .38s var(--spring),width .38s var(--spring),background .3s}
 .tab{position:relative;height:100%;display:grid;place-content:center;justify-items:center;gap:var(--s1);font:700 10.5px ui-rounded,system-ui;color:var(--ink-2)}
 .tab .e{line-height:1;transition:transform .3s var(--spring)}
 .tab[aria-current=page]{color:var(--ink)}.tab[aria-current=page] .e{transform:scale(1.12)}
-.plus{width:58px;height:58px;margin:auto;border-radius:50%;background:var(--acc);box-shadow:0 5px 0 #1f7a6e;position:relative;z-index:2}
+.plus{display:block;width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--acc);box-shadow:0 5px 0 #1f7a6e;position:relative;z-index:2}
 .plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:4px;border-radius:999px;background:#06201c;translate:-50% -50%;transition:rotate .22s var(--enter)}
 .plus::after{rotate:90deg}
 .open .plus::before,.plus.x-on::before{rotate:45deg}.open .plus::after,.plus.x-on::after{rotate:135deg}
@@ -485,7 +486,7 @@ function confetti(x,y){if(reduce)return;const c=document.createElement('canvas')
 
 /* ---- tabs: B2 stretchy pill + B8 slide direction + restore place ---- */
 const order=['home','money','journal','lessons'];
-function movePill(btn,stretch){const p=$('#pill'),b=$('#bar').getBoundingClientRect(),r=btn.getBoundingClientRect(),L=r.left-b.left+(r.width-60)/2;
+function movePill(btn,stretch){const p=$('#pill'),b=$('#bar').getBoundingClientRect(),L=btn.offsetLeft+(btn.offsetWidth-60)/2;
   p.style.setProperty('--pc',btn.dataset.c);
   if(stretch&&!reduce){const cur=parseFloat(p.style.left)||L;const lo=Math.min(cur,L),hi=Math.max(cur,L)+60;p.style.left=lo+'px';p.style.width=(hi-lo)+'px';setTimeout(()=>{p.style.left=L+'px';p.style.width='60px'},150)}
   else{p.style.left=L+'px';p.style.width='60px'}}
