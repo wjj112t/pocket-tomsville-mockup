@@ -45,8 +45,8 @@ h1{font-size:28px;line-height:1.1;margin:0 0 var(--s5)}
 .card{position:relative}
 /* characters: max 2 chibis per screen (title + one peek), different expressions; other cards get a prop token */
 .tchibi{position:absolute;top:calc(env(safe-area-inset-top) + 20px);right:var(--s5);height:72px;width:auto;transition:opacity .3s}
-.peek{position:absolute;top:-46px;left:var(--s6);width:72px;clip-path:inset(0 0 calc(100% - 48px) 0);cursor:pointer}
-.card.has-peek{margin-top:var(--s6)}.card.is-empty .peek{display:none}
+.peek{position:absolute;bottom:calc(100% + 1px);left:var(--s6);width:88px;height:60px;overflow:hidden;cursor:pointer;transform-origin:50% 100%}.peek img{position:absolute;left:50%;top:2px;width:var(--pw,88px);max-width:none;translate:-50% 0}
+.card.has-peek{margin-top:calc(var(--s6) + var(--s5) + var(--s4))}.card.is-empty .peek{display:none}
 .prop{position:absolute;top:-14px;right:var(--s5);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1a2148;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2);transform:rotate(-10deg);pointer-events:none}
 .prop .i{width:16px;height:16px;stroke-width:1.8}.tile .prop{top:-12px;right:var(--s4);width:24px;height:24px}.tile .prop .i{width:14px;height:14px}
 .empty-st{display:flex;align-items:center;gap:var(--s4);padding:var(--s2) 0}.empty-st img{width:88px;flex:none}.empty-st .prop-big{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--ink-2);flex:none}.empty-st .prop-big .i{width:28px;height:28px}
@@ -295,7 +295,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
   <!-- HOME -->
   <section class="screen" id="s-home" aria-label="Home">
-    <div class="greet"><img id="greeter" src="img/gioia-11.png" alt="Gioia"><div class="bubble"><b class="r">Gioia</b><span class="lvb"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Lv <span id="lv">4</span></span><br><span id="greetTxt">Morning Tom! 3 things in your Inbox.</span><div class="bond"><i id="bond"></i></div></div></div>
+    <div class="greet"><img id="greeter" data-host="gioia" src="img/gioia-11.png" alt="Gioia"><div class="bubble"><b class="r">Gioia</b><span class="lvb"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Lv <span id="lv">4</span></span><br><span id="greetTxt">Morning Tom! 3 things in your Inbox.</span><div class="bond"><i id="bond"></i></div></div></div>
     <div class="card next">
       <div class="lbl"><span>Next up</span><span class="mini num" id="by"></span></div>
       <h2 class="r" id="taskTitle">Reply to landlord about the lease</h2>
@@ -317,7 +317,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
   <!-- MONEY -->
   <section class="screen" id="s-money" aria-label="Money" hidden>
-    <h1>Money</h1><img class="tchibi" id="tMoney" src="img/aurelia-03.png" alt="Aurelia">
+    <h1>Money</h1><img class="tchibi" id="tMoney" data-host="aurelia" src="img/aurelia-03.png" alt="Aurelia">
     <div class="seg" role="group" aria-label="Money view"><button class="press" data-m="spend" aria-pressed="true">Spending</button><button class="press" data-m="stocks" aria-pressed="false">Stocks</button></div>
     <div id="m-spend">
     <div class="card"><div class="lbl"><span>Net worth</span><span class="mini num" id="nwDelta">+$1,240 this month</span></div>
@@ -357,7 +357,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
   <!-- JOURNAL -->
   <section class="screen" id="s-journal" aria-label="Journal" hidden>
-    <h1>Journal</h1><img class="tchibi" id="tJournal" src="img/ledger-thinking.png" alt="Fumio">
+    <h1>Journal</h1><img class="tchibi" id="tJournal" data-host="chika" src="img/chika-03.png" alt="Chika">
     <div class="card"><div class="lbl"><span>Ideas</span><span style="color:var(--journal)">Chika</span></div>
       <div class="row"><div class="grow tags" id="boards"></div></div>
       <div id="ideas" style="margin-top:var(--s2)"></div></div>
@@ -399,7 +399,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
   </div>
 
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Quick capture"><div class="grab"></div>
-    <div class="row"><img class="host" src="img/chika-02.png" alt=""><div class="grow"><b class="r" id="capTitle">Brain dump</b><div class="mini">Dump it all, sort later. Drafts autosave.</div></div></div>
+    <div class="row"><img class="host" id="capHost" src="img/chika-02.png" alt=""><div class="grow"><b class="r" id="capTitle">Brain dump</b><div class="mini">Dump it all, sort later. Drafts autosave.</div></div></div>
     <div class="field"><textarea id="capTxt" rows="4" placeholder="One thing per line… Start with $ to watch a stock"></textarea></div>
     <button class="chunk acc press" style="width:100%;margin-top:var(--s4)" id="capGo">Drop in Inbox</button></div>
 
@@ -486,21 +486,22 @@ function stagger(sc){if(!sc||reduce)return;clearTimeout(sc._st);sc.classList.rem
     last=d});
   void sc.offsetWidth;sc.classList.add('enter');sc._st=setTimeout(()=>sc.classList.remove('enter'),last+900)} // remove so press/drag transforms work again
 $$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t));
-const PEEK=[['#inbox','chika-02','Chika'],['#items','ledger-pleased','Fumio'],['#holdings','vera-neutral','Iris'],['#pixels','chika-06','Chika']];
-PEEK.forEach(([box,img,name])=>{const c=$(box).closest('.card');c.classList.add('has-peek');c.insertAdjacentHTML('afterbegin',`<img class="peek" src="img/${img}.png" alt="" aria-hidden="true">`)});
+const PEEK=[['#inbox','gioia'],['#items','aurelia'],['#holdings','aurelia'],['#pixels','chika']];
+const PW={gioia:'84px',aurelia:'86px',chika:'88px'};
+PEEK.forEach(([box,h])=>{const c=$(box).closest('.card');c.classList.add('has-peek');c.insertAdjacentHTML('afterbegin',`<div class="peek" aria-hidden="true" style="--pw:${PW[h]}"><img data-host="${h}" alt=""></div>`)});
 const PROP={'Next up':'hourglass','Quick spend':'ledger','Habits':'pick','Left today':'ledger','Portfolio':'coin','Next lesson':'hourglass','Net worth':'ledger','Log a spend':'ledger','This week by category':'ledger',
   'Savings goals':'ledger','Subscriptions':'ledger','Watchlist':'coin','Reflection':'feather','Fumio’s record':'camera','This week':'camera','Year in pixels':'hourglass','Timeline':'camera'};
 $$('#s-home .card,#s-home .tile,#s-money .card,#s-journal .card').forEach(c=>{if(c.querySelector('img'))return;const l=c.querySelector('.lbl');if(!l)return;
   const k=c.id==='detail'?'coin':PROP[(l.querySelector('span')||l).textContent.trim()];if(k)c.insertAdjacentHTML('beforeend',`<span class="prop" aria-hidden="true">${I(k)}</span>`)});
 /* empty and done states: the card's own character steps in (props where a chibi would make 3) */
-const EMPTY={'#inbox':['img','chika-12','All sorted. Brain clear!'],'#items':['img','ledger-neutral','No spends yet today. Fumio’s notebook is open.'],
-  '#ideas':['img','chika-03','No ideas waiting. Tap + to dump one.'],'#watch':['prop','coin','Nothing on the watchlist. Add a ticker, or type $TICKER in the Journal.']};
+const EMPTY={'#inbox':['host','gioia','All sorted. Brain clear!'],'#items':['host','aurelia','No spends yet today. Nice and tidy.'],
+  '#ideas':['prop','feather','No ideas waiting. Tap + to dump one.'],'#watch':['prop','coin','Nothing on the watchlist. Add a ticker, or type $TICKER in the Journal.']};
 function empties(){Object.entries(EMPTY).forEach(([box,[kind,v,txt]])=>{const b=$(box),c=b.closest('.card'),none=!b.querySelector('.item');c.classList.toggle('is-empty',none);let e=c.querySelector('.empty-st');
-  if(none&&!e){c.insertAdjacentHTML('beforeend',`<div class="empty-st">${kind==='img'?`<img src="img/${v}.png" alt="">`:`<span class="prop-big">${I(v)}</span>`}<span class="mini" style="color:var(--ink)">${txt}</span></div>`);b.hidden=true}
+  if(none&&!e){c.insertAdjacentHTML('beforeend',`<div class="empty-st">${kind==='host'?`<img data-host="${v}" alt="">`:`<span class="prop-big">${I(v)}</span>`}<span class="mini" style="color:var(--ink)">${txt}</span></div>`);b.hidden=true;const hi=c.querySelector('.empty-st img');if(hi)face(hi,true)}
   if(!none&&e){e.remove();b.hidden=false}})}
 Object.keys(EMPTY).forEach(k=>new MutationObserver(empties).observe($(k),{childList:true}));
 /* now and then, the page's own title character walks along above the tab bar (it leaves its spot, so still max 2) */
-const WALK={home:['gioia-09','#greeter'],money:['aurelia-11','#tMoney'],journal:['ledger','#tJournal']};
+const WALK={home:['gioia-09','#greeter'],money:['aurelia-11','#tMoney'],journal:['chika-10','#tJournal']};
 function walk(){if($('.walker')||reduce||document.hidden||!WALK[S.tab]||ph.classList.contains('open-sheet'))return;const[c,spot]=WALK[S.tab],home=$(spot),rtl=Math.random()<.5,w=document.createElement('img');
   w.className='walker';w.alt='';w.src=c==='ledger'?`img/ledger-walk-${rtl?'left':'right'}.png`:`img/${c}.png`;ph.appendChild(w);if(home)home.style.opacity=0;
   const W=ph.clientWidth;w.animate([{transform:`translateX(${rtl?W:-60}px)`},{transform:`translateX(${rtl?-60:W}px)`}],{duration:9000,easing:'linear'}).onfinish=w._done=()=>{w.remove();if(home)home.style.opacity=''}}
@@ -542,7 +543,7 @@ function renderInbox(){$('#inbox').innerHTML='';S.inbox.forEach(t=>{const g=gues
   const out=(msg,img)=>{const before=snap();el.classList.add('gone');S.inbox.splice(S.inbox.indexOf(t),1);const m=msg();autosave();inCount();
     toast(m,img,()=>{Object.assign(S,JSON.parse(before));autosave();renderInbox();renderIdeas();renderNext();renderWatch();renderLeft();renderCats();renderItems()});
     setTimeout(()=>{if(!S.inbox.includes(t))el.remove()},400);
-    if(!S.inbox.length){const r=$('#inbox').getBoundingClientRect(),p=ph.getBoundingClientRect();confetti(r.left-p.left+r.width/2,r.top-p.top);cheer($('#greeter'));S.bond=Math.min(100,S.bond+6);$('#bond').style.width=S.bond+'%';setTimeout(()=>toast('Inbox zero! Chika is proud of you','img/chika-12.png'),600)}};
+    if(!S.inbox.length){const r=$('#inbox').getBoundingClientRect(),p=ph.getBoundingClientRect();confetti(r.left-p.left+r.width/2,r.top-p.top);cheer($('#greeter'));S.bond=Math.min(100,S.bond+6);$('#bond').style.width=S.bond+'%';setTimeout(()=>toast('Inbox zero! Gioia is proud of you','img/gioia-09.png'),600)}};
   el.querySelectorAll('.sorts button').forEach(b=>b.onclick=()=>out(()=>route(t,b.dataset.to),b.dataset.to==='money'||b.dataset.to==='stock'?'img/aurelia-01.png':'img/chika-08.png'));
   el.querySelector('.x').onclick=()=>out(()=>'Deleted',null);
   $('#inbox').appendChild(el)});inCount()}
@@ -572,7 +573,7 @@ const habTile=()=>$('#habTile').textContent=S.habits.filter(Boolean).length+'/3'
 $$('#habits input').forEach((c,i)=>c.onchange=()=>{S.habits[i]=c.checked?1:0;c.nextElementSibling.classList.toggle('done-txt',c.checked);habTile();
   if(c.checked){cheer($('#greeter'));S.bond=Math.min(100,S.bond+6);$('#bond').style.width=S.bond+'%';if(S.habits.every(Boolean)){const r=c.getBoundingClientRect(),p=ph.getBoundingClientRect();confetti(r.left-p.left,r.top-p.top);toast('All habits done today! Bond +1','img/gioia-09.png');$('#lv').textContent=5}}autosave()});
 const left=$('#left');left.dataset.v=S.left;left.textContent=money(S.left);$('#bond').style.width=S.bond+'%';
-function tMoneyFace(){const t=$('#tMoney');if(t)t.src=S.mview==='stocks'?'img/aurelia-10.png':S.left<20?'img/aurelia-08.png':'img/aurelia-03.png'}
+function tMoneyFace(){const t=$('#tMoney');if(t)face(t)}
 function renderLeft(){left.dataset.hero=S.left;tMoneyFace();count(left,S.left);$('#leftBar').style.transform=`scaleX(${Math.min(1,S.left/80)})`}
 $$('#s-home .chips .chunk').forEach(b=>b.onclick=()=>{const old=S.left,k=b.dataset.k,v=+b.dataset.s;S.left=Math.max(0,S.left-v);S.spends[k]+=v;S.items.unshift({cat:k,note:k,amt:v,at:Date.now()});renderItems();renderLeft();renderCats();logIt('money',`${k} $${v}`);autosave();
   toast(`Logged ${k.toLowerCase()} $${v}`+(S.left<20?' · getting low':''),S.left<20?'img/aurelia-08.png':'img/aurelia-01.png',()=>{S.left=old;S.spends[k]-=v;S.items.shift();renderItems();renderLeft();renderCats();autosave()})});
@@ -715,28 +716,48 @@ function renderShelves(){const box=$('#shelves');box.innerHTML='';COACH.forEach(
       toast(!d?`${title} done · also ticked in the town`:`Marked not done`,img||null)};c.querySelector('.shelf').appendChild(b)});box.appendChild(c)})}
 
 /* ---- start: restore place ---- */
-{const h=new Date().getHours();if(h>=23||h<6)$('#greeter').src='img/gioia-02.png'}renderInbox();renderNext();tRender();setTimeout(empties);habTile();renderLeft();renderCats();renderItems();renderDraft();renderBoards();renderHold();renderWatch();renderTimeline();renderShelves();mview(S.mview||'spend');go(S.tab||'home',false);resume();
+renderInbox();renderNext();tRender();setTimeout(empties);habTile();renderLeft();renderCats();renderItems();renderDraft();renderBoards();renderHold();renderWatch();renderTimeline();renderShelves();mview(S.mview||'spend');go(S.tab||'home',false);resume();
 addEventListener('resize',()=>movePill($('.tab[aria-current]'),false));
+
+/* ===== ONE HOST PER TAB (Tom, 16 Dec): every chibi on a tab is that tab's character, in different expressions, reshuffled on each visit.
+   Pools fit the moment; the two on screen always differ; a spot never repeats its last pose. Lessons shelves keep their own coaches. ===== */
+var TAB_HOST={home:'gioia',money:'aurelia',journal:'chika',lessons:'chika'};
+var POOL={gioia:{day:['01','03','05','06','09','10','11'],night:['02','10','03'],busy:['07','12','08'],done:['09','01','05']},
+  aurelia:{ok:['01','02','03','04','05','06','09','11'],night:['07','02','03','04'],low:['08','12','10'],stocks:['10','03','06','04','01'],done:['01','05','02']},
+  chika:{day:['02','03','06','08','09','11','12','04'],night:['05','11','06'],done:['12','08','09']}};
+function hostNight(){const h=new Date().getHours();return h>=23||h<6}
+function moodOf(el){const c=el.dataset.host;if(el.closest('.empty-st'))return'done';
+  if(c==='aurelia')return S.mview==='stocks'?'stocks':S.left<20?'low':hostNight()?'night':'ok';
+  if(c==='gioia'&&el.closest('.peek')&&S.inbox.length>=5)return'busy';return hostNight()?'night':'day'}
+function face(el,force){if(!el||!el.dataset.host||!POOL)return;const c=el.dataset.host,m=moodOf(el);
+  if(force||m!==el.dataset.mood||!el.dataset.pose){const scr=el.closest('.screen'),taken=scr?[...scr.querySelectorAll('img[data-host]')].filter(x=>x!==el).map(x=>x.dataset.pose):[];
+    let opts=POOL[c][m].filter(p=>p!==el.dataset.pose&&!taken.includes(p));if(!opts.length)opts=POOL[c][m].filter(p=>p!==el.dataset.pose);
+    el.dataset.pose=opts[Math.floor(Math.random()*opts.length)]}
+  el.dataset.mood=m;el.src=`img/${c}-${el.dataset.pose}.png`}
+function shuffleTab(t){$$(`#s-${t} img[data-host]`).forEach(x=>face(x,true))}
+Object.keys(TAB_HOST).forEach(shuffleTab);
+{const _go=go;go=function(tab,anim){const from=S.tab;_go(tab,anim);if(tab!==from)shuffleTab(tab)}}
+{const _sh=sheet;sheet=function(open,kind){_sh(open,kind);if(open){const h=TAB_HOST[S.tab]||'chika',e=$('#capHost');e.dataset.host=h;face(e,true)}}}
 /* ===== LIFE (Tom, 16 Dec): chibis react and breathe, sky has life, touch feedback, swipe rows, pull to refresh, milestone bursts. No chibi talking. ===== */
 (function(){
 const hop=el=>{if(!el||reduce)return;el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');setTimeout(()=>el.classList.remove('hop'),600)};
 const at=el=>{const r=el.getBoundingClientRect(),p=ph.getBoundingClientRect();return[r.left-p.left+r.width/2,r.top-p.top+r.height/2]};
 const night=()=>{const h=new Date().getHours();return h>=23||h<6};
-const gBase=()=>night()?'img/gioia-02.png':'img/gioia-11.png';
-function pose(el,src,back,ms=1800){if(!el)return;el.src=src;hop(el);clearTimeout(el._pt);el._pt=setTimeout(back,ms)}
+const gBase=()=>{face($('#greeter'));return $('#greeter').src};
+function pose(el,src,back,ms=1800){if(!el)return;el.src=src;hop(el.closest('.peek')||el);clearTimeout(el._pt);el._pt=setTimeout(back,ms)}
 /* tap a chibi: she hops and switches to a fun pose for a moment */
 const TAP={gioia:['gioia-01','gioia-05','gioia-09','gioia-03','gioia-06'],aurelia:['aurelia-02','aurelia-09','aurelia-01','aurelia-11'],chika:['chika-08','chika-12','chika-10','chika-09']};
-ph.addEventListener('click',e=>{const el=e.target.closest('#greeter,.tchibi,.peek,.coach>img,.host,.empty-st img');if(!el)return;
+ph.addEventListener('click',e=>{let el=e.target.closest('#greeter,.tchibi,.peek,.coach>img,.host,.empty-st img');if(!el)return;if(el.classList.contains('peek'))el=el.querySelector('img');
   const who=(el.getAttribute('src').match(/img\/(gioia|aurelia|chika)-/)||[])[1];if(!who){hop(el);return}
   const list=TAP[who],base=el.dataset.base||el.getAttribute('src');el.dataset.base=base;el._i=((el._i||0)+1)%list.length;
-  pose(el,`img/${list[el._i]}.png`,()=>{if(el.id==='tMoney')tMoneyFace();else if(el.id==='greeter')el.src=gBase();else el.src=el.dataset.base;delete el.dataset.base})});
+  pose(el,`img/${list[el._i]}.png`,()=>{if(el.dataset.host)face(el);else el.src=el.dataset.base;el.removeAttribute('data-base')})});
 /* idle breathing on every chibi + a spontaneous hop now and then */
 const CH='#greeter,.tchibi,.peek,.coach>img,.host,.empty-st img';
 const breathe=()=>$$(CH).forEach(i=>i.classList.add('breathe'));breathe();new MutationObserver(breathe).observe(ph,{childList:true,subtree:true});
 setInterval(()=>{if(reduce||document.hidden)return;const vis=$$(CH).filter(i=>i.closest('#s-'+S.tab)&&i.offsetParent);if(vis.length&&Math.random()<.5)hop(vis[Math.floor(Math.random()*vis.length)])},7000);
 /* reactions to what you do */
 let lastLeft=S.left;const _rl=renderLeft;renderLeft=function(){_rl();const t=$('#tMoney');if(t&&S.left<lastLeft&&S.left>=20&&S.mview!=='stocks')pose(t,'img/aurelia-01.png',tMoneyFace);else if(t&&S.left<20&&lastLeft>=20)hop(t);lastLeft=S.left};
-const _ri=renderInbox;renderInbox=function(){_ri();const pk=$('#inbox').closest('.card').querySelector('.peek');if(pk){const s=S.inbox.length>=5?'img/chika-07.png':'img/chika-02.png';if(!pk.getAttribute('src').endsWith(s)){pk.src=s;hop(pk)}}};
+const _ri=renderInbox;renderInbox=function(){_ri();const pk=$('#inbox').closest('.card').querySelector('.peek img');if(pk){const m=pk.dataset.mood;face(pk);if(m&&m!==pk.dataset.mood)hop(pk.parentNode)}};
 let idle;const wake=()=>{const g=$('#greeter');if(g.dataset.sleep){delete g.dataset.sleep;pose(g,'img/gioia-12.png',()=>g.src=gBase(),1100)}clearTimeout(idle);idle=setTimeout(()=>{if(S.tab==='home'&&!night()){g.src='img/gioia-02.png';g.dataset.sleep=1}},45000)};
 ['pointerdown','keydown','scroll'].forEach(ev=>ph.addEventListener(ev,wake,{passive:true,capture:true}));wake();
 /* ambient sky: twinkling stars, a shooting star, drifting clouds, a few birds */
