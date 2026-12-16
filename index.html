@@ -189,6 +189,10 @@ input[type=checkbox]:checked::after{scale:1}
 .open .acts{pointer-events:auto}.open .act{opacity:1}
 .open .blob{opacity:1}
 .open .blob,.open .act{transform:translate(var(--x),var(--y))}
+.melting .blob,.melting .act{transition-delay:calc((4 - var(--i))*30ms);transition-duration:.34s}.melting .act{opacity:0;transition:transform .3s cubic-bezier(.5,0,.75,0),opacity .12s}
+.melting .blob{opacity:1;transform:scale(.6)}
+.sheet.melt{visibility:visible;transform-origin:50% calc(100% + 60px);transform:translateY(24px) scale(.12,.04);opacity:0;border-radius:999px;transition:transform .34s cubic-bezier(.5,0,.75,0),opacity .3s .06s,border-radius .2s,visibility 0s .36s}
+.sheet.drag{transition:none}
 .scrim{position:absolute;inset:0;background:rgba(5,8,20,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}
 .open .scrim,.open-sheet .scrim{opacity:1;pointer-events:auto}
 
@@ -803,6 +807,20 @@ function sbars(){$$('.map,#tlf,.shelf,.cats').forEach(sbarFor)}
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;sbars()})}).observe(ph,{childList:true,subtree:true});addEventListener('resize',sbars);sbars()}
 /* map glides to the next bite on each Lessons visit */
 {const _g=go;go=function(tab,anim){_g(tab,anim);if(tab==='lessons')setTimeout(()=>$$('#shelves .coach').forEach(c=>{const m=c.querySelector('.map'),st=c.querySelector('.stone.sel')||c.querySelector('.stone.next');if(m&&st)m.scrollTo({left:st.offsetLeft-m.clientWidth/2,behavior:reduce?'auto':'smooth'})}),HOLD_MS)}}
+
+/* + menu closes itself (Tom, 16 Dec): switching tabs, tapping outside, swiping the sheet down, scrolling or the × all close it;
+   the bubbles and sheet melt back into the +. The draft is always kept (S.cap autosaves). */
+function melt(){const m=ph.classList.contains('open'),sh=$('#sheet').classList.contains('show');if(!m&&!sh)return false;
+  if(reduce){menu(false);sheet(false);$('#plus').setAttribute('aria-expanded',false);return true}
+  ph.classList.add('melting');if(sh){const e=$('#sheet');e.classList.add('melt');sheet(false);setTimeout(()=>e.classList.remove('melt'),380)}
+  if(m)menu(false);$('#plus').setAttribute('aria-expanded',false);setTimeout(()=>ph.classList.remove('melting'),420);return true}
+{const _g=go;go=function(tab,anim){if(tab!==S.tab&&melt()){setTimeout(()=>_g(tab,anim),reduce?0:180);return}_g(tab,anim)}}
+$('#scrim').onclick=melt;
+$('#plus').onclick=()=>{if(ph.classList.contains('open')||$('#sheet').classList.contains('show')){melt();return}menu(true)};
+['wheel','touchmove'].forEach(ev=>$('#scrim').addEventListener(ev,e=>{e.preventDefault();melt()},{passive:false}));
+{const sh=$('#sheet');let y0=null,dy=0;sh.addEventListener('pointerdown',e=>{if(e.target.closest('textarea,button,input'))return;y0=e.clientY;dy=0;sh.classList.add('drag');try{sh.setPointerCapture(e.pointerId)}catch(_){}});
+  sh.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform=`translateY(${dy}px)`});
+  const end=()=>{if(y0==null)return;y0=null;sh.classList.remove('drag');sh.style.transform='';if(dy>80)melt()};sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end)}
 /* ===== LIFE (Tom, 16 Dec): chibis react and breathe, sky has life, touch feedback, swipe rows, pull to refresh, milestone bursts. No chibi talking. ===== */
 (function(){
 const hop=el=>{if(!el||reduce)return;el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');setTimeout(()=>el.classList.remove('hop'),600)};
