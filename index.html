@@ -212,6 +212,24 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .coach>img,.coach>.ph{width:76px;align-self:end;margin-bottom:-12px}
 .coach>.ph{height:128px;border-radius:38px 38px 12px 12px;background:rgba(255,255,255,.07);display:grid;place-items:center;font:800 28px ui-rounded,system-ui;color:var(--ink-2)}
 .coach .shelf{padding-bottom:0}
+.draft{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s3);padding:var(--s3);border-radius:16px;background:#1f2a55;touch-action:none;cursor:grab;user-select:none;transition:opacity .2s,transform .3s var(--spring)}
+.draft.empty{opacity:.45;cursor:default}
+.draft.drag{cursor:grabbing;transition:none;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:20;position:relative}
+.draft .ic{background:rgba(79,214,196,.16);color:var(--acc)}
+.draft .amt{font:800 20px ui-rounded,system-ui}
+.grip{color:var(--ink-2);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cats{display:flex;gap:var(--s2);overflow-x:auto;margin-top:var(--s3);scrollbar-width:none;padding:2px}.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 var(--s3);border-radius:999px;font:700 13px ui-rounded,system-ui;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);transition:background .2s,color .2s,transform .25s var(--spring)}
+.cat .i{width:16px;height:16px}
+.cat[aria-pressed=true]{background:var(--acc);color:#06201c;box-shadow:none}
+.cat.over,.droplist.over{transform:scale(1.08);box-shadow:inset 0 0 0 2px var(--acc)}
+.droplist{transition:transform .25s var(--spring),box-shadow .2s;border-radius:var(--r-card)}
+.droplist.over{transform:scale(1.02)}
+.flyer{position:absolute;z-index:30;pointer-events:none;margin:0;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.srow{transition:max-height .35s var(--enter),padding .35s var(--enter),opacity .3s}
+.srow.in{max-height:0;padding:0;opacity:0}
+.srow.pop .ic{animation:pop .45s var(--spring)}
+@keyframes pop{40%{transform:scale(1.25)}}
 .note{max-width:390px;margin:var(--s4) auto 0;color:#8f98bd;font-size:12.5px;padding:0 var(--s4)}
 @media (max-width:500px){body{padding:0}.phone{width:100vw;height:100dvh;border:0;border-radius:0}.notch,.note{display:none}.screen{padding-top:calc(var(--s4) + env(safe-area-inset-top))}.net{top:calc(var(--s2) + env(safe-area-inset-top))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:120ms!important;animation:none!important}.press:active{transform:none}}
@@ -219,7 +237,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18M6 6l9-3 1 3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-tray" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l1.5-5M14 8l1.5-5"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M8 11l4-3 3 3 3 1M12 8l-1 7"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol><symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-f1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 16.5c2.5-2.5 5.5-2.5 8 0"/></symbol><symbol id="i-f2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 16c2-1.3 5-1.3 7 0"/></symbol><symbol id="i-f3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 15h7"/></symbol><symbol id="i-f4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 14.5c2 1.5 5 1.5 7 0"/></symbol><symbol id="i-f5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 14c2 3.2 6 3.2 8 0"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18M6 6l9-3 1 3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-tray" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l1.5-5M14 8l1.5-5"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M8 11l4-3 3 3 3 1M12 8l-1 7"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol><symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M8 20v-3M16 20v-3"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-f1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 16.5c2.5-2.5 5.5-2.5 8 0"/></symbol><symbol id="i-f2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 16c2-1.3 5-1.3 7 0"/></symbol><symbol id="i-f3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 15h7"/></symbol><symbol id="i-f4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 14.5c2 1.5 5 1.5 7 0"/></symbol><symbol id="i-f5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 14c2 3.2 6 3.2 8 0"/></symbol></svg>
 <div>
 <div class="phone" id="ph" data-tab="home">
   <div class="notch"></div>
@@ -236,8 +254,8 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
           <button class="chunk acc press wide" id="tGo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Start focus</span></button></div></div>
       <div class="then row"><button class="ghost press" id="taskDone" style="padding:0 var(--s3)"><svg class="i" aria-hidden="true"><use href="#i-task"/></svg> Done</button><div class="grow mini" id="thenTxt"></div></div></div>
     <div class="tiles">
-      <button class="tile press" data-go="spend"><div class="lbl">Left today</div><div class="v num">$<span id="left">62</span></div><div><div class="mini num">of $80</div><div class="bar1"><i id="leftBar"></i></div></div></button>
-      <button class="tile press" data-go="stocks"><div class="lbl">Portfolio</div><div class="v num" id="pfTile">$0</div><div class="mini num" id="pfTileDay"></div></button>
+      <button class="tile press" data-go="spend"><div class="lbl">Left today</div><div class="v num">$<span id="left" data-hero="62">62</span></div><div><div class="mini num">of $80</div><div class="bar1"><i id="leftBar"></i></div></div></button>
+      <button class="tile press" data-go="stocks"><div class="lbl">Portfolio</div><div class="v num" id="pfTile" data-hero="0" data-pre="$">$0</div><div class="mini num" id="pfTileDay"></div></button>
       <button class="tile press" data-go="lessons"><div class="lbl">Next lesson</div><div style="font:800 15px/1.2 ui-rounded,system-ui">Time blindness</div><div class="mini">Chika · 5 min</div></button>
       <button class="tile press" data-go="habits"><div class="lbl">Habits</div><div class="v num" id="habTile">0/3</div><div class="mini">4-day streak</div></button>
     </div>
@@ -253,11 +271,15 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <div class="seg" role="group" aria-label="Money view"><button class="press" data-m="spend" aria-pressed="true">Spending</button><button class="press" data-m="stocks" aria-pressed="false">Stocks</button></div>
     <div id="m-spend">
     <div class="card"><div class="lbl"><span>Net worth</span><span class="mini num" id="nwDelta">+$1,240 this month</span></div>
-      <div class="big r num" id="nw">$48,320</div>
+      <div class="big r num" id="nw" data-hero="48320" data-pre="$">$48,320</div>
       <svg viewBox="0 0 300 60" width="100%" height="60" aria-hidden="true"><path d="M0 48 L40 44 L80 46 L120 36 L160 38 L200 28 L240 24 L300 14" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg></div>
-    <div class="card"><div class="lbl">Log a spend</div>
-      <form id="spendForm" class="field" novalidate><input id="amt" inputmode="decimal" placeholder="Amount, e.g. 12.50" aria-describedby="amtHint" autocomplete="off"><button class="chunk acc press" id="saveSpend"><span class="swap"><span>Save</span><span class="dn">Saving…</span><span class="dn">Saved <svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></span></button></form>
-      <div class="hint" id="amtHint" aria-live="polite"></div></div>
+    <div class="card"><div class="lbl"><span>Log a spend</span><span style="color:var(--money)">Aurelia</span></div>
+      <form id="spendForm" class="field" novalidate style="margin-top:0"><input id="amt" placeholder="coffee 6.50  or  12 lunch with Ana" aria-describedby="amtHint" autocomplete="off" enterkeyhint="done">
+        <button class="chunk acc press" id="saveSpend"><span class="swap"><span>Add</span><span class="dn">Adding…</span><span class="dn">Added <svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></span></button></form>
+      <div class="hint" id="amtHint" aria-live="polite"></div>
+      <div class="draft empty" id="draft" aria-label="Spend preview. Drag onto a category or the list, or press Add."><div class="ic" id="dIc"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></div><div class="grow"><b id="dNote">What did you buy?</b><div class="mini" id="dCat">Type above · drag me</div></div><div class="amt num" id="dAmt">$0</div><div class="grip" aria-hidden="true">⋮⋮</div></div>
+      <div class="cats" id="cats2" role="group" aria-label="Category (tap or drop the card here)"></div></div>
+    <div class="card droplist" id="spendList"><div class="lbl"><span>Today</span><span class="mini num" id="todayTotal"></span></div><div id="items"></div></div>
     <div class="card"><div class="lbl">This week by category</div><div id="cats"></div></div>
     <div class="card"><div class="lbl">Savings goals</div>
       <div class="row" style="margin-bottom:var(--s3)"><div class="ring" style="--p:.68" data-t="68%"></div><div class="grow"><b>Macau trip</b><div class="mini num">$1,360 of $2,000</div></div></div>
@@ -268,7 +290,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     </div>
     <div id="m-stocks" hidden>
       <div class="card"><div class="lbl"><span>My portfolio · ASX</span><span style="color:var(--money)">Aurelia</span></div>
-        <div class="big r num" id="pfTotal">$0</div><div class="mini num" id="pfDay"></div>
+        <div class="big r num" id="pfTotal" data-hero="0" data-pre="$">$0</div><div class="mini num" id="pfDay"></div>
         <div id="holdings" style="margin-top:var(--s2)"></div></div>
       <div class="card" id="detail"><div class="lbl"><span id="dTitle">VAS</span><span class="mini num" id="dPrice"></span></div>
         <div class="per" role="group" aria-label="Period"><button class="press" data-p="7" aria-pressed="false">1W</button><button class="press" data-p="30" aria-pressed="true">1M</button><button class="press" data-p="250" aria-pressed="false">1Y</button></div>
@@ -353,11 +375,11 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-mock-v3';
+const KEY='pt-mock-v4';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:62,inbox:['Sell old keyboard $40','Call dentist about the cleaning','Bond meter on the Lessons tab','$WES looks cheap after results'],tasks:['Reply to landlord about the lease','Book Macau airport transfer','Sort December receipts'],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:62,
-  ideas:['Pocket Tomsville widgets','Aurelia money lessons','Gioia guitar scene'],watch:[{t:'BHP',at:42,note:'Waiting for a dip',from:0,bell:1},{t:'CSL',at:240,note:'Healthcare, long term',from:0,bell:0}],held:'VAS',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:2,spends:{Coffee:18,Food:42,Shop:96},last:Date.now(),scroll:{}};
+  ideas:['Pocket Tomsville widgets','Aurelia money lessons','Gioia guitar scene'],watch:[{t:'BHP',at:42,note:'Waiting for a dip',from:0,bell:1},{t:'CSL',at:240,note:'Healthcare, long term',from:0,bell:0}],held:'VAS',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:2,spends:{Coffee:18,Food:42,Shop:96,Transport:22,Other:0},items:[{cat:'Food',note:'Ramen',amt:14,at:Date.now()-2*36e5},{cat:'Coffee',note:'Flat white',amt:5.5,at:Date.now()-5*36e5}],last:Date.now(),scroll:{}};
 let S=Object.assign({},DEF,store.get());
 let dirty=false;const save=()=>{S.last=Date.now();store.set(S);dirty=false};
 let t;const autosave=()=>{dirty=true;clearTimeout(t);t=setTimeout(save,300)};
@@ -377,8 +399,9 @@ function restack(){$$('#toasts .toast').forEach((e,i)=>{e.style.setProperty('--n
 
 /* ---- chibi cheer, E1 counter, A8 confetti ---- */
 function cheer(img){img.classList.remove('cheer');void img.offsetWidth;img.classList.add('cheer')}
-function count(el,to,fmt=money){const from=+el.dataset.v||0;el.dataset.v=to;if(reduce){el.textContent=fmt(to);return}
-  const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/500),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+let cid=0;function count(el,to,fmt=money){const from=+el.dataset.v||0,id=el._cid=++cid;el.dataset.v=to;if(reduce){el.textContent=fmt(to);return}
+  const t0=performance.now();(function f(t){if(el._cid!==id)return;const p=Math.min(1,(t-t0)/550),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0);
+  setTimeout(()=>{if(el._cid===id)el.textContent=fmt(to)},700)} // breaker: always land on the real number, even if frames are paused
 function confetti(x,y){if(reduce)return;const c=document.createElement('canvas');c.className='fx';ph.appendChild(c);const r=ph.getBoundingClientRect();c.width=r.width;c.height=r.height;const g=c.getContext('2d');
   const cols=['#4fd6c4','#ff8fb1','#e0b04a','#7fb2ff','#fff'];const P=[...Array(70)].map(()=>({x,y,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:4+Math.random()*4,c:cols[Math.random()*5|0],r:Math.random()*6}));
   const t0=performance.now();(function f(t){g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore()});
@@ -396,7 +419,9 @@ function go(tab,anim=true){const from=S.tab,sc=$('#s-'+from);if(sc)S.scroll[from
     else if(!s.hidden){if(anim){s.classList.add(dir>0?'out-l':'out-r');setTimeout(()=>{s.hidden=true;s.classList.remove('out-l','out-r')},260)}else s.hidden=true}});
   $$('.tab').forEach(b=>{if(b.dataset.t===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   ph.dataset.tab=tab;movePill($(`.tab[data-t=${tab}]`),anim);S.tab=tab;autosave();
-  if(anim&&from!==tab&&!skelDone[tab])skeleton(tab)}
+  if(anim&&from!==tab&&!skelDone[tab])skeleton(tab);if(from!==tab||!anim)setTimeout(()=>heroes($('#s-'+tab)),anim?120:0)}
+/* hero numbers count up from 0 on every tab open */
+function heroes(root){root.querySelectorAll('[data-hero]').forEach(el=>{if(el.closest('[hidden]'))return;const to=+el.dataset.hero,pre=el.dataset.pre||'';el.dataset.v=0;count(el,to,n=>pre+money(to%1&&n>=to?to:Math.round(n)))})}
 const skelDone={home:true};function skeleton(tab){skelDone[tab]=true;const s=$('#s-'+tab);s.classList.add('skel');setTimeout(()=>s.classList.remove('skel'),450)}
 $$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t));
 
@@ -420,20 +445,20 @@ let capBusy=false;$('#capGo').onclick=()=>{if(capBusy)return;capBusy=true;const 
 const DEST={idea:['bulb','Idea'],task:['task','Task'],money:['coin','Money'],stock:['stock','Stock']};
 function guess(t){if(/^\$[A-Za-z]{2,5}\b/.test(t))return'stock';if(/\$\s?\d|\b\d+\s?(dollars|aud)\b|\b(sell|sold|paid|spent|refund)\b/i.test(t))return'money';
   if(/^(call|email|book|reply|fix|buy|send|pay|clean|sort|text|ring|cancel|renew|ask)\b/i.test(t))return'task';return'idea'}
-function snap(){return JSON.stringify({inbox:S.inbox,ideas:S.ideas,tasks:S.tasks,left:S.left,spends:S.spends,watch:S.watch})}
+function snap(){return JSON.stringify({inbox:S.inbox,ideas:S.ideas,tasks:S.tasks,left:S.left,spends:S.spends,watch:S.watch,items:S.items})}
 function route(t,to){const n=(t.match(/\$\s?(\d+(\.\d+)?)/)||[])[1];
   if(to==='idea'){S.ideas.unshift(t);renderIdeas();logIt('idea',t);return'Saved to Ideas'}
   if(to==='task'){S.tasks.push(t);renderNext();logIt('idea','Task: '+t);return'Added to your tasks'}
   if(to==='stock'){const tk=(t.match(/[A-Za-z]{2,5}/)||['?'])[0].toUpperCase();if(!S.watch.some(w=>w.t===tk))S.watch.push({t:tk,at:null,note:t.replace(/^\$\S+\s*/,''),from:1,bell:0});renderWatch();logIt('money','Watching '+tk);return tk+' on your watchlist'}
   if(n&&/\b(sell|sold|refund)\b/i.test(t)){logIt('money',t);return`Logged +$${n} income`}
-  if(n){S.left=Math.max(0,S.left-+n);S.spends.Shop+=+n;renderLeft();renderCats();logIt('money',t);return`Logged $${n} spend`}
+  if(n){const c=catOf(t);S.left=Math.max(0,S.left-+n);S.spends[c]+=+n;S.items.unshift({cat:c,note:t.replace(/\$\s?\d+(\.\d+)?/,'').trim()||c,amt:+n,at:Date.now()});renderItems();renderLeft();renderCats();logIt('money',t);return`Logged $${n} spend`}
   logIt('money',t);return'Sent to Money'}
 function renderInbox(){$('#inbox').innerHTML='';S.inbox.forEach(t=>{const g=guess(t),el=document.createElement('div');el.className='item inb';
   el.innerHTML=`<div class="top"><div class="ic">${I(DEST[g][0])}</div><span class="grow"></span><button class="x press" aria-label="Delete">×</button></div>
     <div class="sorts" role="group" aria-label="Sort to">${Object.entries(DEST).map(([k,[ic,l]])=>`<button class="press${k===g?' guess':''}" data-to="${k}">${I(ic)}${l}</button>`).join('')}</div>`;
   el.querySelector('.grow').textContent=t;
   const out=(msg,img)=>{const before=snap();el.classList.add('gone');S.inbox.splice(S.inbox.indexOf(t),1);const m=msg();autosave();inCount();
-    toast(m,img,()=>{Object.assign(S,JSON.parse(before));autosave();renderInbox();renderIdeas();renderNext();renderWatch();renderLeft();renderCats()});
+    toast(m,img,()=>{Object.assign(S,JSON.parse(before));autosave();renderInbox();renderIdeas();renderNext();renderWatch();renderLeft();renderCats();renderItems()});
     setTimeout(()=>{if(!S.inbox.includes(t))el.remove()},400);
     if(!S.inbox.length){const r=$('#inbox').getBoundingClientRect(),p=ph.getBoundingClientRect();confetti(r.left-p.left+r.width/2,r.top-p.top);cheer($('#greeter'));S.bond=Math.min(100,S.bond+6);$('#bond').style.width=S.bond+'%';setTimeout(()=>toast('Inbox zero! Chika is proud of you','img/ada-laughing.png'),600)}};
   el.querySelectorAll('.sorts button').forEach(b=>b.onclick=()=>out(()=>route(t,b.dataset.to),b.dataset.to==='money'||b.dataset.to==='stock'?'img/penny-pleased.png':'img/ada-pleased.png'));
@@ -465,24 +490,61 @@ const habTile=()=>$('#habTile').textContent=S.habits.filter(Boolean).length+'/3'
 $$('#habits input').forEach((c,i)=>c.onchange=()=>{S.habits[i]=c.checked?1:0;c.nextElementSibling.classList.toggle('done-txt',c.checked);habTile();
   if(c.checked){cheer($('#greeter'));S.bond=Math.min(100,S.bond+6);$('#bond').style.width=S.bond+'%';if(S.habits.every(Boolean)){const r=c.getBoundingClientRect(),p=ph.getBoundingClientRect();confetti(r.left-p.left,r.top-p.top);toast('All habits done today! Bond +1','img/echo-laughing.png');$('#lv').textContent=5}}autosave()});
 const left=$('#left');left.dataset.v=S.left;left.textContent=money(S.left);$('#bond').style.width=S.bond+'%';
-function renderLeft(){count(left,S.left);$('#leftBar').style.transform=`scaleX(${Math.min(1,S.left/80)})`}
-$$('#s-home .chips .chunk').forEach(b=>b.onclick=()=>{const old=S.left,k=b.dataset.k,v=+b.dataset.s;S.left=Math.max(0,S.left-v);S.spends[k]+=v;renderLeft();renderCats();logIt('money',`${k} $${v}`);autosave();
-  toast(`Logged ${k.toLowerCase()} $${v}`+(S.left<20?' · getting low':''),S.left<20?'img/penny-concerned.png':'img/penny-pleased.png',()=>{S.left=old;S.spends[k]-=v;renderLeft();renderCats();autosave()})});
+function renderLeft(){left.dataset.hero=S.left;count(left,S.left);$('#leftBar').style.transform=`scaleX(${Math.min(1,S.left/80)})`}
+$$('#s-home .chips .chunk').forEach(b=>b.onclick=()=>{const old=S.left,k=b.dataset.k,v=+b.dataset.s;S.left=Math.max(0,S.left-v);S.spends[k]+=v;S.items.unshift({cat:k,note:k,amt:v,at:Date.now()});renderItems();renderLeft();renderCats();logIt('money',`${k} $${v}`);autosave();
+  toast(`Logged ${k.toLowerCase()} $${v}`+(S.left<20?' · getting low':''),S.left<20?'img/penny-concerned.png':'img/penny-pleased.png',()=>{S.left=old;S.spends[k]-=v;S.items.shift();renderItems();renderLeft();renderCats();autosave()})});
 $$('.tile').forEach(t=>t.onclick=()=>{const g=t.dataset.go;if(g==='habits'){$('#habCard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
   if(g==='lessons')return go('lessons');go('money');mview(g)});
 
-/* ---- MONEY: D5 inline validation (Postel), E2 text swap, A4 success check ---- */
-const amt=$('#amt'),hint=$('#amtHint');let touched=false;
+/* ---- MONEY: one-line spend → draft card → flies (or is dragged) into the list ---- */
 function parseAmt(v){v=v.replace(/[\s$,]/g,'').replace(/k$/i,'e3');const n=Number(v);return v&&isFinite(n)&&n>0?Math.round(n*100)/100:null}
-function check(){const n=parseAmt(amt.value);if(!touched&&!amt.value)return n;const bad=amt.value&&n===null;amt.setAttribute('aria-invalid',!!bad);
-  hint.className='hint'+(n?' ok':'');hint.textContent=bad?'Numbers only, like 12.50 or 1.2k':n?`✓ $${money(n)}`:'';return n}
-amt.oninput=()=>{if(touched)check()};amt.onblur=()=>{touched=true;check()};
-let busy=false;$('#spendForm').onsubmit=e=>{e.preventDefault();if(busy)return;touched=true;const n=check();
-  if(!n){amt.classList.add('shake');setTimeout(()=>amt.classList.remove('shake'),400);return}
-  busy=true;const sp=$$('#saveSpend .swap>span');sp[0].className='up';sp[1].className='';
-  setTimeout(()=>{sp[1].className='up';sp[2].className='';$('#saveSpend').classList.add('ok');S.left=Math.max(0,S.left-n);count(left,S.left);S.spends.Shop+=n;renderCats();autosave();
-    setTimeout(()=>{sp.forEach((s,i)=>s.className=i?'dn':'');$('#saveSpend').classList.remove('ok');amt.value='';hint.textContent='';busy=false},1400)},500)};
-function renderCats(){const max=Math.max(...Object.values(S.spends));$('#cats').innerHTML=Object.entries(S.spends).map(([k,v])=>`<div class="bar-row"><span class="ic" style="width:26px;height:26px">${I({Coffee:'coffee',Food:'bowl',Shop:'cart'}[k])}</span><div class="track"><i style="transform:scaleX(${v/max})"></i></div><span class="num" style="text-align:right">$${money(v)}</span></div>`).join('')}
+const CATS={Coffee:'coffee',Food:'bowl',Shop:'cart',Transport:'bus',Other:'tag'};
+function catOf(t){t=t.toLowerCase();if(/coffee|latte|cafe|flat white|tea|bubble/.test(t))return'Coffee';if(/lunch|dinner|breakfast|food|ramen|sushi|meal|bread|snack|pizza|groceries|grocer/.test(t))return'Food';
+  if(/uber|train|bus|taxi|fuel|petrol|opal|parking|ferry|flight/.test(t))return'Transport';if(/shop|buy|bought|clothes|amazon|kmart|book|gift/.test(t))return'Shop';return'Other'}
+const amt=$('#amt'),hint=$('#amtHint');let touched=false,D={amt:null,note:'',cat:'Other',picked:false};
+function parseLine(v){const m=v.match(/\$?\s?(\d+(?:[.,]\d{1,2})?)\s?(k)?/i);const n=m?parseAmt(m[1].replace(',','.')+(m[2]||'')):null;const note=v.replace(m?m[0]:'','').replace(/\s+/g,' ').trim();return{n,note}}
+function renderDraft(){const has=D.amt!==null;$('#draft').classList.toggle('empty',!has&&!D.note);$('#dIc').innerHTML=I(CATS[D.cat]);$('#dNote').textContent=D.note||(has?D.cat:'What did you buy?');
+  $('#dCat').textContent=has||D.note?(D.cat+(D.picked?'':' · Aurelia’s guess')+' · drag me'):'Type above · drag me';$('#dAmt').textContent='$'+money(D.amt||0);
+  $$('#cats2 .cat').forEach(c=>c.setAttribute('aria-pressed',c.dataset.cat===D.cat))}
+$('#cats2').innerHTML=Object.entries(CATS).map(([k,ic])=>`<button type="button" class="cat press" data-cat="${k}" aria-pressed="false">${I(ic)}${k}</button>`).join('');
+$$('#cats2 .cat').forEach(c=>c.onclick=()=>{D.cat=c.dataset.cat;D.picked=true;renderDraft()});
+function check(){const v=amt.value.trim(),{n,note}=parseLine(v);D.amt=n;D.note=note;if(!D.picked)D.cat=catOf(note);renderDraft();
+  if(!touched&&!v)return n;const bad=v&&n===null;amt.setAttribute('aria-invalid',!!bad);hint.className='hint'+(n?' ok':'');hint.textContent=bad?'Add an amount, like “coffee 6.50”':'';return n}
+amt.oninput=()=>{check();if(!amt.value){D.picked=false;renderDraft()}};amt.onblur=()=>{touched=true;check()};
+function renderItems(){const box=$('#items');box.innerHTML='';S.items.slice(0,8).forEach(it=>box.appendChild(itemRow(it)));const tot=S.items.filter(i=>Date.now()-i.at<864e5).reduce((a,i)=>a+i.amt,0);$('#todayTotal').textContent='$'+money(tot)+' today'}
+function itemRow(it){const el=document.createElement('div');el.className='item srow';const tm=new Date(it.at).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
+  el.innerHTML=`<div class="ic">${I(CATS[it.cat])}</div><div class="grow"><span></span><div class="mini">${it.cat} · ${tm}</div></div><div class="num">−$${money(it.amt)}</div>`;el.querySelector('span').textContent=it.note;return el}
+let busy=false;
+function commit(fromRect){if(busy)return;touched=true;const n=check();if(!n){amt.classList.add('shake');setTimeout(()=>amt.classList.remove('shake'),400);return}
+  busy=true;const it={cat:D.cat,note:D.note||D.cat,amt:n,at:Date.now()},old=S.left,card=$('#draft');
+  const sp=$$('#saveSpend .swap>span');sp[0].className='up';sp[1].className='';
+  // make room in the list, then fly a copy of the card into the new row (FLIP)
+  const row=itemRow(it);row.classList.add('in');$('#items').prepend(row);
+  const pr=ph.getBoundingClientRect(),a=fromRect||card.getBoundingClientRect();
+  const fly=card.cloneNode(true);fly.removeAttribute('id');fly.classList.remove('drag');fly.classList.add('flyer');fly.style.cssText=`left:${a.left-pr.left}px;top:${a.top-pr.top}px;width:${a.width}px;height:${a.height}px`;ph.appendChild(fly);
+  card.style.opacity=0;
+  setTimeout(()=>{row.classList.remove('in');setTimeout(()=>{const b=row.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top,sx=b.width/a.width,sy=Math.max(.5,b.height/a.height);
+    let fin=false;const done=()=>{if(fin)return;fin=true;fly.remove();row.classList.add('pop');card.style.opacity='';
+      S.items.unshift(it);S.left=Math.max(0,S.left-n);S.spends[it.cat]+=n;logIt('money',`${it.note} $${money(n)}`);autosave();renderLeft();renderCats();
+      const tt=S.items.filter(i=>Date.now()-i.at<864e5).reduce((x,i)=>x+i.amt,0);$('#todayTotal').textContent='$'+money(tt)+' today';
+      sp[1].className='up';sp[2].className='';$('#saveSpend').classList.add('ok');amt.value='';D={amt:null,note:'',cat:'Other',picked:false};renderDraft();hint.textContent='';
+      toast(`${it.note} $${money(n)} logged`,S.left<20?'img/penny-concerned.png':'img/penny-pleased.png',()=>{S.items.splice(S.items.indexOf(it),1);S.left=old;S.spends[it.cat]-=n;autosave();renderItems();renderLeft();renderCats()});
+      busy=false;clearTimeout(commit.t);commit.t=setTimeout(()=>{sp.forEach((s,i)=>s.className=i?'dn':'');$('#saveSpend').classList.remove('ok')},1100)};
+    if(reduce||!fly.animate){done();return}
+    fly.animate([{transform:'translate(0,0) scale(1)',borderRadius:'16px'},{transform:`translate(${dx*.5}px,${dy*.5-40}px) scale(1.04)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,borderRadius:'8px',opacity:.6}],
+      {duration:560,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).onfinish=done;setTimeout(done,700)},180)},20)}
+$('#spendForm').onsubmit=e=>{e.preventDefault();commit()};
+
+/* drag the card onto a category chip (sets it) or onto the list (saves) */
+(function(){const card=$('#draft');let sx,sy,on=false,over=null;
+  const target=(x,y)=>{card.style.visibility='hidden';const el=document.elementFromPoint(x,y);card.style.visibility='';return el&&(el.closest('.cat')||el.closest('#spendList'))};
+  card.addEventListener('pointerdown',e=>{if(D.amt===null)return;on=true;sx=e.clientX;sy=e.clientY;card.setPointerCapture(e.pointerId);card.classList.add('drag')});
+  card.addEventListener('pointermove',e=>{if(!on)return;card.style.transform=`translate(${e.clientX-sx}px,${e.clientY-sy}px) rotate(${(e.clientX-sx)/40}deg) scale(1.03)`;
+    const t=target(e.clientX,e.clientY);if(t!==over){over&&over.classList.remove('over');over=t;over&&over.classList.add('over')}});
+  const end=e=>{if(!on)return;on=false;const r=card.getBoundingClientRect();card.classList.remove('drag');over&&over.classList.remove('over');
+    if(over){if(over.classList.contains('cat')){D.cat=over.dataset.cat;D.picked=true;renderDraft()}card.style.transform='';commit(r)}else card.style.transform='';over=null};
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end)})();
+function renderCats(){const max=Math.max(1,...Object.values(S.spends));$('#cats').innerHTML=Object.entries(S.spends).filter(([k,v])=>v>0).map(([k,v])=>`<div class="bar-row"><span class="ic" style="width:26px;height:26px">${I(CATS[k])}</span><div class="track"><i style="transform:scaleX(${v/max})"></i></div><span class="num" style="text-align:right">$${money(v)}</span></div>`).join('')}
 
 /* ---- JOURNAL ---- */
 const BOARDS=['App','Tomsville','Art','Business'];
@@ -504,7 +566,7 @@ if(S.lesson>2){const ring=$('#lessonRing');ring.style.setProperty('--p',S.lesson
 function logIt(type,text){S.log.unshift({type,text,at:Date.now()});S.log=S.log.slice(0,200);autosave();if(typeof renderTimeline==='function')renderTimeline()}
 
 /* ---- MONEY: Spending | Stocks switch ---- */
-function mview(v){$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));$('#m-spend').hidden=v!=='spend';$('#m-stocks').hidden=v!=='stocks';S.mview=v;autosave();if(v==='stocks')drawChart()}
+function mview(v){$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));$('#m-spend').hidden=v!=='spend';$('#m-stocks').hidden=v!=='stocks';heroes($(v==='stocks'?'#m-stocks':'#m-spend'));S.mview=v;autosave();if(v==='stocks')drawChart()}
 $$('.seg button').forEach(b=>b.onclick=()=>mview(b.dataset.m));
 
 /* ---- STOCKS (example data, seeded so it is the same every load) ---- */
@@ -519,7 +581,7 @@ function renderHold(){let tot=0,day=0;$('#holdings').innerHTML='';HOLD.forEach(h
   const el=document.createElement('button');el.className='item press';el.style.width='100%';el.setAttribute('aria-pressed',S.held===h.t);
   el.innerHTML=`<div class="grow" style="text-align:left"><span class="tick">${h.t}</span><div class="mini">${h.name} · ${h.q} units</div></div>${sparkSVG(d,ch>=0)}<div class="num" style="text-align:right;min-width:76px">$${money(h.q*h.p)}<div class="mini ${ch>=0?'up':'dn'}">${ch>=0?'+':''}${(ch*100).toFixed(1)}%</div></div>`;
   el.onclick=()=>{S.held=h.t;autosave();renderHold();drawChart();$('#detail').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})};$('#holdings').appendChild(el)});
-  count($('#pfTotal'),tot,n=>'$'+money(Math.round(n)));$('#pfTile').textContent='$'+money(Math.round(tot));$('#pfTileDay').innerHTML=`<span class="${day>=0?'up':'dn'}">${day>=0?'+':'−'}${Math.abs(day/tot*100).toFixed(1)}% today</span>`;$('#pfDay').innerHTML=`<span class="${day>=0?'up':'dn'}">${day>=0?'+':'−'}$${money(Math.abs(Math.round(day)))} today</span>`}
+  $('#pfTotal').dataset.hero=$('#pfTile').dataset.hero=Math.round(tot);$('#pfTotal').textContent=$('#pfTile').textContent='$'+money(Math.round(tot));$('#pfTileDay').innerHTML=`<span class="${day>=0?'up':'dn'}">${day>=0?'+':'−'}${Math.abs(day/tot*100).toFixed(1)}% today</span>`;$('#pfDay').innerHTML=`<span class="${day>=0?'up':'dn'}">${day>=0?'+':'−'}$${money(Math.abs(Math.round(day)))} today</span>`}
 function drawChart(){const h=HOLD.find(x=>x.t===S.held)||HOLD[0],n=S.per||30,d=series(h,n),sd=h.vol*Math.sqrt(21),lo=h.p*(1-sd*1.2),hi=h.p*(1+sd*1.2);
   const all=d.concat([lo,hi,h.tgt]),mn=Math.min(...all)*.995,mx=Math.max(...all)*1.005,Y=v=>140-(v-mn)/(mx-mn)*130,X=i=>i/(n-1)*230;
   $('#chart').innerHTML=`<path d="M230 ${Y(h.p)} L320 ${Y(hi)} L320 ${Y(lo)} Z" fill="rgba(79,214,196,.2)"/><line x1="0" x2="320" y1="${Y(h.tgt)}" y2="${Y(h.tgt)}" stroke="#a3aed8" stroke-dasharray="5 4" stroke-width="1.5"/>
@@ -567,7 +629,7 @@ function renderShelves(){const box=$('#shelves');box.innerHTML='';COACH.forEach(
       toast(!d?`${title} done · also ticked in the town`:`Marked not done`,img||null)};c.querySelector('.shelf').appendChild(b)});box.appendChild(c)})}
 
 /* ---- start: restore place ---- */
-renderInbox();renderNext();tRender();habTile();renderLeft();renderCats();renderBoards();renderHold();renderWatch();renderTimeline();renderShelves();mview(S.mview||'spend');go(S.tab||'home',false);resume();
+renderInbox();renderNext();tRender();habTile();renderLeft();renderCats();renderItems();renderDraft();renderBoards();renderHold();renderWatch();renderTimeline();renderShelves();mview(S.mview||'spend');go(S.tab||'home',false);resume();
 addEventListener('resize',()=>movePill($('.tab[aria-current]'),false));
 </script>
 </body>
