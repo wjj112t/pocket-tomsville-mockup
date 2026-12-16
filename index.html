@@ -426,6 +426,44 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 @keyframes lpwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}}
 .lp-buddy.wob{animation:lpwob .42s ease-in-out}
 @media (prefers-reduced-motion:reduce){.lp-buddy{transition:opacity .12s}.lp-buddy.wob{animation:none}}
+
+/* ===== lesson engagement (Tom, 17 Dec): reveal points, guess, order, flip terms, combo, points, say it back, me-check, next-day recall ===== */
+@keyframes lpin{from{opacity:0;transform:translateY(10px)}}
+.lp-ul li.hid{display:none}
+.lp-ul li.pop{animation:lpin .3s cubic-bezier(.2,.8,.2,1)}
+.lp-gq{font:800 13px ui-rounded,system-ui;color:var(--cc,var(--lessons));margin:0 0 var(--s2)}
+.lp-chart.guess .tr i{animation:none;transform:scaleX(0)}
+.lp-chart.guess b{opacity:0}
+.lp-chart.guess .r1{cursor:pointer;border-radius:10px;outline:1.5px dashed rgba(255,255,255,.18);outline-offset:2px}
+.lp-chart .r1.pick{outline:2px solid #ff8a7a;outline-offset:2px;border-radius:10px}
+.lp-chart .r1.top{outline:2px solid #4fd6c4;outline-offset:2px;border-radius:10px}
+.lp-order{display:grid;gap:var(--s2)}
+.lp-slots{display:grid;gap:6px}
+.lp-slots div{display:flex;gap:var(--s3);align-items:center;font-size:15px;animation:lpin .25s}
+.lp-slots div b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--cc,var(--lessons));color:#12133a;font:800 13px ui-rounded,system-ui}
+.lp-chips{display:grid;gap:6px}
+.lp-chips button{text-align:left;min-height:48px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#eef2ff;padding:var(--s2) var(--s3);font:600 15px/1.35 system-ui}
+.lp-chips button.bad{border-color:#ff8a7a;animation:lps .35s}
+.lp-terms .fc{cursor:pointer;position:relative}
+.lp-terms .fc:not(.open) span{display:none}
+.lp-terms .fc i{display:block;font:600 12px system-ui;font-style:normal;color:#a3aed8;margin-top:2px}
+.lp-terms .fc.open i{display:none}
+.lp-terms .fc.open{animation:lpflip .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes lpflip{from{transform:perspective(600px) rotateX(80deg);opacity:.3}}
+.lp-me{margin-top:var(--s4);background:rgba(255,255,255,.06);border-radius:16px;padding:var(--s3)}
+.lp-mec{display:flex;gap:var(--s2)}
+.lp-mec button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.16);background:none;color:#eef2ff;font:700 14px ui-rounded,system-ui}
+.lp-mec button.on{background:var(--cc,var(--lessons));border-color:transparent;color:#12133a}
+.lp-pts{flex:none;font:800 13px ui-rounded,system-ui;color:#ffd36b;background:rgba(255,211,107,.12);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.lp-pts.bump{animation:hop .45s var(--spring)}
+.lp-bsay{position:absolute;right:calc(var(--s3) + 70px);bottom:calc(var(--s4) + env(safe-area-inset-bottom) + 52px + 120px);z-index:4;max-width:200px;background:#fff;color:#12133a;border-radius:16px 16px 4px 16px;padding:8px 12px;font:800 14px/1.3 ui-rounded,system-ui;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .2s,transform .25s var(--spring);pointer-events:none}
+#lp[data-st=slide] .lp-bsay{bottom:calc(var(--s4) + env(safe-area-inset-bottom) + 52px + 170px)}
+.lp-bsay.on{opacity:1;transform:none}
+.lp-ptsbig{display:inline-block;margin-top:var(--s2);font:800 15px ui-rounded,system-ui;color:#ffd36b}
+.lp-sib{text-align:left;margin-top:var(--s4);background:rgba(255,255,255,.06);border-radius:18px;padding:var(--s4)}
+.lp-sib textarea{width:100%;box-sizing:border-box;margin:var(--s2) 0;min-height:72px;border-radius:12px;border:1.5px solid rgba(255,255,255,.16);background:rgba(0,0,0,.15);color:#eef2ff;padding:var(--s3);font:15px/1.4 system-ui;resize:vertical}
+.rc-q{font:700 16px/1.35 ui-rounded,system-ui;margin:var(--s2) 0}
+@media (prefers-reduced-motion:reduce){.lp-ul li.pop,.lp-terms .fc.open,.lp-slots div,.lp-pts.bump{animation:none}}
 </style>
 </head>
 <body>
@@ -571,7 +609,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=9;
+const KEY='pt-app-v1';const PT_V=10;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -1274,6 +1312,62 @@ function budSet(kind){if(!L)return;let b=$('#lpBuddy');if(!b){b=document.createE
 {const _ans=answer;answer=function(st,b,el){const was=st.t==='warm'?L.picked.w:L.solved[st.i];_ans(st,b,el);if(!L)return;
   if(st.t==='warm'){if(was==null)budSet(L.picked.w===L.les.preview.answer?'right':'wrong')}
   else if(!was)budSet(L.solved[st.i]?'right':'wrong')}}
+
+/* ---- lesson engagement ---- */
+function lpE(){return $('#lpStage .lp-card:not(.gone)')}
+function budSay(t){let b=$('#lpBsay');if(!b){b=document.createElement('div');b.id='lpBsay';b.className='lp-bsay';b.setAttribute('aria-live','polite');$('#lp').appendChild(b)}
+  b.textContent=t;b.classList.add('on');clearTimeout(budSay.t);budSay.t=setTimeout(()=>b.classList.remove('on'),1700)}
+function ptsUI(add){if(!L)return;if(add)L.pts+=add;let e=$('#lpPts');if(!e){e=document.createElement('span');e.id='lpPts';e.className='lp-pts';$('#lpK').after(e)}
+  e.textContent=`${L.pts} pts`+(L.combo>=2?` · 🔥${L.combo}`:'');if(add&&!reduce){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
+function pend(){const el=lpE();if(!el||!L)return null;if(el.querySelector('.lp-ul li.hid'))return'rev';if(el.querySelector('.lp-chart.guess'))return'guess';if(el.querySelector('.lp-order'))return'order';return null}
+function revealOne(el){const h=el.querySelector('.lp-ul li.hid');if(!h)return;h.classList.remove('hid');if(!reduce)h.classList.add('pop');L.rv[L.i]=(L.rv[L.i]||1)+1;nav();h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+function chartDone(el,pickRow){const ch=el.querySelector('.lp-chart'),rows=[...ch.querySelectorAll('.r1')],v=L.steps[L.i].s.chart.values,mx=Math.max(...v),top=v.indexOf(mx);
+  ch.classList.remove('guess');rows[top].classList.add('top');const q=el.querySelector('.lp-gq');L.gs[L.i]=1;
+  if(pickRow!=null){if(pickRow===top){q.textContent='Nice guess! +5';ptsUI(5);budSet('right');budSay('Good eye!');hap('MEDIUM')}else{rows[pickRow].classList.add('pick');q.textContent=`It was ${L.steps[L.i].s.chart.labels[top]}.`;budSet('wrong');hap('LIGHT')}}
+  else q.textContent='Here are the numbers.';nav()}
+function orderDone(el,clean){const o=el.querySelector('.lp-order');if(!o)return;o.remove();const f=el.querySelector('.lp-flow');f.style.display='';L.od[L.i]=1;
+  const q=document.createElement('div');q.className='lp-gq';q.textContent=clean==null?'Here is the order.':clean?'Perfect order! +5':'In order! +2';f.before(q);
+  if(clean!=null){ptsUI(clean?5:2);budSet('right');budSay(clean?'Flawless!':'Got there!');hap('MEDIUM')}nav()}
+function enhance(){if(!L.rv)Object.assign(L,{pts:0,combo:0,rv:{},gs:{},od:{},me:{}});const st=L.steps[L.i],el=lpE();if(!el||L.review)return;
+  if(st.t==='slide'){const s=st.s,k=L.steps.filter(x=>x.t==='slide').indexOf(st),nS=L.les.slides.length;
+    const lis=[...el.querySelectorAll('.lp-ul li')];if(lis.length>1){if(L.rv[L.i]==null)L.rv[L.i]=1;lis.forEach((li,j)=>{if(j>=L.rv[L.i])li.classList.add('hid')});el.querySelector('.lp-ul').onclick=()=>revealOne(el)}
+    const ch=el.querySelector('.lp-chart');if(ch&&s.chart.values.length>1&&!L.gs[L.i]){ch.classList.add('guess');ch.insertAdjacentHTML('beforebegin','<div class="lp-gq">Guess first: which is biggest? Tap a row.</div>');
+      [...ch.querySelectorAll('.r1')].forEach((r,j)=>r.onclick=()=>{if(ch.classList.contains('guess'))chartDone(el,j)})}
+    const fl=el.querySelector('.lp-flow');if(fl&&s.flow.length>=3&&!L.od[L.i]){fl.style.display='none';let ord=s.flow.map((t,j)=>j);
+      for(let t=0;t<6&&ord.every((x,j)=>x===j);t++)ord.sort(()=>Math.random()-.5);
+      fl.insertAdjacentHTML('beforebegin',`<div class="lp-order"><div class="lp-gq">Put the steps in order: tap step 1.</div><div class="lp-slots"></div><div class="lp-chips">${ord.map(j=>`<button class="press" data-j="${j}">${esc(s.flow[j])}</button>`).join('')}</div></div>`);
+      let nx=0,miss=0;const o=el.querySelector('.lp-order');o.querySelectorAll('.lp-chips button').forEach(b=>b.onclick=()=>{
+        if(+b.dataset.j===nx){nx++;b.remove();o.querySelector('.lp-slots').insertAdjacentHTML('beforeend',`<div><b>${nx}</b><span></span></div>`);o.querySelector('.lp-slots div:last-child span').textContent=s.flow[nx-1];hap();
+          o.querySelector('.lp-gq').textContent=nx<s.flow.length?`Now tap step ${nx+1}.`:'';if(nx===s.flow.length)setTimeout(()=>orderDone(el,miss===0),350)}
+        else{miss++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');hap('HEAVY');if(miss===1)budSet('wrong')}})}
+    if(k>0&&k===Math.floor(nS/2)&&s.kind!=='example'){el.insertAdjacentHTML('beforeend',`<div class="lp-me"><div class="lp-gq">Does this happen to you?</div><div class="lp-mec">${['Often','Sometimes','Rarely'].map(a=>`<button class="press${L.me[L.i]===a?' on':''}">${a}</button>`).join('')}</div></div>`);
+      el.querySelectorAll('.lp-mec button').forEach(b=>b.onclick=()=>{if(L.me[L.i])return;L.me[L.i]=b.textContent;b.classList.add('on');logIt('lesson',`Me-check · ${s.title}: ${b.textContent}`);ptsUI(2);budSay(b.textContent==='Rarely'?'Nice, noted!':'Thanks, noted. This bite is for you.')})}}
+  if(st.t==='terms')el.querySelectorAll('.lp-terms div').forEach(d=>{d.classList.add('fc');d.insertAdjacentHTML('beforeend','<i>Tap to flip</i>');d.onclick=()=>{d.classList.toggle('open');hap()}});
+  if(st.t==='end'){const {c,n}=L;el.querySelector('.lp-end .mini').insertAdjacentHTML('afterend',`<div class="lp-ptsbig">+${L.pts} points · ${S.pts} total</div>`);
+    el.querySelector('.lp-rc').insertAdjacentHTML('beforebegin',`<div class="lp-sib"><div class="lp-lbl">Say it back · +10</div><textarea placeholder="The main idea, in one sentence of your own…" aria-label="Say it back"></textarea><button class="chunk acc press" style="width:100%">Save to Journal</button></div>`);
+    const sb=el.querySelector('.lp-sib'),ta=sb.querySelector('textarea');sb.querySelector('button').onclick=()=>{const t=ta.value.trim();if(!t){ta.classList.add('shake');setTimeout(()=>ta.classList.remove('shake'),400);return}
+      S.refls.unshift({text:t,mood:S.mood,at:Date.now()});logIt('refl',`${c.units[n-1]}: ${t}`);S.pts=(S.pts||0)+10;autosave();budSet('right');
+      sb.innerHTML='<div class="lp-lbl">Say it back</div><p style="margin:var(--s2) 0 0">Saved to Journal. +10 points.</p>';const pb=el.querySelector('.lp-ptsbig');if(pb)pb.textContent=`+${L.pts+10} points · ${S.pts} total`;hap('MEDIUM')}}}
+{const _open=openLesson;openLesson=function(c,n,at=0,review=false){_open(c,n,at,review);if(L)ptsUI()}}
+{const _show=show;show=function(dir){_show(dir);if(!L)return;enhance();nav()}}
+{const _nav=nav;nav=function(){_nav();const p=pend();if(!p)return;const nx=$('#lpNext');nx.disabled=false;nx.textContent=p==='rev'?'Next point':p==='guess'?'Show the numbers':'Show the order'}}
+{const _step=step;step=function(d){if(L&&d>0){const p=pend(),el=lpE();if(p==='rev')return revealOne(el);if(p==='guess')return chartDone(el,null);if(p==='order')return orderDone(el,null)}_step(d)}}
+{const _ans=answer;answer=function(st,b,el){const was=st.t==='warm'?L.picked.w:L.solved[st.i],had=st.t==='quiz'&&(st.i in L.first);_ans(st,b,el);if(!L)return;
+  if(st.t==='warm'){if(was==null&&L.picked.w===L.les.preview.answer)ptsUI(5);return}
+  if(was)return;if(L.solved[st.i]){if(L.first[st.i]){L.combo++;ptsUI(10);if(L.combo>=2)budSay(L.combo>=3?`${L.combo} in a row! On fire!`:'2 in a row!')}else{ptsUI(5)}}
+  else if(!had){L.combo=0;ptsUI()}}}
+{const _fin=finish;finish=function(){_fin();const {c,n,les}=L;S.pts=(S.pts||0)+L.pts;
+  if(les.quiz&&les.quiz.length){const d=new Date();d.setHours(24,0,0,0);S.recalls=(S.recalls||[]).filter(r=>!(r.c===c.id&&r.n===n));S.recalls.push({c:c.id,n,qi:Math.floor(Math.random()*les.quiz.length),due:+d});S.recalls=S.recalls.slice(-20)}autosave()}}
+/* next-day recall card on Home */
+function renderRecall(){let card=$('#recall');const now=Date.now(),r=(S.recalls||[]).find(x=>x.due<=now),c=r&&typeof LES!=='undefined'&&LES&&LES.find(x=>x.id===r.c),q=c&&c.les[r.n]&&c.les[r.n].quiz[r.qi];
+  if(r&&!q){S.recalls=S.recalls.filter(x=>x!==r);return renderRecall()}
+  if(!q){card&&card.remove();return}
+  if(!card){card=document.createElement('div');card.id='recall';card.className='card';const t=$('#nlT').closest('.tile').parentElement;t.before(card)}
+  const [name]=tInfo(c.teacher);card.innerHTML=`<div class="lbl"><span>Quick recall · yesterday's bite</span><span style="color:var(--lessons)">${esc(name)}</span></div><div class="rc-q"></div><div class="lp-opts">${q.options.map((o,j)=>`<button class="lp-opt press" data-j="${j}"></button>`).join('')}</div><div class="lp-why" hidden></div>`;
+  card.querySelector('.rc-q').textContent=q.q;card.querySelectorAll('.lp-opt').forEach((b,j)=>{b.textContent=q.options[j];b.onclick=()=>{const ok=j===q.answer;card.querySelectorAll('.lp-opt').forEach((x,k)=>{x.disabled=true;if(k===q.answer)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+    const w=card.querySelector('.lp-why');w.hidden=false;w.innerHTML=`<b>${ok?'Remembered! +5':'Not quite.'}</b> `;w.append(q.why);if(ok){S.pts=(S.pts||0)+5;hap('MEDIUM')}else hap('LIGHT');
+    S.recalls=S.recalls.filter(x=>x!==r);autosave();setTimeout(()=>{if(!card.isConnected)return;card.style.transition='opacity .3s';card.style.opacity=0;setTimeout(()=>{card.remove();renderRecall();renderCtn()},320)},ok?2200:4500)}})}
+{const _ctn=renderCtn;renderCtn=function(){_ctn();if(S.pts&&$('#nlC').textContent)$('#nlC').textContent=$('#nlC').textContent.replace(/ · \d+ pts$/,'')+` · ${S.pts} pts`;try{renderRecall()}catch(e){}}}
 </script>
 </body>
 </html>
