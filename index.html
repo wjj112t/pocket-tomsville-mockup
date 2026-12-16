@@ -860,9 +860,11 @@ const swEnd=()=>{if(!sw)return;const {row,d=0,bg,on}=sw;sw=null;if(!on)return;ro
 const _ir=itemRow;itemRow=function(it){const el=_ir(it);el._it=it;return el};renderItems();
 /* pull down at the top of a page to refresh, with a chibi */
 const ptr=document.createElement('img');ptr.className='ptr';ptr.alt='';ptr.src='img/chika-10.png';ph.appendChild(ptr);
+/* pull-to-refresh chibi: this tab's host in a new random pose every pull (Tom, 16 Dec) */
+let ptrLast='';function ptrPick(){const h=TAB_HOST[S.tab]||'chika',all=['01','02','03','04','05','06','07','08','09','10','11','12'].filter(x=>`${h}-${x}`!==ptrLast);const pk=all[Math.floor(Math.random()*all.length)];ptrLast=`${h}-${pk}`;ptr.src=`img/${ptrLast}.png`}
 $$('.screen').forEach(sc=>{let y0=null,d=0;
-  sc.addEventListener('touchstart',e=>{y0=sc.scrollTop<=0?e.touches[0].clientY:null;d=0},{passive:true});
-  sc.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy<=0){y0=null;return}e.preventDefault();d=Math.min(120,dy*.5);sc.style.translate=`0 ${d}px`;ptr.style.opacity=Math.min(1,d/60);ptr.style.transform=`translateY(${d-50}px) rotate(${d*3}deg) scale(${.6+Math.min(.4,d/150)})`},{passive:false});
+  sc.addEventListener('touchstart',e=>{y0=sc.scrollTop<=0?e.touches[0].clientY:null;d=0;if(y0!=null)ptrPick()},{passive:true});
+  sc.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy<=0){y0=null;return}e.preventDefault();d=Math.min(120,dy*.5);sc.style.translate=`0 ${d}px`;ptr.style.opacity=Math.min(1,d/60);ptr.style.transform=`translateY(${d-50}px) rotate(${(Math.sin(d/9)*9).toFixed(1)}deg) scale(${.6+Math.min(.4,d/150)})`},{passive:false});
   sc.addEventListener('touchend',()=>{if(y0==null)return;y0=null;sc.style.transition='translate .45s var(--spring)';sc.style.translate='';setTimeout(()=>sc.style.transition='',460);
     if(d>60){ptr.style.transition='transform .3s var(--spring),opacity .4s .5s';ptr.style.transform='translateY(10px) rotate(0) scale(1)';hop(ptr);ptr.style.opacity=0;if(S.tab==='money'&&!$('#m-stocks').hidden)renderHold();stagger(sc);setTimeout(()=>heroes(sc),HOLD_MS);setTimeout(()=>ptr.style.transition='',900)}
     else{ptr.style.opacity=0}})});
