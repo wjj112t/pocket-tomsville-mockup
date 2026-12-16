@@ -404,6 +404,12 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 /* pages scroll up/down only; background art can't drag the page sideways (Tom, 17 Dec) */
 .screen{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
 .phone{overflow:hidden;overflow:clip}
+
+/* strict up/down pages (Tom, 17 Dec): no layer wider than the screen, page only pans vertically;
+   rows built to scroll sideways keep their own sideways pan */
+.ripples{left:0;right:0;width:auto;margin-left:0;border-radius:0}
+.screen{touch-action:pan-y}
+.ctabs,.shelf,.map,#tlf{touch-action:pan-x pan-y}
 </style>
 </head>
 <body>
@@ -549,7 +555,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=7;
+const KEY='pt-app-v1';const PT_V=8;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -1225,6 +1231,13 @@ addEventListener('resize',()=>placeCInd(false));
 
 /* safety: if anything ever nudges a page sideways, snap it back */
 $$('.screen').forEach(sc=>sc.addEventListener('scroll',()=>{if(sc.scrollLeft)sc.scrollLeft=0},{passive:true}));ph.addEventListener('scroll',()=>{if(ph.scrollLeft||ph.scrollTop){ph.scrollLeft=0;ph.scrollTop=0}},{passive:true});
+
+/* strict up/down: a mostly-sideways drag on a page does nothing, unless it starts in a sideways-scrolling row */
+{const sideRow=el=>{for(let e=el;e&&!(e.classList&&e.classList.contains('screen'));e=e.parentElement){const o=getComputedStyle(e).overflowX;if((o==='auto'||o==='scroll')&&e.scrollWidth>e.clientWidth+1)return true}return false};
+  $$('.screen').forEach(sc=>{let x0=0,y0=0,free=false,lock=null;
+    sc.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;lock=null;free=sideRow(e.target)||!!e.target.closest('.srow,.inb,.cat,[draggable],input,textarea,.draft')},{passive:true});
+    sc.addEventListener('touchmove',e=>{if(free||e.touches.length>1)return;const t=e.touches[0],dx=Math.abs(t.clientX-x0),dy=Math.abs(t.clientY-y0);
+      if(lock==null&&(dx>6||dy>6))lock=dx>dy?'x':'y';if(lock==='x'&&e.cancelable)e.preventDefault()},{passive:false})})}
 </script>
 </body>
 </html>
