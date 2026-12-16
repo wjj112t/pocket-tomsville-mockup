@@ -464,6 +464,19 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .lp-sib textarea{width:100%;box-sizing:border-box;margin:var(--s2) 0;min-height:72px;border-radius:12px;border:1.5px solid rgba(255,255,255,.16);background:rgba(0,0,0,.15);color:#eef2ff;padding:var(--s3);font:15px/1.4 system-ui;resize:vertical}
 .rc-q{font:700 16px/1.35 ui-rounded,system-ui;margin:var(--s2) 0}
 @media (prefers-reduced-motion:reduce){.lp-ul li.pop,.lp-terms .fc.open,.lp-slots div,.lp-pts.bump{animation:none}}
+
+.lp-mf{background:rgba(255,255,255,.06);border-radius:16px;padding:var(--s3);margin-top:var(--s3)}
+.lp-mf p{margin:0 0 var(--s2);font:700 15.5px/1.4 ui-rounded,system-ui}
+.lp-mec button.right{border-color:#4fd6c4;background:rgba(79,214,196,.18)}
+.lp-mec button.wrong{border-color:#ff8a7a;background:rgba(255,138,122,.12);animation:lps .35s}
+.lp-mf .lp-why{margin-top:var(--s2)}
+.lp-case .lp-ex{margin-top:var(--s3);font-style:normal}
+.lp-case .lp-ex b{display:block;font:800 12px ui-rounded,system-ui;color:var(--cc,var(--lessons));margin-bottom:4px;font-style:normal}
+.lp-caseq{margin-top:var(--s4);font:700 15.5px/1.4 ui-rounded,system-ui}
+.lp-task{text-align:left;margin-top:var(--s4);background:rgba(255,255,255,.06);border-radius:18px;padding:var(--s4);border:1.5px dashed var(--cc,var(--lessons))}
+.lp-task p{margin:var(--s2) 0 var(--s3);line-height:1.45}
+#ltask p{margin:var(--s2) 0 var(--s3);line-height:1.45}
+#ltask .row2{display:flex;gap:var(--s2)}#ltask .row2 button{flex:1}
 </style>
 </head>
 <body>
@@ -609,7 +622,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=10;
+const KEY='pt-app-v1';const PT_V=11;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -1168,7 +1181,11 @@ fetch('lessons.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{LES=j
 
 /* ---- story-card player ---- */
 function openLesson(c,n,at=0,review=false){S.lcoach=c.teacher;const les=c.les[n];if(!les){toast('Not written yet. Claude writes it next time you are online.',null);return}
-  const steps=[];if(les.preview&&les.preview.options)steps.push({t:'warm'});les.slides.forEach(s=>steps.push({t:'slide',s}));if(les.terms&&les.terms.length)steps.push({t:'terms'});(les.quiz||[]).forEach((q,i)=>steps.push({t:'quiz',i}));steps.push({t:'end'});
+  const steps=[];if(les.preview&&les.preview.options&&les.preview.options.length)steps.push({t:'warm'});const sl=les.slides.slice();
+  if(c.tassie&&+c.tassie.n===+n)sl.splice(Math.max(1,sl.length-1),0,{title:c.tassie.title,say:c.tassie.say,example:c.tassie.example,kind:'example',expr:'happy',tas:1});
+  if(les.story)sl.splice(Math.min(2,sl.length),0,{title:les.story.title,say:les.story.say,kind:'story',expr:'happy'});
+  sl.forEach(s=>steps.push({t:'slide',s}));if(les.terms&&les.terms.length)steps.push({t:'terms'});if(les.myths&&les.myths.length)steps.push({t:'myth'});(les.quiz||[]).forEach((q,i)=>steps.push({t:'quiz',i}));
+  if(c.case&&+n===c.units.length)steps.push({t:'case'});steps.push({t:'end'});
   L={c,n,les,steps,i:review?steps.length-1:Math.max(0,Math.min(at,steps.length-2)),first:{},solved:{},picked:{},review};
   melt();const lp=$('#lp'),[,,col]=tInfo(c.teacher);lp.style.setProperty('--cc',col);$('#lpBars').innerHTML=steps.slice(0,-1).map(()=>'<i></i>').join('');
   lp.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>lp.classList.add('on')));show(0)}
@@ -1177,7 +1194,7 @@ function canNext(){const st=L.steps[L.i];if(st.t==='quiz')return!!L.solved[st.i]
 function esc(t){const d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
 function card(st){const {les,c}=L,[name]=tInfo(c.teacher),k=L.steps.filter(x=>x.t==='slide').indexOf(st);let h='';
   if(st.t==='warm'){const p=les.preview;h=`<div class="lp-lbl">Warm-up · what would you do?</div><h2>${esc(p.situation)}</h2><div class="lp-opts">${p.options.map((o,j)=>`<button class="lp-opt press" data-j="${j}">“${esc(o.say)}”<small>${esc(o.think)}</small></button>`).join('')}</div><div class="lp-why" hidden></div>`}
-  else if(st.t==='slide'){const s=st.s;h=`<div class="lp-lbl">${k===0?'Why this matters':'Card '+(k+1)}</div><h2>${esc(s.title)}</h2><div class="lp-coach"><img alt="${esc(name)}"><div class="lp-say">${esc(s.say)}</div></div>`;
+  else if(st.t==='slide'){const s=st.s;h=`<div class="lp-lbl">${k===0?'Why this matters':s.kind==='story'?esc(name)+'\'s story':s.tas?'Your Tasmania trip':'Card '+(k+1)}</div><h2>${esc(s.title)}</h2><div class="lp-coach"><img alt="${esc(name)}"><div class="lp-say">${esc(s.say)}</div></div>`;
     if(s.bullets)h+=`<ul class="lp-ul">${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
     if(s.flow)h+=`<div class="lp-flow">${s.flow.map(b=>`<div>${esc(b)}</div>`).join('')}</div>`;
     if(s.chart){const mx=Math.max(...s.chart.values,1);h+=`<div class="lp-chart">${s.chart.labels.map((l,j)=>`<div class="r1"><span>${esc(l)}</span><div class="tr"><i style="width:${s.chart.values[j]/mx*100}%;animation-delay:${j*80}ms"></i></div><b class="num">${esc(s.chart.values[j])}</b></div>`).join('')}<div class="mini">${esc(s.chart.unit)}${s.chart.caption?' · '+esc(s.chart.caption):''}</div></div>`}
@@ -1340,7 +1357,7 @@ function enhance(){if(!L.rv)Object.assign(L,{pts:0,combo:0,rv:{},gs:{},od:{},me:
         if(+b.dataset.j===nx){nx++;b.remove();o.querySelector('.lp-slots').insertAdjacentHTML('beforeend',`<div><b>${nx}</b><span></span></div>`);o.querySelector('.lp-slots div:last-child span').textContent=s.flow[nx-1];hap();
           o.querySelector('.lp-gq').textContent=nx<s.flow.length?`Now tap step ${nx+1}.`:'';if(nx===s.flow.length)setTimeout(()=>orderDone(el,miss===0),350)}
         else{miss++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');hap('HEAVY');if(miss===1)budSet('wrong')}})}
-    if(k>0&&k===Math.floor(nS/2)&&s.kind!=='example'){el.insertAdjacentHTML('beforeend',`<div class="lp-me"><div class="lp-gq">Does this happen to you?</div><div class="lp-mec">${['Often','Sometimes','Rarely'].map(a=>`<button class="press${L.me[L.i]===a?' on':''}">${a}</button>`).join('')}</div></div>`);
+    if(k>0&&k===Math.floor(nS/2)&&s.kind!=='example'&&s.kind!=='story'){el.insertAdjacentHTML('beforeend',`<div class="lp-me"><div class="lp-gq">Does this happen to you?</div><div class="lp-mec">${['Often','Sometimes','Rarely'].map(a=>`<button class="press${L.me[L.i]===a?' on':''}">${a}</button>`).join('')}</div></div>`);
       el.querySelectorAll('.lp-mec button').forEach(b=>b.onclick=()=>{if(L.me[L.i])return;L.me[L.i]=b.textContent;b.classList.add('on');logIt('lesson',`Me-check · ${s.title}: ${b.textContent}`);ptsUI(2);budSay(b.textContent==='Rarely'?'Nice, noted!':'Thanks, noted. This bite is for you.')})}}
   if(st.t==='terms')el.querySelectorAll('.lp-terms div').forEach(d=>{d.classList.add('fc');d.insertAdjacentHTML('beforeend','<i>Tap to flip</i>');d.onclick=()=>{d.classList.toggle('open');hap()}});
   if(st.t==='end'){const {c,n}=L;el.querySelector('.lp-end .mini').insertAdjacentHTML('afterend',`<div class="lp-ptsbig">+${L.pts} points · ${S.pts} total</div>`);
@@ -1368,6 +1385,45 @@ function renderRecall(){let card=$('#recall');const now=Date.now(),r=(S.recalls|
     const w=card.querySelector('.lp-why');w.hidden=false;w.innerHTML=`<b>${ok?'Remembered! +5':'Not quite.'}</b> `;w.append(q.why);if(ok){S.pts=(S.pts||0)+5;hap('MEDIUM')}else hap('LIGHT');
     S.recalls=S.recalls.filter(x=>x!==r);autosave();setTimeout(()=>{if(!card.isConnected)return;card.style.transition='opacity .3s';card.style.opacity=0;setTimeout(()=>{card.remove();renderRecall();renderCtn()},320)},ok?2200:4500)}})}
 {const _ctn=renderCtn;renderCtn=function(){_ctn();if(S.pts&&$('#nlC').textContent)$('#nlC').textContent=$('#nlC').textContent.replace(/ · \d+ pts$/,'')+` · ${S.pts} pts`;try{renderRecall()}catch(e){}}}
+
+/* v11 content: coach story, Tasmania card, myth or fact, case study, real-life task */
+{const _card=card;card=function(st){const {les,c}=L,[name]=tInfo(c.teacher);
+  if(st.t==='myth')return`<div class="lp-lbl">Myth or fact? · quick round</div><h2>Tap Myth or Fact for each one</h2>${les.myths.map((m,j)=>`<div class="lp-mf" data-j="${j}"><p>${esc(m.s)}</p><div class="lp-mec"><button class="press" data-v="0">Myth</button><button class="press" data-v="1">Fact</button></div><div class="lp-why" hidden></div></div>`).join('')}`;
+  if(st.t==='case'){const cs=c.case,lb=['The situation','What they tried','How it went'];return`<div class="lp-lbl">Course case study · tap Next to read on</div><h2>${esc(cs.title)}</h2><div class="lp-case">${cs.cards.map((t,j)=>`<blockquote class="lp-ex"${j>(L.cs||0)?' hidden':''}><b>${lb[j]||''}</b>${esc(t)}</blockquote>`).join('')}</div>${cs.q?`<div class="lp-caseq"${(L.cs||0)<cs.cards.length-1?' hidden':''}>Think: ${esc(cs.q)}</div>`:''}`}
+  return _card(st)}}
+{const _cn=canNext;canNext=function(){const st=L.steps[L.i];if(st.t==='myth')return Object.keys(L.my||{}).length>=L.les.myths.length;return _cn()}}
+function caseMore(){const el=lpE();return el&&el.querySelector('.lp-case .lp-ex[hidden]')}
+function caseNext(el){const b=el.querySelector('.lp-case .lp-ex[hidden]');if(!b)return;b.hidden=false;L.cs=(L.cs||0)+1;if(!caseMore()){const q=el.querySelector('.lp-caseq');if(q)q.hidden=false}
+  if(!reduce){b.classList.remove('pop');void b.offsetWidth}b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});hap();nav()}
+{const _nav=nav;nav=function(){_nav();if(!L)return;const st=L.steps[L.i],nx=$('#lpNext');
+  if(st.t==='myth'&&!canNext()){nx.textContent='Tap Myth or Fact';nx.disabled=true}
+  if(st.t==='case'&&caseMore()){nx.disabled=false;nx.textContent='Read on'}}}
+{const _step=step;step=function(d){if(L&&d>0&&L.steps[L.i].t==='case'&&caseMore())return caseNext(lpE());_step(d)}}
+{const _show=show;show=function(dir){_show(dir);if(!L)return;const st=L.steps[L.i],el=lpE();if(!el)return;
+  if(st.t==='myth'){L.my=L.my||{};el.querySelectorAll('.lp-mf').forEach(box=>{const j=+box.dataset.j,m=L.les.myths[j],w=box.querySelector('.lp-why'),bs=box.querySelectorAll('button');
+    const mark=(v,fresh)=>{const ok=(v===1)===!!m.fact;bs.forEach(x=>{x.disabled=true;if(+x.dataset.v===(m.fact?1:0))x.classList.add('right');else if(+x.dataset.v===v)x.classList.add('wrong')});
+      w.hidden=false;w.innerHTML=`<b>${m.fact?'Fact.':'Myth.'}</b> `;w.append(m.why);if(fresh){if(ok){ptsUI(3);budSet('right');hap('MEDIUM')}else{budSet('wrong');hap('LIGHT')}}};
+    if(L.my[j]!=null)mark(L.my[j],false);
+    bs.forEach(b=>b.onclick=()=>{if(L.my[j]!=null)return;L.my[j]=+b.dataset.v;mark(+b.dataset.v,!L.review);nav();
+      if(Object.keys(L.my).length>=L.les.myths.length){const r=L.les.myths.filter((x,k)=>(L.my[k]===1)===!!x.fact).length;budSay(r===L.les.myths.length?'All right! Sharp.':`${r} of ${L.les.myths.length}. Good to know!`)}
+      w.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})})})}
+  if(st.t==='end'&&!L.review&&L.les.task){const {c,n}=L,t=L.les.task,has=(S.ltasks||[]).some(x=>x.c===c.id&&x.n===n);
+    const box=document.createElement('div');box.className='lp-task';box.innerHTML=`<div class="lp-lbl">Try it in real life · +10 tomorrow</div><p></p><button class="chunk acc press" style="width:100%">${has?'Added. I\'ll ask you tomorrow.':'I\'ll try it'}</button>`;
+    box.querySelector('p').textContent=t;const b=box.querySelector('button');b.disabled=has;
+    b.onclick=()=>{const d=new Date();d.setHours(24,0,0,0);S.ltasks=(S.ltasks||[]).filter(x=>!(x.c===c.id&&x.n===n));S.ltasks.push({c:c.id,n,text:t,due:+d});S.ltasks=S.ltasks.slice(-20);
+      logIt('lesson',`Try-it: ${t}`);autosave();b.textContent='Added. I\'ll ask you tomorrow.';b.disabled=true;budSet('yay');budSay('Deal!');hap('MEDIUM')};
+    const sib=el.querySelector('.lp-sib');(sib||el.querySelector('.lp-rc')).before(box)}}}
+{const _open=openLesson;openLesson=function(c,n,at=0,review=false){_open(c,n,at,review);if(L){L.cs=0;L.my={}}}}
+/* Home: did you try it? */
+function renderTask(){let card=$('#ltask');const now=Date.now(),r=(S.ltasks||[]).find(x=>x.due<=now),c=r&&typeof LES!=='undefined'&&LES&&LES.find(x=>x.id===r.c);
+  if(!r||!c){card&&card.remove();return}
+  if(!card){card=document.createElement('div');card.id='ltask';card.className='card';const t=$('#nlT').closest('.tile').parentElement;t.before(card)}
+  const [name]=tInfo(c.teacher);card.innerHTML=`<div class="lbl"><span>Did you try it?</span><span style="color:var(--lessons)">${esc(name)}</span></div><p></p><div class="row2"><button class="chunk acc press">Did it · +10</button><button class="chunk press">${r.again?'Skip it':'Not yet'}</button></div>`;
+  card.querySelector('p').textContent=r.text;const [y,no]=card.querySelectorAll('button');
+  const done=msg=>{card.querySelector('.row2').innerHTML=`<p style="margin:0">${msg}</p>`;autosave();setTimeout(()=>{if(!card.isConnected)return;card.style.transition='opacity .3s';card.style.opacity=0;setTimeout(()=>{card.remove();renderTask();renderCtn()},320)},1800)};
+  y.onclick=()=>{S.ltasks=S.ltasks.filter(x=>x!==r);S.pts=(S.pts||0)+10;logIt('lesson',`Did it: ${r.text}`);hap('MEDIUM');done('Nice one! +10 points.')};
+  no.onclick=()=>{if(r.again){S.ltasks=S.ltasks.filter(x=>x!==r);done('No worries, skipped.')}else{const d=new Date();d.setHours(24,0,0,0);r.due=+d;r.again=1;done('Okay, I\'ll ask again tomorrow.')}}}
+{const _rr=renderRecall;renderRecall=function(){_rr();try{renderTask()}catch(e){}}}
 </script>
 </body>
 </html>
