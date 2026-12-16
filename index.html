@@ -91,8 +91,13 @@ h1{font-size:28px;line-height:1.1;margin:0 0 var(--s5)}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s4)}
 
 /* greeter */
-.greet{display:flex;align-items:flex-end;gap:var(--s2);margin-bottom:var(--s4)}
-.greet img{height:112px;width:auto;max-width:120px;object-fit:contain}
+.hero{display:flex;align-items:flex-end;gap:var(--s3);margin:0 0 var(--s5)}
+.hero-txt{flex:1;min-width:0;padding-bottom:var(--s2)}
+.hero-k{font:700 13px ui-rounded,system-ui;color:var(--ink-2);margin-bottom:var(--s1)}
+.hero-h{font-size:34px;line-height:1.05;letter-spacing:-.01em;margin:0 0 var(--s2)}
+.hero-line{margin:0 0 var(--s3);font-size:16px;line-height:1.35;color:var(--ink)}
+.hero-bond{display:flex;align-items:center;gap:var(--s2)}.hero-bond .bond{flex:1;margin:0;height:6px}.hero-bond .lvb{margin:0}
+.hero img{height:148px;width:auto;max-width:136px;object-fit:contain;flex:none}
 .bubble{flex:1;background:var(--card);border-radius:var(--r-card) var(--r-card) var(--r-card) var(--r-min);padding:var(--s3) var(--s4);margin-bottom:var(--s5)}
 .lvb{display:inline-block;margin-left:var(--s2);padding:0 var(--s2);line-height:20px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--ink);font:800 11px ui-rounded,system-ui}.lvb .i{width:11px;height:11px;fill:var(--acc);stroke:none;vertical-align:-1px}
 .bond{height:8px;border-radius:999px;background:var(--sep);overflow:hidden;margin-top:var(--s2)}
@@ -150,7 +155,8 @@ input[type=checkbox]:checked::after{scale:1}
 .track{height:8px;border-radius:999px;background:var(--sep);overflow:hidden}.track i{display:block;height:100%;border-radius:999px;background:var(--acc);transform-origin:left;transition:transform .5s var(--enter)}
 .pixels{display:grid;grid-template-columns:repeat(14,1fr);gap:var(--s1)}.pixels i{aspect-ratio:1;border-radius:var(--r-min);background:var(--sep)}
 .tags{display:flex;gap:var(--s2);flex-wrap:wrap}
-.tag{padding:var(--s1) var(--s3);border-radius:999px;background:rgba(255,255,255,.08);font:700 13px ui-rounded,system-ui;min-height:32px}
+.tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 var(--s3);border-radius:999px;background:rgba(255,255,255,.08);font:700 13px/1 ui-rounded,system-ui;min-height:32px;white-space:nowrap;flex:none}.tag .i{width:16px;height:16px;display:block}
+#tlf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);-webkit-mask:linear-gradient(90deg,transparent,#000 var(--pad),#000 calc(100% - var(--s6)),transparent)}#tlf::-webkit-scrollbar{display:none}
 .tag.on{background:var(--acc);color:#06201c}
 .moods{display:flex;justify-content:space-between;margin-top:var(--s2)}
 .moods button{width:48px;height:48px;border-radius:50%;color:var(--ink-2);display:grid;place-items:center;transition:transform .25s var(--spring),background .2s}
@@ -243,8 +249,8 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .sorts button.guess{background:var(--acc);color:#06201c;box-shadow:none}
 .inb{flex-direction:column;align-items:stretch;max-height:140px}
 .inb .top{display:flex;align-items:center;gap:var(--s3)}
-.coach{display:grid;grid-template-columns:72px 1fr;gap:var(--s4);align-items:end}
-.coach>img,.coach>.ph{width:72px;align-self:end;margin-bottom:calc(var(--pad) * -1)}
+.coach{display:grid;grid-template-columns:96px 1fr;gap:var(--s3);align-items:stretch}
+.coach>img,.coach>.ph{width:96px;align-self:stretch;height:calc(100% + var(--pad));min-height:0;object-fit:contain;object-position:50% 100%;margin-bottom:calc(var(--pad) * -1)}
 .coach>.ph{height:128px;border-radius:999px 999px var(--r-in) var(--r-in);background:rgba(255,255,255,.07);display:grid;place-items:center;font:800 28px ui-rounded,system-ui;color:var(--ink-2)}
 .coach .shelf{padding-bottom:0}
 .draft{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4);padding:var(--s3);border-radius:var(--r-in);background:#1f2a55;touch-action:none;cursor:grab;user-select:none;transition:opacity .2s,transform .3s var(--spring)}
@@ -295,7 +301,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
   <!-- HOME -->
   <section class="screen" id="s-home" aria-label="Home">
-    <div class="greet"><img id="greeter" data-host="gioia" src="img/gioia-11.png" alt="Gioia"><div class="bubble"><b class="r">Gioia</b><span class="lvb"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Lv <span id="lv">4</span></span><br><span id="greetTxt">Morning Tom! 3 things in your Inbox.</span><div class="bond"><i id="bond"></i></div></div></div>
+    <div class="hero"><div class="hero-txt"><div class="hero-k"><span id="heroDay"></span> · <b class="r">Gioia</b></div><h1 class="hero-h" id="heroH">Hi, Tom</h1><script>(function(){const d=new Date(),h=d.getHours();document.getElementById('heroH').textContent=(h>=23||h<5?'Late night':h<12?'Morning':h<17?'Afternoon':'Evening')+', Tom';document.getElementById('heroDay').textContent=d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'})})()</script><p class="hero-line" id="greetTxt">Morning Tom! 3 things in your Inbox.</p><div class="hero-bond"><div class="bond"><i id="bond"></i></div><span class="lvb"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Lv <span id="lv">4</span></span></div></div><img id="greeter" data-host="gioia" src="img/gioia-11.png" alt="Gioia"></div>
     <div class="card next">
       <div class="lbl"><span>Next up</span><span class="mini num" id="by"></span></div>
       <h2 class="r" id="taskTitle">Reply to landlord about the lease</h2>
@@ -476,7 +482,7 @@ const HOLD_MS=300,CARD_MS=60,ITEM_MS=35;
 function stagger(sc){if(!sc||reduce)return;clearTimeout(sc._st);sc.classList.remove('enter');
   const h=sc.querySelector('h1');if(h&&!h.dataset.w){h.dataset.w=1;h.innerHTML=h.textContent.split(' ').map(w=>`<span class="stw">${w}</span>`).join(' ')}
   h&&h.querySelectorAll('.stw').forEach((w,i)=>w.style.setProperty('--d',i*70+'ms'));
-  const top=sc.querySelector('.greet,.big');if(top)top.closest('.card,.greet')?.classList.add('st');
+  const top=sc.querySelector('.hero,.big');if(top)top.closest('.card,.hero')?.classList.add('st');
   let i=0,last=0;[...sc.children].forEach(c=>{if(c.tagName==='H1'||c.hidden)return;if(c.classList.contains('tchibi')){c.classList.add('sti');c.style.setProperty('--d','120ms');return}const d=(c.classList.contains('greet')?0:HOLD_MS+i++*CARD_MS);c.classList.add('st');c.style.setProperty('--d',d+'ms');
     c.querySelectorAll('.item,.bar-row,.topic,.tile,.row,.chunk,.cat,.sorts,.hab').forEach((x,j)=>{x.classList.add('st');x.style.setProperty('--d',d+120+Math.min(j,8)*ITEM_MS+'ms')});
     c.querySelectorAll('.ic,.ring,.coach>img').forEach((x,j)=>{x.classList.add('sti');x.style.setProperty('--d',d+140+Math.min(j,8)*ITEM_MS+'ms')});
@@ -548,7 +554,11 @@ function renderInbox(){$('#inbox').innerHTML='';S.inbox.forEach(t=>{const g=gues
   el.querySelector('.x').onclick=()=>out(()=>'Deleted',null);
   $('#inbox').appendChild(el)});inCount()}
 function inCount(){const n=S.inbox.length;$('#inCount').textContent=n?`${n} to sort`:'all sorted';if(!$('#inbox').children.length||!n)$('#inbox').innerHTML=n?$('#inbox').innerHTML:'<div class="mini" style="padding:var(--s2) 0">Nothing to sort. Tap + to dump thoughts.</div>';
-  $('#greetTxt').textContent=n?`Morning Tom! ${n} thing${n>1?'s':''} to sort, then one focus.`:'Inbox clear. Ready for one focus?'}
+  greetLine()}
+function greetLine(){const n=S.inbox.length,h=new Date().getHours(),late=h>=23||h<5,t=(S.tasks||[]).length,hab=(S.habits||[]).every(Boolean);
+  $('#greetTxt').textContent=late?(n?`${n} thing${n>1?'s':''} to sort, but sleep comes first.`:'All quiet. Time to rest.')
+    :n?`${n} thing${n>1?'s':''} to sort, then one focus.`:t?(hab?'Inbox clear, habits done. One focus left.':'Inbox clear. One focus, then habits.')
+    :hab?'All done today. Rest up.':'Tasks clear. Just your habits left.'}
 
 /* ---- NEXT UP: task + focus timer (end time saved, so it survives a lock or reload) ---- */
 const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
@@ -699,7 +709,7 @@ const ago=t=>{if(!t)return'';const d=Math.floor((Date.now()-t)/864e5);return d<1
 const row=e=>{const el=document.createElement('div');el.className='item';el.innerHTML=`<div class="ic">${I(TYPES[e.type][0])}</div><span class="grow"></span><span class="mini">${ago(e.at)}</span>`;el.querySelector('span').textContent=e.text;return el};
 $('#find').oninput=e=>{const q=e.target.value.trim().toLowerCase(),box=$('#results');box.innerHTML='';if(!q)return;const hits=everything().filter(x=>x.text.toLowerCase().includes(q)).slice(0,6);
   if(!hits.length){box.innerHTML='<div class="mini" style="padding:var(--s2) 0">Nothing yet. Fumio keeps looking as you log.</div>';return}hits.forEach(h=>box.appendChild(row(h)))};
-function renderTimeline(){$('#tlf').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="tag press${k===tlf?' on':''}" data-k="${k}">${v[0]?I(v[0]):''} ${v[1]}</button>`).join('');
+function renderTimeline(){$('#tlf').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="tag press${k===tlf?' on':''}" data-k="${k}">${v[0]?I(v[0]):''}<span>${v[1]}</span></button>`).join('');
   $$('#tlf .tag').forEach(b=>b.onclick=()=>{tlf=b.dataset.k;renderTimeline()});const box=$('#timeline');box.innerHTML='';everything().filter(e=>tlf==='all'||e.type===tlf).slice(0,8).forEach(e=>box.appendChild(row(e)))}
 $('#recap').innerHTML=[['$'+money(Object.values(S.spends).reduce((a,b)=>a+b,0)),'spent'],[S.ideas.length+3,'ideas'],['Good','avg mood'],[Object.values(S.done).filter(Boolean).length+2,'lessons']].map(([b,l])=>`<div><b>${b}</b><span>${l}</span></div>`).join('');
 $('#export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Pocket Tomsville',exported:new Date().toISOString(),data:S},null,2)],{type:'application/json'}),a=document.createElement('a');
