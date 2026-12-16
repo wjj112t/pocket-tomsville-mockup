@@ -414,7 +414,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <div class="card"><div class="lbl">This week</div><div class="week" id="week"></div></div>
     <div class="card" id="setCard"><div class="lbl"><span>Settings</span><span class="mini" id="verTxt"></span></div>
       <label class="item press"><input type="checkbox" id="dimT"><span class="grow">Night dim<div class="mini">Darker, warmer screen for a dark cabin</div></span><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg></div></label>
-      <form id="dForm" class="field" novalidate><input id="dAmt" inputmode="decimal" placeholder="Daily spending budget $" autocomplete="off"><button class="chunk acc press">Set</button></form><div class="hint" id="dHint" aria-live="polite"></div>
+      <form id="dForm" class="field" novalidate><input id="dayAmt" inputmode="decimal" placeholder="Daily spending budget $" autocomplete="off"><button class="chunk acc press">Set</button></form><div class="hint" id="dHint" aria-live="polite"></div>
       <button class="chunk press" id="updT" style="width:100%;margin-top:var(--s2)"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg> Check for update</button></div>
   </section>
 
@@ -526,7 +526,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=3;
+const KEY='pt-app-v1';const PT_V=4;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -1001,8 +1001,8 @@ $('#gForm').onsubmit=e=>{e.preventDefault();const n=$('#gName').value.trim(),t=p
 
 /* ---- daily budget + trip envelope ---- */
 $('#leftOf').textContent='of $'+money(S.daily);
-$('#dForm').onsubmit=e=>{e.preventDefault();const a=parseAmt($('#dAmt').value),h=$('#dHint');if(!a){h.className='hint';h.textContent='Numbers only, like 60';return}
-  const td=new Date().toDateString(),sp=S.items.filter(i=>new Date(i.at).toDateString()===td).reduce((x,i)=>x+i.amt,0);S.daily=a;S.left=Math.max(0,a-sp);autosave();renderLeft();$('#leftOf').textContent='of $'+money(a);h.className='hint ok';h.textContent='✓ $'+money(a)+' a day';$('#dAmt').value=''};
+$('#dForm').onsubmit=e=>{e.preventDefault();const a=parseAmt($('#dayAmt').value),h=$('#dHint');if(!a){h.className='hint';h.textContent='Numbers only, like 60';return}
+  const td=new Date().toDateString(),sp=S.items.filter(i=>new Date(i.at).toDateString()===td).reduce((x,i)=>x+i.amt,0);S.daily=a;S.left=Math.max(0,a-sp);autosave();renderLeft();$('#leftOf').textContent='of $'+money(a);h.className='hint ok';h.textContent='✓ $'+money(a)+' a day';$('#dayAmt').value=''};
 function renderTrip(){const b=$('#tripBody'),t=S.trip;if(!b)return;
   if(!t){$('#tripMeta').textContent='';b.innerHTML=`<div class="mini" style="margin-bottom:var(--s2)">Set a budget for a trip. Every spend you log while it's on counts toward it.</div><form id="tForm" class="field" novalidate style="margin-top:0"><input id="tName" value="Tassie" placeholder="Trip name" autocomplete="off" style="flex:1.1"><input id="tAmt" inputmode="decimal" placeholder="Budget $" style="flex:.9"><button class="chunk acc press">Start</button></form><div class="hint" id="tHint" aria-live="polite"></div>`;
     $('#tForm').onsubmit=e=>{e.preventDefault();const n=$('#tName').value.trim()||'Trip',a=parseAmt($('#tAmt').value);if(!a){$('#tHint').textContent='Budget: numbers only, like 800';return}
