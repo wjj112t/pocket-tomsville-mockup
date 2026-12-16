@@ -255,13 +255,17 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .coach>img,.coach>.ph{width:128px;height:150px;object-fit:contain;object-position:50% 50%;align-self:center}
 .chead{display:flex;align-items:center;gap:var(--s2)}.chead b{font:800 18px ui-rounded,system-ui;color:var(--cc)}.chead .lvb{margin:0}.chead .lvb .i{fill:var(--cc)}
 .cmeta{margin-top:var(--s1)}
-.map{position:relative;overflow-x:auto;scrollbar-width:none;margin:var(--s2) 0 var(--s3);-webkit-mask:linear-gradient(90deg,#000 calc(100% - var(--s5)),transparent)}.map::-webkit-scrollbar{display:none}
+.map{position:relative;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:var(--s2) 0 var(--s3);-webkit-mask:linear-gradient(90deg,#000 calc(100% - var(--s5)),transparent)}.map::-webkit-scrollbar{display:none}
 .map-in{position:relative;height:72px}.map svg.path{position:absolute;inset:0;overflow:visible;pointer-events:none}
-.stone{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;font:800 12px ui-rounded,system-ui;color:var(--ink-2);background:var(--card);border:2px solid rgba(255,255,255,.22);transition:transform .2s var(--spring)}
+.stone{scroll-snap-align:center;position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;font:800 12px ui-rounded,system-ui;color:var(--ink-2);background:var(--card);border:2px solid rgba(255,255,255,.22);transition:transform .2s var(--spring)}
 .stone .i{width:14px;height:14px;stroke-width:3}
 .stone.done{background:var(--cc);border-color:var(--cc);color:#0b1020}
 .stone.next{border-color:var(--cc);color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--cc) 30%,transparent);animation:glow 1.8s ease-in-out infinite}
 .stone.sel{transform:scale(1.18);outline:2px solid #fff;outline-offset:2px}
+#tlf,.shelf,.cats{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.sbar{height:4px;border-radius:999px;background:rgba(255,255,255,.07);margin:var(--s1) 0 var(--s2);overflow:hidden;opacity:.55;transition:opacity .3s}
+.sbar.on{opacity:1}.sbar[hidden]{display:none}
+.sbar i{display:block;height:100%;border-radius:999px;background:var(--cc,var(--acc));transform-origin:0 0;will-change:transform}
 @keyframes glow{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--cc) 12%,transparent)}}
 .cnext{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s3);border-radius:var(--r-in);background:rgba(255,255,255,.06)}
 .cnext .cn-t{flex:1;min-width:0;font:700 14px/1.25 ui-rounded,system-ui}.cnext small{display:block;font:600 11px system-ui;color:var(--ink-2);margin-bottom:2px}
@@ -761,7 +765,7 @@ function renderShelves(){const box=$('#shelves');box.innerHTML='';COACH.forEach(
   go2.onclick=()=>{S.done[title]=!isDone;if(!isDone){logIt('lesson','Finished: '+title);S.studied=S.studied||{};S.studied[id]=Date.now();cheer(c.firstElementChild);const nx=dn.findIndex((v,k)=>!v&&k!==sel);SEL[id]=nx<0?sel:nx}
     autosave();renderShelves();$('#sync').textContent='Synced with the town app · just now';toast(!isDone?`${title} done · also ticked in the town`:`Marked not done`,img||null)};
   const im=c.querySelector('img');if(im&&COACH_HOST[id]){im.dataset.host=COACH_HOST[id];if(KEEP[id])im.dataset.pose=KEEP[id];face(im);if(im.dataset.pose)KEEP[id]=im.dataset.pose}
-  box.appendChild(c);const m=c.querySelector('.map');requestAnimationFrame(()=>{m.scrollLeft=Math.max(0,X(sel)-m.clientWidth/2)})})}
+  box.appendChild(c);const m=c.querySelector('.map');requestAnimationFrame(()=>{const st=m.querySelector('.stone.sel');if(st)m.scrollLeft=st.offsetLeft-m.clientWidth/2})})}
 shuffleTab=(o=>function(tb){o(tb);if(tb==='lessons')$$('#shelves .coach>img[data-host]').forEach(i=>KEEP[i.closest('.coach').dataset.id]=i.dataset.pose)})(shuffleTab);
 
 /* ---- start: restore place ---- */
@@ -787,6 +791,16 @@ function shuffleTab(t){$$(`#s-${t} img[data-host]`).forEach(x=>face(x,true))}
 Object.keys(TAB_HOST).forEach(shuffleTab);
 {const _go=go;go=function(tab,anim){const from=S.tab;_go(tab,anim);if(tab!==from)shuffleTab(tab)}}
 {const _sh=sheet;sheet=function(open,kind){_sh(open,kind);if(open){const h=TAB_HOST[S.tab]||'chika',e=$('#capHost');e.dataset.host=h;face(e,true)}}}
+
+/* Scroll bars for sideways rows (Tom, 16 Dec): thin pill track under each row, faint at rest, bright while scrolling. */
+function sbarFor(sc){let b=sc.nextElementSibling;if(!b||!b.classList.contains('sbar')){b=document.createElement('div');b.className='sbar';b.setAttribute('aria-hidden','true');b.innerHTML='<i></i>';sc.after(b);
+    let t;sc.addEventListener('scroll',()=>{upd(sc,b);b.classList.add('on');clearTimeout(t);t=setTimeout(()=>b.classList.remove('on'),700)},{passive:true})}
+  upd(sc,b)}
+function upd(sc,b){const w=sc.scrollWidth,c=sc.clientWidth;if(!c||w<=c+2){b.hidden=true;return}b.hidden=false;const f=c/w,x=sc.scrollLeft/(w-c);b.firstChild.style.width=(f*100)+'%';b.firstChild.style.transform=`translateX(${x*(1/f-1)*100}%)`}
+function sbars(){$$('.map,#tlf,.shelf,.cats').forEach(sbarFor)}
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;sbars()})}).observe(ph,{childList:true,subtree:true});addEventListener('resize',sbars);sbars()}
+/* map glides to the next bite on each Lessons visit */
+{const _g=go;go=function(tab,anim){_g(tab,anim);if(tab==='lessons')setTimeout(()=>$$('#shelves .coach').forEach(c=>{const m=c.querySelector('.map'),st=c.querySelector('.stone.sel')||c.querySelector('.stone.next');if(m&&st)m.scrollTo({left:st.offsetLeft-m.clientWidth/2,behavior:reduce?'auto':'smooth'})}),HOLD_MS)}}
 /* ===== LIFE (Tom, 16 Dec): chibis react and breathe, sky has life, touch feedback, swipe rows, pull to refresh, milestone bursts. No chibi talking. ===== */
 (function(){
 const hop=el=>{if(!el||reduce)return;el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');setTimeout(()=>el.classList.remove('hop'),600)};
