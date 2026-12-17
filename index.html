@@ -473,10 +473,15 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .lp-case .lp-ex{margin-top:var(--s3);font-style:normal}
 .lp-case .lp-ex b{display:block;font:800 12px ui-rounded,system-ui;color:var(--cc,var(--lessons));margin-bottom:4px;font-style:normal}
 .lp-caseq{margin-top:var(--s4);font:700 15.5px/1.4 ui-rounded,system-ui}
-.lp-task{text-align:left;margin-top:var(--s4);background:rgba(255,255,255,.06);border-radius:18px;padding:var(--s4);border:1.5px dashed var(--cc,var(--lessons))}
-.lp-task p{margin:var(--s2) 0 var(--s3);line-height:1.45}
-#ltask p{margin:var(--s2) 0 var(--s3);line-height:1.45}
-#ltask .row2{display:flex;gap:var(--s2)}#ltask .row2 button{flex:1}
+
+.trtabs{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s2) 0 var(--s3)}
+.trtabs button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.16);background:none;color:inherit;font:700 13px ui-rounded,system-ui}
+.trtabs button.on{background:var(--money,#e0b04a);border-color:transparent;color:#12133a}
+.tr-list{margin-top:var(--s3);display:grid;gap:4px}
+.tr-list>div{display:flex;gap:var(--s2);align-items:baseline;font-size:14px}.tr-list>div span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr-dates{display:flex;gap:var(--s2);margin-top:var(--s3)}.tr-dates label{flex:1;font:700 12px ui-rounded,system-ui;opacity:.8;display:grid;gap:4px}
+.tr-dates input{min-height:40px;border-radius:10px;border:1.5px solid rgba(255,255,255,.16);background:rgba(0,0,0,.15);color:inherit;padding:0 8px;font:14px system-ui;color-scheme:dark}
+.tr-act{display:flex;gap:var(--s2);margin-top:var(--s3)}.tr-act button{flex:1}
 </style>
 </head>
 <body>
@@ -518,7 +523,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <h1>Money</h1><img class="tchibi" id="tMoney" data-host="aurelia" src="img/aurelia-03.png" alt="Aurelia">
     <div class="seg" role="group" aria-label="Money view"><button class="press" data-m="spend" aria-pressed="true">Spending</button><button class="press" data-m="stocks" aria-pressed="false">Stocks</button></div>
     <div id="m-spend">
-    <div class="card" id="tripCard"><div class="lbl"><span>Trip envelope</span><span class="mini" id="tripMeta"></span></div><div id="tripBody"></div></div>
+    <div class="card" id="tripCard"><div class="lbl"><span>Trips</span><span class="mini" id="tripMeta"></span></div><div class="trtabs" id="trTabs" role="tablist" aria-label="Trips"></div><div id="tripBody"></div></div>
     <div class="card"><div class="lbl"><span>Log a spend</span><span style="color:var(--money)">Aurelia</span></div>
       <form id="spendForm" class="field" novalidate style="margin-top:0"><input id="amt" placeholder="coffee 6.50  or  12 lunch with Ana" aria-describedby="amtHint" autocomplete="off" enterkeyhint="done">
         <button class="chunk acc press" id="saveSpend"><span class="swap"><span>Add</span><span class="dn">Adding…</span><span class="dn">Added <svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></span></button></form>
@@ -622,7 +627,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=11;
+const KEY='pt-app-v1';const PT_V=12;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -1099,14 +1104,34 @@ $('#gForm').onsubmit=e=>{e.preventDefault();const n=$('#gName').value.trim(),t=p
 $('#leftOf').textContent='of $'+money(S.daily);
 $('#dForm').onsubmit=e=>{e.preventDefault();const a=parseAmt($('#dayAmt').value),h=$('#dHint');if(!a){h.className='hint';h.textContent='Numbers only, like 60';return}
   const td=new Date().toDateString(),sp=S.items.filter(i=>new Date(i.at).toDateString()===td).reduce((x,i)=>x+i.amt,0);S.daily=a;S.left=Math.max(0,a-sp);autosave();renderLeft();$('#leftOf').textContent='of $'+money(a);h.className='hint ok';h.textContent='✓ $'+money(a)+' a day';$('#dayAmt').value=''};
-function renderTrip(){const b=$('#tripBody'),t=S.trip;if(!b)return;
-  if(!t){$('#tripMeta').textContent='';b.innerHTML=`<div class="mini" style="margin-bottom:var(--s2)">Set a budget for a trip. Every spend you log while it's on counts toward it.</div><form id="tForm" class="field" novalidate style="margin-top:0"><input id="tName" value="Tassie" placeholder="Trip name" autocomplete="off" style="flex:1.1"><input id="tAmt" inputmode="decimal" placeholder="Budget $" style="flex:.9"><button class="chunk acc press">Start</button></form><div class="hint" id="tHint" aria-live="polite"></div>`;
-    $('#tForm').onsubmit=e=>{e.preventDefault();const n=$('#tName').value.trim()||'Trip',a=parseAmt($('#tAmt').value);if(!a){$('#tHint').textContent='Budget: numbers only, like 800';return}
-      S.trip={n,b:a,start:Date.now()};logIt('money',`Started ${n} trip · $${money(a)} budget`);autosave();renderTrip();toast(`${n} envelope started`,'img/aurelia-09.png')};return}
-  const spent=S.items.filter(i=>i.at>=t.start).reduce((a,i)=>a+i.amt,0),left=t.b-spent,f=Math.max(0,Math.min(1,left/t.b)),days=Math.max(1,Math.ceil((Date.now()-t.start)/864e5));
-  $('#tripMeta').textContent=`${t.n} · day ${days}`;
-  b.innerHTML=`<div class="big r num">$${money(Math.max(0,Math.round(left*100)/100))}</div><div class="mini num">${left<0?`Over by $${money(-left)} · `:'left · '}spent $${money(spent)} of $${money(t.b)} · about $${money(Math.round(spent/days))} a day</div><div class="bar1" style="margin-top:var(--s2)"><i style="transform:scaleX(${f})"></i></div><button class="chunk press" id="tEnd" style="width:100%;margin-top:var(--s3)">End trip</button>`;
-  $('#tEnd').onclick=()=>{if(!confirm(`End the ${t.n} envelope? Your spends stay in your log.`))return;logIt('money',`Ended ${t.n} trip · spent $${money(spent)} of $${money(t.b)}`);S.trip=null;autosave();renderTrip()}}
+/* trips as tabs (Tom, 17 Dec): same list as desktop; dates open until he sets them */
+const TRIPS0=[{id:'japan',n:'Japan',s:'2026-11-22',e:'2026-12-03'},{id:'tas',n:'Tasmania',s:'2026-12-17',e:'2026-12-21'},{id:'syd',n:'Sydney',s:'',e:''},{id:'mel',n:'Melbourne (parents)',s:'',e:''},{id:'macau',n:'Macau',s:'2027-01-04',e:'2027-02-05'}];
+if(!S.trips){S.trips=TRIPS0.map(t=>({...t,b:0}));if(S.trip){const t=S.trips.find(x=>x.id==='tas');t.b=S.trip.b;S.trip=null}S.tripsSince=Date.now();S.trSel=null;autosave()}
+const ymd=d=>{const x=new Date(d);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const inTrip=(t,day)=>!!t.s&&t.s<=day&&(!t.e||day<=t.e);
+function tripNow(){const d=ymd(Date.now());return S.trips.find(t=>inTrip(t,d))}
+function tagItems(){const a=tripNow();S.items.forEach(it=>{if(it.trip===undefined&&it.at>=(S.tripsSince||0))it.trip=a?a.id:0})}
+const tripItems=t=>S.items.filter(it=>it.trip===t.id||(it.trip===undefined&&inTrip(t,ymd(it.at))));
+const dShort=s=>{if(!s)return'';const d=new Date(s+'T12:00');return d.toLocaleDateString('en-AU',{day:'numeric',month:'short'})};
+function renderTrip(){const b=$('#tripBody'),tb=$('#trTabs');if(!b||!S.trips)return;tagItems();
+  const now=tripNow();if(!S.trSel||!S.trips.find(t=>t.id===S.trSel))S.trSel=(now||S.trips.find(t=>!t.e||t.e>=ymd(Date.now()))||S.trips[0]).id;
+  tb.innerHTML=S.trips.map(t=>`<button role="tab" class="press${t.id===S.trSel?' on':''}" aria-selected="${t.id===S.trSel}" data-id="${t.id}">${esc(t.n)}${now&&now.id===t.id?' ●':''}</button>`).join('');
+  tb.querySelectorAll('button').forEach(x=>x.onclick=()=>{S.trSel=x.dataset.id;autosave();renderTrip();hap()});
+  const t=S.trips.find(x=>x.id===S.trSel),its=tripItems(t),spent=its.reduce((a,i)=>a+i.amt,0),today=ymd(Date.now());
+  const days=t.s?Math.max(1,Math.round((new Date((t.e&&t.e<today?t.e:today)+'T12:00')-new Date(t.s+'T12:00'))/864e5)+1):1;
+  $('#tripMeta').textContent=t.s?`${dShort(t.s)} to ${t.e?dShort(t.e):'?'}`:'dates open';
+  const left=t.b-spent,f=t.b?Math.max(0,Math.min(1,left/t.b)):0;
+  let h=t.b?`<div class="big r num">$${money(Math.max(0,Math.round(left*100)/100))}</div><div class="mini num">${left<0?`Over by $${money(-left)} · `:'left · '}spent $${money(spent)} of $${money(t.b)}${t.s&&t.s<=today?` · about $${money(Math.round(spent/days))} a day`:''}</div><div class="bar1" style="margin-top:var(--s2)"><i style="transform:scaleX(${f})"></i></div>`
+    :`<div class="big r num">$${money(spent)}</div><div class="mini">spent${t.s&&t.s<=today&&spent?` · about $${money(Math.round(spent/days))} a day`:''}${now&&now.id===t.id?' · new spends count here':''}</div>`;
+  if(its.length)h+=`<div class="tr-list">${its.slice(0,5).map(i=>`<div><span>${esc(i.note)}</span><span class="mini">${dShort(ymd(i.at))}</span><b class="num">$${money(i.amt)}</b></div>`).join('')}${its.length>5?`<div class="mini">+${its.length-5} more</div>`:''}</div>`;
+  h+=`<div class="tr-dates"><label>From<input type="date" id="trS" value="${t.s}"></label><label>To<input type="date" id="trE" value="${t.e}"></label></div>`;
+  h+=`<div class="tr-act">${!t.s||t.s>today?'<button class="chunk acc press" id="trGo">Start today</button>':(!t.e||t.e>=today)&&inTrip(t,today)?'<button class="chunk press" id="trStop">End today</button>':''}<button class="chunk press" id="trB">${t.b?'Change budget':'Set budget'}</button></div><div class="hint" id="tHint" aria-live="polite"></div>`;
+  b.innerHTML=h;
+  const set=(k,v)=>{t[k]=v;if(t.e&&t.s&&t.e<t.s)t.e=t.s;autosave();renderTrip()};
+  $('#trS').onchange=e=>set('s',e.target.value);$('#trE').onchange=e=>set('e',e.target.value);
+  const go=$('#trGo');if(go)go.onclick=()=>{t.s=today;if(t.e&&t.e<today)t.e='';logIt('money',`Started ${t.n} trip`);autosave();renderTrip();toast(`${t.n}: new spends count here`,'img/aurelia-09.png')};
+  const st=$('#trStop');if(st)st.onclick=()=>{t.e=today;logIt('money',`Ended ${t.n} trip · spent $${money(spent)}`);autosave();renderTrip()};
+  $('#trB').onclick=()=>{const v=prompt(`Budget for ${t.n} ($)`,t.b||'');if(v===null)return;const a=v.trim()===''?0:parseAmt(v);if(a===null){$('#tHint').textContent='Budget: numbers only, like 800';return}t.b=a||0;autosave();renderTrip()}}
 {const _l=renderLeft;renderLeft=function(){_l();renderTrip()}}renderTrip();
 
 /* ---- night dim ---- */
@@ -1386,7 +1411,7 @@ function renderRecall(){let card=$('#recall');const now=Date.now(),r=(S.recalls|
     S.recalls=S.recalls.filter(x=>x!==r);autosave();setTimeout(()=>{if(!card.isConnected)return;card.style.transition='opacity .3s';card.style.opacity=0;setTimeout(()=>{card.remove();renderRecall();renderCtn()},320)},ok?2200:4500)}})}
 {const _ctn=renderCtn;renderCtn=function(){_ctn();if(S.pts&&$('#nlC').textContent)$('#nlC').textContent=$('#nlC').textContent.replace(/ · \d+ pts$/,'')+` · ${S.pts} pts`;try{renderRecall()}catch(e){}}}
 
-/* v11 content: coach story, Tasmania card, myth or fact, case study, real-life task */
+/* v11 content: coach story, Tasmania card, myth or fact, case study, */
 {const _card=card;card=function(st){const {les,c}=L,[name]=tInfo(c.teacher);
   if(st.t==='myth')return`<div class="lp-lbl">Myth or fact? · quick round</div><h2>Tap Myth or Fact for each one</h2>${les.myths.map((m,j)=>`<div class="lp-mf" data-j="${j}"><p>${esc(m.s)}</p><div class="lp-mec"><button class="press" data-v="0">Myth</button><button class="press" data-v="1">Fact</button></div><div class="lp-why" hidden></div></div>`).join('')}`;
   if(st.t==='case'){const cs=c.case,lb=['The situation','What they tried','How it went'];return`<div class="lp-lbl">Course case study · tap Next to read on</div><h2>${esc(cs.title)}</h2><div class="lp-case">${cs.cards.map((t,j)=>`<blockquote class="lp-ex"${j>(L.cs||0)?' hidden':''}><b>${lb[j]||''}</b>${esc(t)}</blockquote>`).join('')}</div>${cs.q?`<div class="lp-caseq"${(L.cs||0)<cs.cards.length-1?' hidden':''}>Think: ${esc(cs.q)}</div>`:''}`}
@@ -1407,23 +1432,10 @@ function caseNext(el){const b=el.querySelector('.lp-case .lp-ex[hidden]');if(!b)
     bs.forEach(b=>b.onclick=()=>{if(L.my[j]!=null)return;L.my[j]=+b.dataset.v;mark(+b.dataset.v,!L.review);nav();
       if(Object.keys(L.my).length>=L.les.myths.length){const r=L.les.myths.filter((x,k)=>(L.my[k]===1)===!!x.fact).length;budSay(r===L.les.myths.length?'All right! Sharp.':`${r} of ${L.les.myths.length}. Good to know!`)}
       w.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})})})}
-  if(st.t==='end'&&!L.review&&L.les.task){const {c,n}=L,t=L.les.task,has=(S.ltasks||[]).some(x=>x.c===c.id&&x.n===n);
-    const box=document.createElement('div');box.className='lp-task';box.innerHTML=`<div class="lp-lbl">Try it in real life · +10 tomorrow</div><p></p><button class="chunk acc press" style="width:100%">${has?'Added. I\'ll ask you tomorrow.':'I\'ll try it'}</button>`;
-    box.querySelector('p').textContent=t;const b=box.querySelector('button');b.disabled=has;
-    b.onclick=()=>{const d=new Date();d.setHours(24,0,0,0);S.ltasks=(S.ltasks||[]).filter(x=>!(x.c===c.id&&x.n===n));S.ltasks.push({c:c.id,n,text:t,due:+d});S.ltasks=S.ltasks.slice(-20);
-      logIt('lesson',`Try-it: ${t}`);autosave();b.textContent='Added. I\'ll ask you tomorrow.';b.disabled=true;budSet('yay');budSay('Deal!');hap('MEDIUM')};
-    const sib=el.querySelector('.lp-sib');(sib||el.querySelector('.lp-rc')).before(box)}}}
+}}
 {const _open=openLesson;openLesson=function(c,n,at=0,review=false){_open(c,n,at,review);if(L){L.cs=0;L.my={}}}}
-/* Home: did you try it? */
-function renderTask(){let card=$('#ltask');const now=Date.now(),r=(S.ltasks||[]).find(x=>x.due<=now),c=r&&typeof LES!=='undefined'&&LES&&LES.find(x=>x.id===r.c);
-  if(!r||!c){card&&card.remove();return}
-  if(!card){card=document.createElement('div');card.id='ltask';card.className='card';const t=$('#nlT').closest('.tile').parentElement;t.before(card)}
-  const [name]=tInfo(c.teacher);card.innerHTML=`<div class="lbl"><span>Did you try it?</span><span style="color:var(--lessons)">${esc(name)}</span></div><p></p><div class="row2"><button class="chunk acc press">Did it · +10</button><button class="chunk press">${r.again?'Skip it':'Not yet'}</button></div>`;
-  card.querySelector('p').textContent=r.text;const [y,no]=card.querySelectorAll('button');
-  const done=msg=>{card.querySelector('.row2').innerHTML=`<p style="margin:0">${msg}</p>`;autosave();setTimeout(()=>{if(!card.isConnected)return;card.style.transition='opacity .3s';card.style.opacity=0;setTimeout(()=>{card.remove();renderTask();renderCtn()},320)},1800)};
-  y.onclick=()=>{S.ltasks=S.ltasks.filter(x=>x!==r);S.pts=(S.pts||0)+10;logIt('lesson',`Did it: ${r.text}`);hap('MEDIUM');done('Nice one! +10 points.')};
-  no.onclick=()=>{if(r.again){S.ltasks=S.ltasks.filter(x=>x!==r);done('No worries, skipped.')}else{const d=new Date();d.setHours(24,0,0,0);r.due=+d;r.again=1;done('Okay, I\'ll ask again tomorrow.')}}}
-{const _rr=renderRecall;renderRecall=function(){_rr();try{renderTask()}catch(e){}}}
+/* real-life task dropped (Tom, 17 Dec): clear old ones */
+if(S.ltasks){delete S.ltasks;autosave()}
 </script>
 </body>
 </html>
