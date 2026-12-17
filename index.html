@@ -482,6 +482,23 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 .tr-dates{display:flex;gap:var(--s2);margin-top:var(--s3)}.tr-dates label{flex:1;font:700 12px ui-rounded,system-ui;opacity:.8;display:grid;gap:4px}
 .tr-dates input{min-height:40px;border-radius:10px;border:1.5px solid rgba(255,255,255,.16);background:rgba(0,0,0,.15);color:inherit;padding:0 8px;font:14px system-ui;color-scheme:dark}
 .tr-act{display:flex;gap:var(--s2);margin-top:var(--s3)}.tr-act button{flex:1}
+
+/* progress bar v13: current step glows, grows, liquid stretch + gentle pulse */
+.lp-bars{align-items:center;height:12px}
+.lp-bars i{flex:1 1 0;height:4px;border-radius:4px;overflow:visible;transition:flex-grow .55s cubic-bezier(.34,1.56,.64,1),height .45s cubic-bezier(.34,1.56,.64,1),background-color .3s,box-shadow .45s}
+.lp-bars i::after{display:none}
+.lp-bars i.done{background:var(--cc,var(--lessons))}
+.lp-bars i.cur{flex-grow:2.6;height:9px;background:var(--cc,var(--lessons));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--cc,#7fb2ff) 55%,#fff),0 0 12px 2px color-mix(in srgb,var(--cc,#7fb2ff) 65%,transparent);animation:barPulse 2.4s ease-in-out .6s infinite}
+@keyframes barPulse{50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--cc,#7fb2ff) 75%,#fff),0 0 20px 5px color-mix(in srgb,var(--cc,#7fb2ff) 75%,transparent)}}
+@media (prefers-reduced-motion:reduce){.lp-bars i{transition:none}.lp-bars i.cur{animation:none}}
+.lp-k{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+
+.sos .lbl{margin-bottom:var(--s2)}
+.sos-row{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:52px;padding:6px 0;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);color:inherit;text-align:left;font:inherit}
+.sos-row:first-of-type{border-top:0}
+.sos-row img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;background:rgba(255,255,255,.08);flex:none}
+.sos-row b{display:block;font:700 15px/1.3 ui-rounded,system-ui}.sos-row small{opacity:.7;font-size:12.5px}
+.sos-row .ok{margin-left:auto;flex:none;font-size:12px;opacity:.7}
 </style>
 </head>
 <body>
@@ -579,6 +596,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
   <section class="screen" id="s-lessons" aria-label="Lessons" hidden><div class="tbg" aria-hidden="true"></div>
     <h1>Lessons</h1>
     <div class="sync" id="sync">Saved on this phone · works offline</div>
+    <div class="card sos" id="sos" hidden></div>
     <div class="card" id="ctn"><div class="lbl"><span id="ctnK">Next bite · 5 min</span><span id="ctnN" style="color:var(--lessons)"></span></div>
       <div class="row"><img class="host" id="ctnImg" alt=""><div class="grow"><b class="r" id="ctnC">Loading lessons…</b><div class="mini" id="ctnT"></div></div><div class="ring" id="lessonRing" style="--p:0" data-t=""></div></div>
       <button class="chunk acc press" id="ctnGo" style="width:100%;margin-top:var(--s3)"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Start</button></div>
@@ -627,7 +645,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=12;
+const KEY='pt-app-v1';const PT_V=13;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -1223,7 +1241,7 @@ function card(st){const {les,c}=L,[name]=tInfo(c.teacher),k=L.steps.filter(x=>x.
     if(s.bullets)h+=`<ul class="lp-ul">${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
     if(s.flow)h+=`<div class="lp-flow">${s.flow.map(b=>`<div>${esc(b)}</div>`).join('')}</div>`;
     if(s.chart){const mx=Math.max(...s.chart.values,1);h+=`<div class="lp-chart">${s.chart.labels.map((l,j)=>`<div class="r1"><span>${esc(l)}</span><div class="tr"><i style="width:${s.chart.values[j]/mx*100}%;animation-delay:${j*80}ms"></i></div><b class="num">${esc(s.chart.values[j])}</b></div>`).join('')}<div class="mini">${esc(s.chart.unit)}${s.chart.caption?' · '+esc(s.chart.caption):''}</div></div>`}
-    if(s.compare){const cp=s.compare;h+=`<table class="lp-cmp"><tr><th>${esc(cp.left)}</th><th>${esc(cp.right)}</th></tr>${cp.rows.map(r=>{const a=Array.isArray(r)?r:[r.left,r.right];return`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`}).join('')}</table>`}
+    if(s.compare){const cp=s.compare;h+=`<table class="lp-cmp"><tr><th>${esc(cp.left)}</th><th>${esc(cp.right)}</th></tr>${cp.rows.map(r=>{const a=Array.isArray(r)?r:[r.a??r.left,r.b??r.right];return`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`}).join('')}</table>`}
     if(s.example)h+=`<blockquote class="lp-ex">${esc(s.example)}</blockquote>`}
   else if(st.t==='terms')h=`<div class="lp-lbl">Key terms</div><h2>Words to keep</h2><div class="lp-terms">${les.terms.map(t=>`<div><b>${esc(t.term)}</b><span>${esc(t.meaning)}</span></div>`).join('')}</div>`;
   else if(st.t==='quiz'){const q=les.quiz[st.i];h=`<div class="lp-lbl">Quick check ${st.i+1} of ${les.quiz.length}</div><h2>${esc(q.q)}</h2><div class="lp-opts">${q.options.map((o,j)=>`<button class="lp-opt press" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="lp-why" hidden></div>`}
@@ -1245,9 +1263,9 @@ function show(dir){const st=L.steps[L.i],stage=$('#lpStage'),old=stage.querySele
   if(old){old.classList.add('gone',dir<0?'out-r':'out-l');setTimeout(()=>old.remove(),reduce?0:330)}
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('in-r','in-l')));
   const im=el.querySelector('.lp-coach img,.lp-big');if(im){coachImg(im,L.c.teacher,st.t==='end'?'pleased':st.s&&st.s.expr);if(!reduce){im.classList.remove('hop');void im.offsetWidth;im.classList.add('hop')}}
-  $$('#lpBars i').forEach((b,k)=>b.style.setProperty('--f',k<L.i?1:k===L.i?.5:0));
+  $$('#lpBars i').forEach((b,k)=>{b.classList.toggle('done',k<L.i);b.classList.toggle('cur',k===L.i)});
   const [name]=tInfo(L.c.teacher);$('#lpK').textContent=`${name} · ${L.c.units[L.n-1]}`;
-  if(st.t==='end'){$$('#lpBars i').forEach(b=>b.style.setProperty('--f',1));
+  if(st.t==='end'){$$('#lpBars i').forEach(b=>{b.classList.add('done');b.classList.remove('cur')});
     if(!L.review&&!reduce){const r=el.querySelector('.lp-big').getBoundingClientRect(),p=ph.getBoundingClientRect();setTimeout(()=>confetti(r.left-p.left+r.width/2,r.top-p.top+40),250);hap('MEDIUM')}}
   else if(!L.review){S.lpos={c:L.c.id,n:L.n,s:L.i};autosave()}
   el.querySelectorAll('.lp-opt').forEach(b=>b.onclick=()=>answer(st,b,el));
@@ -1436,6 +1454,14 @@ function caseNext(el){const b=el.querySelector('.lp-case .lp-ex[hidden]');if(!b)
 {const _open=openLesson;openLesson=function(c,n,at=0,review=false){_open(c,n,at,review);if(L){L.cs=0;L.my={}}}}
 /* real-life task dropped (Tom, 17 Dec): clear old ones */
 if(S.ltasks){delete S.ltasks;autosave()}
+
+/* SOS lessons (Tom, 17 Dec): one tap from the top of Lessons when insecurity hits */
+function renderSOS(){const box=$('#sos');if(!box||!LES)return;const list=LES.filter(c=>c.id.startsWith('sos_'));if(!list.length){box.hidden=true;return}box.hidden=false;
+  box.innerHTML='<div class="lbl"><span>Rough moment? Quick help</span><span class="mini">5 min each</span></div>';
+  list.forEach(c=>{const [name]=tInfo(c.teacher),b=document.createElement('button');b.className='sos-row press';
+    b.innerHTML=`<img alt=""><span><b></b><small></small></span>${S.lp[lkey(c,1)]?'<span class="ok">done</span>':''}`;b.querySelector('img').src=avatar(c.teacher);
+    b.querySelector('b').textContent=c.title.replace(/^SOS:\s*/,'');b.querySelector('small').textContent=name;b.onclick=()=>{hap();openLesson(c,'1')};box.appendChild(b)})}
+{const _rs=renderShelves;renderShelves=function(){_rs();try{renderSOS()}catch(e){}}}
 </script>
 </body>
 </html>
