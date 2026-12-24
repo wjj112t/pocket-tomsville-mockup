@@ -696,7 +696,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=15;
+const KEY='pt-app-v1';const PT_V=16;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],hab:[{k:'walk',l:'Walk'},{k:'lesson',l:'Lesson'},{k:'idea',l:'Idea'}],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},st:{r:{},rules:[]},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -998,6 +998,7 @@ addEventListener('resize',()=>movePill($('.tab[aria-current]'),false));
 var TAB_HOST={home:'gioia',money:'aurelia',journal:'chika',lessons:'chika'};
 var POOL={gioia:{day:['01','02','07','09','10','11'],night:['03','05','10'],busy:['12','06','08'],done:['04','09','02']},
   aurelia:{ok:['02','04','08','11','12'],night:['03','05','10'],low:['01','07','09'],stocks:['02','04','06','11'],done:['04','10','12']},
+  dao:{day:['05','10','11','12'],done:['06','02','11']},mercer:{day:['02','06','11','12'],done:['06','08','10']},ventura:{day:['01','02','06','09'],done:['11','04','01']},
   bayan:{day:['01','02','03','07','08'],done:['02','04']},iris:{day:['01','03','04','05','07','09'],done:['02','04']},kokoro:{day:['02','05','07','10','12'],done:['02','10','12']},
   chika:{day:['02','03','06','08','09','11','12','04'],night:['05','11','06'],done:['12','08','09']}};
 function hostNight(){const h=new Date().getHours();return h>=23||h<6}
@@ -1197,7 +1198,7 @@ var TEACH={ada:['Chika','img/chika-face.png','#7fb2ff','chika'],penny:['Aurelia'
   ledger:['Fumio','img/ledger-pleased.png','#6f86c9'],rumi:['Rumi','img/rumi-neutral.png','#d99aa8'],vera:['Iris','img/vera-neutral.png','#b48cff','iris'],sati:['Sati','img/sati-neutral.png','#e8e4da'],
   wil:['Wil','img/wil-neutral.png','#d8b36a'],ritu:['Ritu','img/ritu-neutral.png','#c9ccd6'],juno:['Nayeli','img/juno-neutral.png','#a57ee8'],tess:['Bayan','img/tess-neutral.png','#ff9f7a','bayan'],
   sol:['Hikma','img/sol-neutral.png','#f0c36a'],mira:['Salma','img/mira-neutral.png','#7fd1a8'],kokoro:['Kokoro','img/kokoro-neutral.png','#ff8fb1','kokoro'],kai:['Jasper','img/kai-neutral.png','#8fc7ff'],
-  dex:['Mercer','','#c79a6a'],rio:['Kenzo','','#7fbf7f'],ventura:['Ventura','','#e7a35c'],ren:['Dao','','#9bc53d']};
+  dex:['Mercer','img/mercer-face.png','#c79a6a','mercer'],rio:['Kenzo','','#7fbf7f'],ventura:['Ventura','img/ventura-face.png','#e7a35c','ventura'],ren:['Dao','img/dao-face.png','#9bc53d','dao']};
 function tInfo(t){return TEACH[t]||[t,'','#7fb2ff']}
 function avatar(t){const [n,img,col]=tInfo(t);if(img)return img;return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><circle cx="48" cy="52" r="38" fill="${col}"/><text x="48" y="66" text-anchor="middle" font-family="system-ui" font-weight="800" font-size="40" fill="#12133a">${n[0]}</text></svg>`)}
 function coachImg(im,t,expr){const [,,,host]=tInfo(t);if(host&&POOL[host]){const pp=POOL[host],list=/pleas|laugh|happy|excit|proud/.test(expr||'')?pp.done:(pp.day||pp.ok);
@@ -1371,6 +1372,9 @@ var BUD={chika:{teach:['03','08','09','02','04'],ask:['03','02','08'],terms:['09
   aurelia:{teach:['02','04','08','12'],ask:['03','06','11'],terms:['03','04'],right:['02','04','08'],wrong:['01','06','07','09'],yay:['02','04','10']},
   gioia:{teach:['02','07','09','11'],ask:['01','10','11'],terms:['01','11'],right:['02','04','07'],wrong:['06','08','12'],yay:['02','04','07']},
   bayan:{teach:['01','03','07','08'],ask:['01','03','08'],terms:['07','08'],right:['02','04'],wrong:['06','09','10','12'],yay:['02','04']},
+  dao:{teach:['05','11','12','10'],ask:['03','12','09'],terms:['07','12'],right:['11','06','02'],wrong:['01','03','08'],yay:['06','02','11']},
+  mercer:{teach:['12','02','06','11'],ask:['09','04','12'],terms:['05','09'],right:['06','02','08'],wrong:['01','03','04'],yay:['06','08','10']},
+  ventura:{teach:['01','06','02','09'],ask:['08','06','05'],terms:['12','05'],right:['01','11','04'],wrong:['07','03','10'],yay:['11','04','01']},
   iris:{teach:['01','03','04','07','09'],ask:['01','03','09'],terms:['04','07'],right:['01','02'],wrong:['06','08','10','12'],yay:['02','04']},
   kokoro:{teach:['02','07','10','11','12'],ask:['05','07','09'],terms:['10','12'],right:['02','04','10','12'],wrong:['01','06','08'],yay:['02','10','12']}};
 function budHost(){const h=tInfo(L.c.teacher)[3];return BUD[h]?h:'chika'}
