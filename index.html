@@ -28,10 +28,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .phone{position:relative;width:390px;height:844px;max-width:100vw;border-radius:var(--r-phone);overflow:hidden;border:10px solid #1b1d26;background:#1b1e4a;isolation:isolate}
 .phone::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 6%,rgba(255,255,255,0.7) 0 1px,transparent 1.6px),radial-gradient(circle at 28% 12%,rgba(255,255,255,0.45) 0 1px,transparent 1.6px),radial-gradient(circle at 47% 4%,rgba(255,255,255,0.6) 0 1px,transparent 1.6px),radial-gradient(circle at 63% 10%,rgba(255,255,255,0.4) 0 1px,transparent 1.6px),radial-gradient(circle at 81% 7%,rgba(255,255,255,0.65) 0 1px,transparent 1.6px),radial-gradient(circle at 90% 16%,rgba(255,255,255,0.35) 0 1px,transparent 1.6px),radial-gradient(circle at 36% 20%,rgba(255,255,255,0.3) 0 1px,transparent 1.6px),radial-gradient(circle at 71% 22%,rgba(255,255,255,0.3) 0 1px,transparent 1.6px),radial-gradient(circle at 20% 26%,rgba(255,255,255,0.25) 0 1px,transparent 1.6px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px} /* grain: static, ~5% */
 /* pastel dusk sky: time of evening shifts per tab (home earliest, lessons latest) */
-.phone{--tc:#1b1e4a}.phone[data-tab=money]{--tc:#191b46}.phone[data-tab=journal]{--tc:#161842}.phone[data-tab=lessons],.phone[data-tab=second]{--tc:#12133a}
+.phone{--tc:#1b1e4a}.phone[data-tab=money]{--tc:#191b46}.phone[data-tab=journal]{--tc:#161842}.phone[data-tab=lessons],.phone[data-tab=second],.phone[data-tab=reels]{--tc:#12133a}
 .sky{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:var(--noise) 0 0/64px,linear-gradient(180deg,#1b1e4a 8%,#4a3a7a 47%,#b86e9a 80%,#f2a48a 104%)}
 .sky::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#12133a 8%,#322a66 47%,#754a7e 80%,#ad6a7c 104%);opacity:0;transition:opacity .8s}
-.phone[data-tab=money] .sky::after{opacity:.3}.phone[data-tab=journal] .sky::after{opacity:.6}.phone[data-tab=lessons] .sky::after,.phone[data-tab=second] .sky::after{opacity:1}
+.phone[data-tab=money] .sky::after{opacity:.3}.phone[data-tab=journal] .sky::after{opacity:.6}.phone[data-tab=lessons] .sky::after,.phone[data-tab=second] .sky::after,.phone[data-tab=reels] .sky::after{opacity:1}
 .sky b{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,236,.15),transparent)}
 .sky i{position:absolute;left:-14%;right:-14%;bottom:-13%;height:63%;background:radial-gradient(50% 60% at 50% 100%,rgba(255,214,170,.55),rgba(255,170,150,.18) 55%,transparent 75%)}
 .tfade{position:absolute;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + var(--s4));z-index:5;pointer-events:none;background:linear-gradient(var(--tc) 60%,transparent)}
@@ -177,10 +177,10 @@ input[type=checkbox]:checked::after{scale:1}
 
 /* tab bar: B1 glass, B2 stretchy pill, B5 gooey + */
 .open-sheet .bar{z-index:9}
-.bar{position:absolute;left:var(--s3);right:var(--s3);bottom:calc(var(--s4) + env(safe-area-inset-bottom));height:68px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%),rgba(26,34,74,.6);
-  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;z-index:6;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 32px rgba(8,10,30,.45)}
+.bar{position:absolute;left:var(--s3);right:var(--s3);bottom:calc(var(--s4) + env(safe-area-inset-bottom));height:68px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%),rgba(44,48,98,.95);
+  border:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:repeat(2,1fr) 74px repeat(2,1fr);align-items:center;z-index:6;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 32px rgba(8,10,30,.45)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(26,34,74,.94)}}
-.pill{position:absolute;top:var(--s2);height:52px;left:0;width:60px;border-radius:999px;background:var(--pc,var(--home));opacity:.24;pointer-events:none;transition:left .38s var(--spring),width .38s var(--spring),background .3s}
+.pill{position:absolute;top:var(--s2);height:52px;left:0;width:60px;border-radius:999px;background:var(--pc,var(--home));opacity:.24;pointer-events:none;transition:transform .32s var(--spring),background .3s}
 .tab{position:relative;height:100%;display:grid;place-content:center;justify-items:center;gap:var(--s1);font:700 10.5px ui-rounded,system-ui;color:var(--ink-2)}
 .tab .e{line-height:1;transition:transform .3s var(--spring)}
 .tab[aria-current=page]{color:var(--ink)}.tab[aria-current=page] .e{transform:scale(1.12)}
@@ -188,13 +188,13 @@ input[type=checkbox]:checked::after{scale:1}
 .plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:4px;border-radius:999px;background:#06201c;translate:-50% -50%;transition:rotate .22s var(--enter)}
 .plus::after{rotate:90deg}
 .open .plus::before,.plus.x-on::before{rotate:45deg}.open .plus::after,.plus.x-on::after{rotate:135deg}
-.goo{position:absolute;left:0;right:0;bottom:calc(var(--s4) + 6px);height:280px;z-index:5;pointer-events:none}.open .goo,.melting .goo{filter:url(#goo)}
+.goo{position:absolute;left:0;right:0;bottom:calc(var(--s4) + 6px);height:280px;z-index:5;pointer-events:none}
 .blob{opacity:0;position:absolute;left:50%;bottom:10px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:var(--acc);transition:transform .42s var(--spring);transition-delay:calc(var(--i)*35ms)}
 .acts{position:absolute;left:0;right:0;bottom:calc(var(--s4) + 6px);height:280px;z-index:7;pointer-events:none}
 .act{position:absolute;left:50%;bottom:10px;width:58px;height:58px;margin-left:-29px;border-radius:50%;display:grid;place-items:center;background:#25336a;color:var(--ink);opacity:0;
   transition:transform .42s var(--spring),opacity .2s;transition-delay:calc(var(--i)*35ms)}
 .act span{position:absolute;top:62px;font:700 11px ui-rounded,system-ui;white-space:nowrap}
-.open .acts{pointer-events:auto}.open .act{opacity:1}
+.open .act{opacity:1;pointer-events:auto}
 .open .blob{opacity:1}
 .open .blob,.open .act{transform:translate(var(--x),var(--y))}
 .melting .blob,.melting .act{transition-delay:calc((4 - var(--i))*30ms);transition-duration:.34s}.melting .act{opacity:0;transition:transform .3s cubic-bezier(.5,0,.75,0),opacity .12s}
@@ -516,8 +516,6 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
 /* Second Take */
 :root{--second:#ff9fb0}
-.bar{grid-template-columns:3fr 3fr 74px 2fr 2fr 2fr}
-.bar .tab{font-size:10px;min-width:0;white-space:nowrap}
 #st{--cc:var(--second);background:linear-gradient(180deg,#141233,#2b1c47)}
 .st-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:var(--s4)}
 .st-body h2{font:800 22px/1.2 ui-rounded,system-ui;color:#fff;margin:var(--s2) 0 var(--s3)}
@@ -540,14 +538,23 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
 
 /* From my reels */
 #rl{--cc:var(--lessons)}
+.rl-i{display:flex;width:100%;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) 0;text-align:left;color:var(--ink);border-top:1px solid rgba(255,255,255,.1)}.rl-i:first-child{border-top:0}
+.rl-i span{flex:1;min-width:0}.rl-i b{display:block;font:800 15px/1.25 ui-rounded,system-ui}.rl-i small{font-size:12.5px;color:var(--ink-2)}.rl-i .i{flex:none;width:18px;height:18px;rotate:-90deg;color:var(--ink-2)}
 #rlBody .lp-gq{margin:var(--s4) 0 var(--s2)}
 #rlBody .st-set{margin:0;font-size:16.5px}
 .rl-a{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s2);font:800 14px ui-rounded,system-ui;color:var(--cc)}
+
+/* Learn pill: bounces up out of the Learn tab */
+.lrn{position:absolute;right:var(--s3);bottom:calc(var(--s4) + env(safe-area-inset-bottom) + 68px + var(--s2));z-index:6;display:flex;gap:var(--s1);padding:6px;border-radius:999px;background:#2c3062;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 32px rgba(8,10,30,.45);transform-origin:calc(100% - 44px) calc(100% + 24px);transform:translateY(16px) scale(.3);opacity:0;visibility:hidden;transition:transform .2s cubic-bezier(.4,0,1,1),opacity .14s,visibility 0s .2s}
+.lrn.on{transform:none;opacity:1;visibility:visible;transition:transform .42s cubic-bezier(.3,1.5,.5,1),opacity .12s}
+.lrn button{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 var(--s3);border-radius:999px;font:800 14px ui-rounded,system-ui;color:var(--ink-2);white-space:nowrap}.lrn .i{width:20px;height:20px}
+.lrn [aria-current]{background:color-mix(in srgb,var(--lessons) 28%,transparent);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.lrn,.lrn.on{transform:none;transition:opacity .12s}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18M6 6l9-3 1 3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-tray" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l1.5-5M14 8l1.5-5"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M8 11l4-3 3 3 3 1M12 8l-1 7"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-take" viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H9l-4 3.5V14a3 3 0 0 1-1-2.200z"/><path d="M20.500 10.500v6a2 2 0 0 1-2 2H12"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol><symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M8 20v-3M16 20v-3"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol><symbol id="i-ledger" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></symbol><symbol id="i-pick" viewBox="0 0 24 24"><path d="M12 21C7 16 4 11 4 7.5 4 5 6.5 3 12 3s8 2 8 4.5C20 11 17 16 12 21z"/><path d="M9.5 8.5h5"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4C11 4 6 9 6 18l-2 2M6 18c8 0 12-5 14-14M9 15h5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-f1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 16.5c2.5-2.5 5.5-2.5 8 0"/></symbol><symbol id="i-f2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 16c2-1.3 5-1.3 7 0"/></symbol><symbol id="i-f3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 15h7"/></symbol><symbol id="i-f4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 14.5c2 1.5 5 1.5 7 0"/></symbol><symbol id="i-f5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 14c2 3.2 6 3.2 8 0"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18M6 6l9-3 1 3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-tray" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l1.5-5M14 8l1.5-5"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M8 11l4-3 3 3 3 1M12 8l-1 7"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-take" viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H9l-4 3.5V14a3 3 0 0 1-1-2.200z"/><path d="M20.500 10.500v6a2 2 0 0 1-2 2H12"/></symbol><symbol id="i-reel" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3.5"/><path d="M10.500 9l4.500 3-4.500 3z"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol><symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M8 20v-3M16 20v-3"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol><symbol id="i-ledger" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></symbol><symbol id="i-pick" viewBox="0 0 24 24"><path d="M12 21C7 16 4 11 4 7.5 4 5 6.5 3 12 3s8 2 8 4.5C20 11 17 16 12 21z"/><path d="M9.5 8.5h5"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4C11 4 6 9 6 18l-2 2M6 18c8 0 12-5 14-14M9 15h5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-f1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 16.5c2.5-2.5 5.5-2.5 8 0"/></symbol><symbol id="i-f2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 16c2-1.3 5-1.3 7 0"/></symbol><symbol id="i-f3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 15h7"/></symbol><symbol id="i-f4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8.5 14.5c2 1.5 5 1.5 7 0"/></symbol><symbol id="i-f5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01" stroke-width="3"/><path d="M8 14c2 3.2 6 3.2 8 0"/></symbol></svg>
 <div>
 <div class="phone" id="ph" data-tab="home"><div class="sky" aria-hidden="true"><i></i></div>
   <div class="tfade" aria-hidden="true"></div><div class="notch"></div>
@@ -643,7 +650,6 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <div class="card sos" id="sos" hidden></div>
     <div class="card pk" id="ctn" hidden><div class="lbl">Continue where you left off</div><div class="row"><img class="host" alt=""><span class="pk-t"><b></b><small></small></span><button class="cstart press"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Resume</button></div></div>
     <div class="card pk" id="pick"><div class="lbl"><span>Today's pick</span><button class="hab-ed" id="pickSh">Shuffle</button></div><div class="row"><img class="host" alt=""><span class="pk-t"><b>Loading lessons…</b><small></small></span><button class="cstart press" id="pickGo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Start</button></div></div>
-    <div class="card pk" id="reels"><div class="row"><span class="pk-t"><b>From my reels</b><small id="rlS"></small></span><button class="cstart press" id="rlGo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Review</button></div></div>
     <div class="ctabs" id="ctabs" role="tablist" aria-label="Coaches"><i class="cind" id="cind"></i></div>
     <div id="shelves"></div>
   </section>
@@ -661,6 +667,13 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <div class="lp-nav"><button class="chunk acc press" id="stNext">Next</button></div>
   </div>
 
+  <!-- REELS -->
+  <section class="screen" id="s-reels" aria-label="Reels" hidden><div class="tbg" aria-hidden="true"></div>
+    <h1>Reels</h1>
+    <div class="sync">Short lessons from your saved reels</div>
+    <div class="card pk" id="reels"><div class="row"><span class="pk-t"><b>Today's review</b><small id="rlS"></small></span><button class="cstart press" id="rlGo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Review</button></div></div>
+    <div class="card"><div class="lbl"><span>All cards</span><span class="mini num" id="rlN"></span></div><div id="rlAll"></div></div>
+  </section>
   <div class="lp" id="rl" hidden role="dialog" aria-modal="true" aria-label="Reel cards">
     <div class="lp-bars" id="rlBars"></div>
     <div class="lp-top"><span class="lp-k" id="rlK"></span><button class="lp-x press" id="rlX" aria-label="Close reel cards">×</button></div>
@@ -675,7 +688,7 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <div class="lp-nav" id="lpNav"><button class="ghost press" id="lpBack">Back</button><button class="chunk acc press" id="lpNext">Next</button></div>
   </div>
   <div class="scrim" id="scrim"></div>
-  <div class="goo" aria-hidden="true"><i class="blob" style="--i:0;--x:-124px;--y:-96px"></i><i class="blob" style="--i:1;--x:-68px;--y:-168px"></i><i class="blob" style="--i:2;--x:0px;--y:-196px"></i><i class="blob" style="--i:3;--x:68px;--y:-168px"></i><i class="blob" style="--i:4;--x:124px;--y:-96px"></i></div>
+
   <div class="acts" id="acts">
     <button class="act" style="--i:0;--x:-124px;--y:-96px" data-a="idea"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg><span>Idea</span></button>
     <button class="act" style="--i:1;--x:-68px;--y:-168px" data-a="refl"><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg><span>Reflect</span></button>
@@ -696,9 +709,9 @@ canvas.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
     <button class="tab press" data-t="money" data-c="var(--money)"><span class="e"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></span>Money</button>
     <div><button class="plus press" id="plus" aria-label="Quick capture" aria-expanded="false"></button></div>
     <button class="tab press" data-t="journal" data-c="var(--journal)"><span class="e"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>Journal</button>
-    <button class="tab press" data-t="lessons" data-c="var(--lessons)"><span class="e"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span>Lessons</button>
-    <button class="tab press" data-t="second" data-c="var(--second)"><span class="e"><svg class="i" aria-hidden="true"><use href="#i-take"/></svg></span>2nd Take</button>
+    <button class="tab press" id="learn" data-t="learn" data-c="var(--lessons)" aria-expanded="false" aria-controls="lrn"><span class="e"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span>Learn</button>
   </nav>
+  <div class="lrn" id="lrn" role="group" aria-label="Learn pages"><button class="press" data-l="lessons"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>Lessons</button><button class="press" data-l="second"><svg class="i" aria-hidden="true"><use href="#i-take"/></svg>2nd Take</button><button class="press" data-l="reels"><svg class="i" aria-hidden="true"><use href="#i-reel"/></svg>Reels</button></div>
 </div>
 <p class="note">Pocket Tomsville. Try: tabs, + menu, log a spend (type letters to see validation), tick habits, × an Inbox item then Undo, answer the lesson quiz, write a reflection and reload (it comes back). Numbers are examples.</p>
 </div>
@@ -710,7 +723,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>{n=Math.round(n*100)/100;return new Intl.NumberFormat('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
 
 /* ---- breakers kit: autosave + save on hide + restore + resume check ---- */
-const KEY='pt-app-v1';const PT_V=17;
+const KEY='pt-app-v1';const PT_V=18;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
   set(v){try{localStorage.setItem(KEY+'.tmp',JSON.stringify(v));localStorage.setItem(KEY,JSON.stringify(v));localStorage.removeItem(KEY+'.tmp')}catch(e){}}};
 const DEF={v:1,tab:'home',left:60,daily:60,day:'',wk:'',inbox:[],tasks:[],tDur:1500,tLeft:1500,tEnd:null,habits:[0,0,0],hab:[{k:'walk',l:'Walk'},{k:'lesson',l:'Lesson'},{k:'idea',l:'Idea'}],bond:10,ideas:[],watch:[],held:'',per:30,done:{},log:[],board:'App',refl:'',mood:-1,cap:'',lesson:0,spends:{Coffee:0,Food:0,Shop:0,Transport:0,Other:0},items:[],last:Date.now(),scroll:{},hold:[],goals:[],lp:{},st:{r:{},rules:[]},lpos:null,trip:null,dim:0,moods:{},refls:[],studied:{}};
@@ -745,21 +758,19 @@ function confetti(x,y){if(reduce)return;const c=document.createElement('canvas')
     if(t-t0<1400)requestAnimationFrame(f);else c.remove()})(t0)}
 
 /* ---- tabs: B2 stretchy pill + B8 slide direction + restore place ---- */
-const order=['home','money','journal','lessons','second'];
-function movePill(btn,stretch){const p=$('#pill'),b=$('#bar').getBoundingClientRect(),L=btn.offsetLeft+(btn.offsetWidth-60)/2;
-  p.style.setProperty('--pc',btn.dataset.c);
-  if(stretch&&!reduce){const cur=parseFloat(p.style.left)||L;const lo=Math.min(cur,L),hi=Math.max(cur,L)+60;p.style.left=lo+'px';p.style.width=(hi-lo)+'px';setTimeout(()=>{p.style.left=L+'px';p.style.width='60px'},150)}
-  else{p.style.left=L+'px';p.style.width='60px'}}
+const order=['home','money','journal','lessons','second','reels'],LEARN=['lessons','second','reels'],barTab=t=>LEARN.includes(t)?'learn':t;
+function movePill(btn,anim){const p=$('#pill');p.style.setProperty('--pc',btn.dataset.c);p.style.transition=anim&&!reduce?'':'none';p.style.transform=`translateX(${btn.offsetLeft+(btn.offsetWidth-60)/2}px)`}
 function go(tab,anim=true){$('.walker')?._done();const from=S.tab,sc=$('#s-'+from);if(sc)S.scroll[from]=sc.scrollTop;
   const dir=order.indexOf(tab)>order.indexOf(from)?1:-1;
   $$('.screen').forEach(s=>{const on=s.id==='s-'+tab;if(on){s.hidden=false;if(anim&&from!==tab){s.classList.add(dir>0?'out-r':'out-l');requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove('out-r','out-l')))}s.scrollTop=S.scroll[tab]||0}
     else if(!s.hidden){if(anim){s.classList.add(dir>0?'out-l':'out-r');setTimeout(()=>{s.hidden=true;s.classList.remove('out-l','out-r')},260)}else s.hidden=true}});
-  $$('.tab').forEach(b=>{if(b.dataset.t===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  ph.dataset.tab=tab;movePill($(`.tab[data-t=${tab}]`),anim);S.tab=tab;autosave();
+  $$('.tab').forEach(b=>{if(b.dataset.t===barTab(tab))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $$('#lrn button').forEach(b=>{if(b.dataset.l===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(LEARN.includes(tab))S.learn=tab;else learn(false);
+  ph.dataset.tab=tab;movePill($(`.tab[data-t=${barTab(tab)}]`),anim);S.tab=tab;autosave();
   if(anim&&from!==tab&&!skelDone[tab])skeleton(tab);if(from!==tab||!anim){stagger($('#s-'+tab));setTimeout(()=>heroes($('#s-'+tab)),reduce?0:HOLD_MS)}}
 /* hero numbers count up from 0 on every tab open */
 function heroes(root){root.querySelectorAll('[data-hero]').forEach(el=>{if(el.closest('[hidden]'))return;const to=+el.dataset.hero,pre=el.dataset.pre||'';el.dataset.v=0;count(el,to,n=>pre+money(to%1&&n>=to?to:Math.round(n)))})}
-const skelDone={home:true,money:true,journal:true,lessons:true,second:true};function skeleton(){}
+const skelDone={home:true,money:true,journal:true,lessons:true,second:true,reels:true};function skeleton(){}
 /* rules.md §5: headline first + hold ~300ms, then cards ~60ms apart, then items/icons inside; bars, rings and charts fill as their card lands */
 const HOLD_MS=80,CARD_MS=40,ITEM_MS=20;
 function stagger(sc){if(!sc||reduce)return;clearTimeout(sc._st);sc.classList.remove('enter');
@@ -777,6 +788,11 @@ function stagger(sc){if(!sc||reduce)return;clearTimeout(sc._st);sc.classList.rem
     last=d});
   void sc.offsetWidth;sc.classList.add('enter');sc._st=setTimeout(()=>sc.classList.remove('enter'),last+900)} // remove so press/drag transforms work again
 $$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t));
+/* Learn opens its last page and shows the choices in one tap; tapping it again, or anywhere else, puts them away */
+function learn(on){$('#lrn').classList.toggle('on',on);$('#learn').setAttribute('aria-expanded',on)}
+$('#learn').onclick=()=>{if($('#lrn').classList.contains('on'))return learn(false);if(!LEARN.includes(S.tab))go(LEARN.includes(S.learn)?S.learn:'lessons');learn(true)};
+$$('#lrn button').forEach(b=>b.onclick=()=>{if(b.dataset.l!==S.tab)go(b.dataset.l);learn(false)});
+ph.addEventListener('pointerdown',e=>{if(!e.target.closest('#lrn,#learn'))learn(false)},{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')learn(false)});
 const PEEK=[['#inbox','gioia'],['#items','aurelia'],['#holdings','aurelia'],['#pixels','chika']];
 const PW={gioia:'84px',aurelia:'86px',chika:'88px'};
 PEEK.forEach(([box,h])=>{const c=$(box).closest('.card');c.classList.add('has-peek');c.insertAdjacentHTML('afterbegin',`<div class="peek" aria-hidden="true" style="--pw:${PW[h]}"><img data-host="${h}" alt=""></div>`)});
@@ -799,10 +815,11 @@ function walk(){if($('.walker')||reduce||document.hidden||!WALK[S.tab]||ph.class
 setTimeout(walk,8000);setInterval(walk,45000);
 
 /* ---- B5 gooey + menu with + → ×, B4 glass sheet ---- */
-function menu(open){ph.classList.toggle('open',open);$('#plus').setAttribute('aria-expanded',open);if(open)$('.act').focus()}
+const plusLbl=x=>$('#plus').setAttribute('aria-label',x?'Close':'Quick capture');
+function menu(open){if(open)ph.classList.remove('melting');plusLbl(open);ph.classList.toggle('open',open);$('#plus').setAttribute('aria-expanded',open);if(open)$('.act').focus()}
 $('#plus').onclick=()=>{if($('#sheet').classList.contains('show')){sheet(false);$('#plus').setAttribute('aria-expanded',false);return}menu(!ph.classList.contains('open'))};$('#scrim').onclick=()=>{menu(false);sheet(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);sheet(false)}});
-function sheet(open,kind){$('#sheet').classList.toggle('show',open);ph.classList.toggle('open-sheet',open);$('#plus').classList.toggle('x-on',open);if(open){$('#capTitle').textContent={idea:'New idea',refl:'Quick reflection',task:'New task',dump:'Brain dump'}[kind]||'Brain dump';$('#capTxt').value=S.cap;setTimeout(()=>$('#capTxt').focus(),300)}}
+function sheet(open,kind){$('#sheet').classList.toggle('show',open);ph.classList.toggle('open-sheet',open);$('#plus').classList.toggle('x-on',open);plusLbl(open);if(open){$('#capTitle').textContent={idea:'New idea',refl:'Quick reflection',task:'New task',dump:'Brain dump'}[kind]||'Brain dump';$('#capTxt').value=S.cap;setTimeout(()=>$('#capTxt').focus(),300)}}
 $$('.act').forEach(a=>a.onclick=()=>{menu(false);if(a.dataset.a==='spend'){go('money');setTimeout(()=>$('#amt').focus(),350)}else sheet(true,a.dataset.a)});
 $('#capTxt').oninput=e=>{S.cap=e.target.value;autosave()};
 let capBusy=false;$('#capGo').onclick=()=>{if(capBusy)return;capBusy=true;const lines=S.cap.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -1571,18 +1588,21 @@ const rlDay=(n=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()
 const rlLeft=()=>S.rl.day===rlDay()?Math.max(0,RL_MAX-S.rl.n):RL_MAX;
 function rlDue(){const a=REELS.filter(c=>!S.rl.r[c.id]||S.rl.r[c.id].due<=rlDay());for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,rlLeft())}
 function rlHome(){const n=rlDue().length,wait=REELS.some(c=>!S.rl.r[c.id]||S.rl.r[c.id].due<=rlDay()),next=Math.min(...REELS.map(c=>S.rl.r[c.id]?S.rl.r[c.id].due:Infinity)),d=wait?1:Math.round((next-rlDay())/864e5);
-  $('#rlGo').hidden=!n;$('#rlS').textContent=n?`${n} due today`:`Done for today. Next ${d<=1?'tomorrow':`in ${d} days`}`}
-function rlOpen(){const list=rlDue();if(!list.length)return rlHome();RL={list,i:0};const p=$('#rl');p.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('on')));rlDraw(false);$('#rlX').focus({preventScroll:true})}
+  $('#rlGo').hidden=!n;$('#rlS').textContent=n?`${n} due today`:`Done for today. Next ${d<=1?'tomorrow':`in ${d} days`}`;
+  $('#rlN').textContent=REELS.length;$('#rlAll').innerHTML=REELS.map((c,i)=>{const r=S.rl.r[c.id],x=r?Math.round((r.due-rlDay())/864e5):0;return`<button class="rl-i press" data-i="${i}"><span><b>${esc(c.title)}</b><small>${esc(c.topic)} · ${!r?'new':x<=0?'due':x===1?'back tomorrow':`back in ${x} days`}</small></span>${I('chev')}</button>`}).join('');
+  $$('.rl-i').forEach(b=>b.onclick=()=>rlOpen([REELS[b.dataset.i]]))}
+/* look = opened from the list: read only, the review plan stays as it is */
+function rlOpen(look){const list=look||rlDue();if(!list.length)return rlHome();RL={list,i:0,look:!!look};const p=$('#rl');p.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('on')));rlDraw(!!look);$('#rlX').focus({preventScroll:true})}
 function rlClose(){$('#rl').classList.remove('on');RL=null;setTimeout(()=>{if(!RL)$('#rl').hidden=true},reduce?0:300);rlHome()}
 function rlDraw(open){const {list,i}=RL,c=list[i],b=$('#rlBody'),end=!c;
-  $('#rlBars').innerHTML=list.map((_,k)=>`<i class="${k<i?'done':k===i?'cur':''}"></i>`).join('');$('#rlK').textContent=end?'':`${i+1} of ${list.length}`;$('#rlAgain').hidden=end||!open;
-  const nx=$('#rlNext');nx.textContent=end?'Done':open?'Got it':'Show me';nx.onclick=end?rlClose:open?()=>rlMark(true):()=>rlDraw(true);
+  $('#rlBars').innerHTML=list.map((_,k)=>`<i class="${k<i?'done':k===i?'cur':''}"></i>`).join('');$('#rlK').textContent=end||RL.look?'':`${i+1} of ${list.length}`;$('#rlAgain').hidden=end||!open||RL.look;
+  const nx=$('#rlNext');nx.textContent=RL.look?'Close':end?'Done':open?'Got it':'Show me';nx.onclick=end||RL.look?rlClose:open?()=>rlMark(true):()=>rlDraw(true);
   b.innerHTML=end?'<h2>Done for today</h2><div class="st-set">These come back on their own, a little later each time you get them.</div>'
    :`<div class="lp-lbl">${esc(c.topic)}</div><h2>${esc(c.title)}</h2>`+(!open?'<div class="st-set">What was the main idea? Say it in your own words first.</div>'
    :`<div class="st-set">${esc(c.idea)}</div><div class="lp-gq">Why it matters</div><div class="st-n">${esc(c.why)}</div><div class="lp-gq">Good to know</div><ul class="lp-ul">${c.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="lp-gq">Soft skill: ${esc(c.softSkill)}</div><div class="st-n g"><b>Try this</b>${esc(c.tryThis)}</div><div class="st-n m"><b>How sure is this?</b>${esc(c.checked)}</div><a class="rl-a" href="${esc(c.url)}" target="_blank" rel="noopener">Watch the reel</a>`);b.scrollTop=0}
 function rlMark(ok){const id=RL.list[RL.i].id,k=S.rl.r[id]?.k||0;S.rl.r[id]=ok?{k:Math.min(k+1,RL_DAYS.length),due:rlDay(RL_DAYS[Math.min(k,RL_DAYS.length-1)])}:{k:0,due:rlDay(1)};
   if(S.rl.day!==rlDay())S.rl={...S.rl,day:rlDay(),n:0};S.rl.n++;save();hap('LIGHT');RL.i++;rlDraw(false)}
-$('#rlGo').onclick=rlOpen;$('#rlX').onclick=rlClose;$('#rlAgain').onclick=()=>rlMark(false);
+$('#rlGo').onclick=()=>rlOpen();$('#rlX').onclick=rlClose;$('#rlAgain').onclick=()=>rlMark(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&RL)rlClose()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!RL)rlHome()});rlHome();
 </script>
 </body>
